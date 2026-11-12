@@ -1,0 +1,127 @@
+---
+import type { DemoKind } from '../data/services';
+import Icon from './Icon.astro';
+import ActivityChart from './ActivityChart.astro';
+interface Props { kind: DemoKind; variant?: 'full' | 'compact'; interactive?: boolean }
+const { kind, variant = 'full', interactive = false } = Astro.props;
+const headings = {
+  overview: ['Workspace', 'Operations overview'],
+  web: ['Forma', 'Client portal'],
+  pipeline: ['Relay CRM', 'Sales pipeline'],
+  workflow: ['Signal Flow', 'Lead intake workflow'],
+  api: ['System console', 'Operations API'],
+  mobile: ['Fieldwork', 'Today’s assignments'],
+  store: ['Stockroom', 'Inventory overview'],
+};
+const columns = [
+  { title: 'New', tone: 'blue', entries: [['Orchid Studio', 'Website enquiry', 'OS'], ['Kinfolk Supply', 'Referral', 'KS']] },
+  { title: 'In discussion', tone: 'amber', entries: [['Aster Works', 'Discovery call', 'AW'], ['Studio Cove', 'CRM enquiry', 'SC']] },
+  { title: 'Proposal', tone: 'green', entries: [['Cedar & Co.', 'Scope sent', 'CC'], ['Field Notes', 'Awaiting review', 'FN']] },
+];
+const steps = [
+  { title: 'New enquiry', description: 'Form or WhatsApp', icon: 'mail', color: 'blue' },
+  { title: 'Check & route', description: 'Validate lead', icon: 'workflow', color: 'violet' },
+  { title: 'Update CRM', description: 'Assign owner', icon: 'database', color: 'green' },
+];
+const activity = [29, 35, 31, 45, 42, 36, 52, 55, 48, 61, 58, 54, 66, 72, 64, 68, 62, 77, 82, 76, 71, 88, 82, 92, 87, 81, 98, 93];
+const metrics = [
+  { label: 'Active leads', value: '48' },
+  { label: 'Open orders', value: '24' },
+  { label: 'Runs to review', value: '4' },
+];
+---
+<div class:list={['demo-window', 'demo-' + kind, 'demo-' + variant]} role={interactive ? 'group' : 'img'} aria-label={headings[kind][1] + ', illustrative interface with sample data'}>
+  {kind !== 'overview' && (
+    <div class="demo-chrome" aria-hidden="true">
+      <span class="demo-dots"><i></i><i></i><i></i></span>
+      <span class="chrome-name">{headings[kind][0]}</span>
+      <span class="demo-tag">Demo</span>
+    </div>
+  )}
+  <div class="demo-content" aria-hidden={interactive ? undefined : 'true'}>
+    {kind === 'overview' && (
+      <div class="monitor">
+        <div class="monitor-heading">
+          <span class="float-icon"><Icon name="activity" size={19} /></span>
+          <strong>Operations overview</strong>
+          <span class="demo-tag">Demo</span>
+        </div>
+        <div class="monitor-summary">
+          <div><b data-count="128">128</b><span>Workflow runs</span></div>
+          <span class="monitor-period">Last 7 days</span>
+        </div>
+        <ActivityChart values={activity} label="Illustrative workflow activity index" interactive={interactive} />
+        <div class="monitor-metrics">
+          {metrics.map(({ label, value }) => <div><span>{label}</span><b>{value}</b></div>)}
+        </div>
+      </div>
+    )}
+    {kind === 'pipeline' && (
+      <div class="demo-main">
+        <div class="demo-title"><div><strong>Sales pipeline</strong><small>Manage opportunities across your team</small></div><span class="demo-action"><Icon name="plus" size={10} /> New lead</span></div>
+        <div class="demo-board">
+          {columns.map((column) => <div class="board-column">
+            <div class="board-heading"><i class={column.tone}></i>{column.title}<span>{column.entries.length}</span></div>
+            {column.entries.map(([name, note, initials]) => <div class="board-card"><b>{name}</b><small>{note}</small><span class={column.tone}>{initials}</span></div>)}
+          </div>)}
+        </div>
+      </div>
+    )}
+    {kind === 'workflow' && (
+      <div class="demo-main workflow-main">
+        <div class="demo-title"><div><strong>Lead intake workflow</strong><small>From enquiry to assigned opportunity</small></div><span class="demo-select"><i class="green-dot"></i> Enabled</span></div>
+        <div class="workflow-canvas">
+          {steps.map((step) => <div class="workflow-node">
+            <span class:list={['node-icon', step.color]}><Icon name={step.icon} size={19} /></span>
+            <b>{step.title}</b><small>{step.description}</small>
+          </div>)}
+        </div>
+        <div class="workflow-log"><span><Icon name="check" size={12} /> Sample run complete</span><span class="run-completion"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" pathLength="1" /></svg>3 steps executed</span></div>
+        {interactive && <ActivityChart type="line" values={[9, 14, 12, 19, 22, 20, 32]} labels={['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']} label="Sample workflow runs by day" interactive />}
+      </div>
+    )}
+    {kind === 'web' && (
+      <div class="demo-main portal-main">
+        <div class="portal-header"><span><Icon name="layers" size={16} /> Forma</span><small>Projects &nbsp; Documents &nbsp; Help</small></div>
+        <div class="portal-banner"><small>CLIENT WORKSPACE</small><strong>Welcome back, Alex.</strong><span>Track your requests and upcoming milestones.</span><b>New request <Icon name="plus" size={12} /></b></div>
+        <div class="portal-tiles"><div><Icon name="activity" size={15} /><b>Website refresh</b><small>In progress</small></div><div><Icon name="calendar" size={15} /><b>Next milestone</b><small>Design review</small></div></div>
+      </div>
+    )}
+    {kind === 'api' && (
+      <div class="demo-main">
+        <div class="demo-title"><div><strong>Operations API</strong><small>Service requests and system events</small></div><span class="demo-select">Sandbox</span></div>
+        <div class="demo-table api-table">
+          {[
+            ['GET', '/v1/orders', '200 OK'],
+            ['POST', '/v1/jobs', '201 Created'],
+            ['GET', '/v1/jobs/0148', '200 OK'],
+            ['POST', '/v1/webhooks', '202 Accepted'],
+          ].map(([method, path, status]) => <div><b>{method}</b><code>{path}</code><span>{status}</span></div>)}
+        </div>
+      </div>
+    )}
+    {kind === 'mobile' && (
+      <div class="demo-main mobile-preview">
+        <div><small>FIELD OPERATIONS</small><strong>Every job.<br />In hand.</strong><span>Assignments, notes and updates.</span></div>
+        <div class="demo-phone">
+          <i></i><small>MONDAY</small><b>Today’s work</b>
+          {['Site inspection', 'Equipment pickup', 'Customer follow-up'].map((task, index) => <div><Icon name={index === 0 ? 'pin' : index === 1 ? 'package' : 'message'} size={13} />{task}</div>)}
+        </div>
+      </div>
+    )}
+    {kind === 'store' && (
+      <div class="demo-main">
+        <div class="demo-title"><div><strong>Inventory overview</strong><small>Stock, reservations and dispatch</small></div><span class="demo-select">All locations</span></div>
+        <div class="demo-table">
+          <div class="table-head"><b>Product</b><span>Available</span><span>Status</span></div>
+          {[
+            ['Canvas tote', '148', 'In stock'],
+            ['Desk organiser', '12', 'Low stock'],
+            ['Notebook set', '84', 'In stock'],
+            ['Travel pouch', '36', 'In stock'],
+          ].map(([item, quantity, status]) => <div><b>{item}</b><span>{quantity}</span><span class:list={{ 'low-stock': status === 'Low stock' }}>{status}</span></div>)}
+        </div>
+      </div>
+    )}
+  </div>
+</div>

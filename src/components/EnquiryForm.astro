@@ -1,0 +1,160 @@
+---
+import Icon from './Icon.astro';
+import { budgetOptions, contactMethods, serviceOptions } from '../data/enquiry';
+---
+<form class="enquiry-form" method="post" action="/api/enquiry/" data-enquiry>
+  <h2>Project enquiry</h2>
+  <p class="form-intro">Tell us a little about what you need. Fields marked optional can be left blank.</p>
+  <div class="form-grid">
+    <div class="field">
+      <label for="name">Name</label>
+      <input id="name" name="name" autocomplete="name" required minlength="2" maxlength="100" aria-describedby="name-error" />
+      <small class="field-error" id="name-error"></small>
+    </div>
+    <div class="field">
+      <label for="email">Business email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="email-error" />
+      <small class="field-error" id="email-error"></small>
+    </div>
+    <div class="field">
+      <label for="company">Company <span>Optional</span></label>
+      <input id="company" name="company" autocomplete="organization" maxlength="120" aria-describedby="company-error" />
+      <small class="field-error" id="company-error"></small>
+    </div>
+    <div class="field">
+      <label for="service">Service</label>
+      <select id="service" name="service" required aria-describedby="service-error">
+        <option value="">Select a service</option>
+        {serviceOptions.map((option) => <option value={option.value}>{option.label}</option>)}
+      </select>
+      <small class="field-error" id="service-error"></small>
+    </div>
+    <div class="field">
+      <label for="budget">Project budget <span>Optional</span></label>
+      <select id="budget" name="budget" aria-describedby="budget-error">
+        <option value="">Select a range</option>
+        {budgetOptions.map((option) => <option value={option.value}>{option.label}</option>)}
+      </select>
+      <small class="field-error" id="budget-error"></small>
+    </div>
+    <div class="field">
+      <label for="method">Preferred contact method</label>
+      <select id="method" name="method" required aria-describedby="method-error">
+        {contactMethods.map((option) => <option value={option.value}>{option.label}</option>)}
+      </select>
+      <small class="field-error" id="method-error"></small>
+    </div>
+    <div class="field field-wide" data-phone>
+      <label for="phone">Phone number <span>For phone or WhatsApp</span></label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Include your country code" maxlength="24" aria-describedby="phone-error" />
+      <small class="field-error" id="phone-error"></small>
+    </div>
+    <div class="field field-wide">
+      <label for="message">Project description</label>
+      <textarea id="message" name="message" required minlength="20" maxlength="3000" rows="5" placeholder="What are you building or trying to improve?" aria-describedby="message-error"></textarea>
+      <small class="field-error" id="message-error"></small>
+    </div>
+    <div hidden><label for="website">Leave this blank</label><input id="website" name="website" autocomplete="off" tabindex="-1" /></div>
+  </div>
+  <p class="form-privacy">We’ll use this information to respond to your enquiry. <a href="/privacy/">Privacy policy</a></p>
+  <button class="button button-primary" type="submit"><span data-submit-label>Send enquiry</span><Icon name="diagonal" size={16} /></button>
+  <p class="form-status" role="status" tabindex="-1" data-form-status></p>
+</form>
+<script>
+  import { enquiryEmailKey } from '../data/enquiry';
+
+  const form = document.querySelector<HTMLFormElement>('[data-enquiry]');
+  const email = form?.querySelector<HTMLInputElement>('#email');
+  const status = form?.querySelector<HTMLElement>('[data-form-status]');
+  const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const label = submit?.querySelector<HTMLElement>('[data-submit-label]');
+  const method = form?.querySelector<HTMLSelectElement>('#method');
+  const service = form?.querySelector<HTMLSelectElement>('#service');
+  const phone = form?.querySelector<HTMLInputElement>('#phone');
+  const phoneField = form?.querySelector<HTMLElement>('[data-phone]');
+  if (email) {
+    try {
+      const startingEmail = sessionStorage.getItem(enquiryEmailKey);
+      if (startingEmail) {
+        sessionStorage.removeItem(enquiryEmailKey);
+        if (!email.value) email.value = startingEmail;
+      }
+    } catch {
+      // Browser storage is optional for the enquiry form.
+    }
+  }
+  if (form && status && submit && label && method && phone && phoneField && service) {
+    let previousAttempt: { body: string; id: string } | undefined;
+    const requested = new URLSearchParams(location.search).get('service');
+    if (requested && [...service.options].some((option) => option.value === requested)) service.value = requested;
+
+    const updatePhone = () => {
+      const usesPhone = method.value !== 'email';
+      phoneField.hidden = !usesPhone;
+      phone.required = usesPhone;
+      phone.disabled = !usesPhone;
+    };
+    updatePhone();
+    method.addEventListener('change', updatePhone);
+
+    const clearError = (name: string) => {
+      const field = form.elements.namedItem(name);
+      if (field instanceof HTMLElement) field.removeAttribute('aria-invalid');
+      const error = form.querySelector<HTMLElement>('#' + CSS.escape(name + '-error'));
+      if (error) error.textContent = '';
+    };
+    form.addEventListener('input', (event) => {
+      const field = event.target;
+      if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement || field instanceof HTMLSelectElement) clearError(field.name);
+    });
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (submit.disabled || !form.reportValidity()) return;
+      form.querySelectorAll<HTMLElement>('[aria-invalid]').forEach((field) => clearError(field.id));
+      submit.disabled = true;
+      label.textContent = 'Sending…';
+      status.textContent = 'Submitting your enquiry…';
+      status.dataset.state = 'loading';
+      let focusTarget: HTMLElement = status;
+      try {
+        const body = new URLSearchParams();
+        new FormData(form).forEach((value, key) => { if (typeof value === 'string') body.append(key, value); });
+        const encoded = body.toString();
+        if (previousAttempt?.body !== encoded && crypto.randomUUID) previousAttempt = { body: encoded, id: crypto.randomUUID() };
+        if (previousAttempt) body.set('submissionId', previousAttempt.id);
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body,
+          signal: AbortSignal.timeout(12_000),
+        });
+        const result = await response.json();
+        status.textContent = result.message;
+        status.dataset.state = response.ok ? result.status : 'error';
+        if (response.ok && result.status === 'sent') {
+          previousAttempt = undefined;
+          form.reset();
+          updatePhone();
+        }
+        if (!response.ok && result.errors) {
+          for (const [name, message] of Object.entries(result.errors)) {
+            const field = form.elements.namedItem(name);
+            const error = form.querySelector<HTMLElement>('#' + CSS.escape(name + '-error'));
+            if (field instanceof HTMLElement && error && typeof message === 'string') {
+              field.setAttribute('aria-invalid', 'true');
+              error.textContent = message;
+              if (focusTarget === status) focusTarget = field;
+            }
+          }
+        }
+      } catch {
+        status.textContent = 'We couldn’t confirm delivery. Your details are still in the form. Please try again.';
+        status.dataset.state = 'error';
+      } finally {
+        submit.disabled = false;
+        label.textContent = 'Send enquiry';
+        focusTarget.focus();
+      }
+    });
+  }
+</script>

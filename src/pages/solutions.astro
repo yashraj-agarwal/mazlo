@@ -1,0 +1,28 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Icon from '../components/Icon.astro';
+import Closing from '../components/Closing.astro';
+import ConnectedSystems from '../components/ConnectedSystems.astro';
+import { solutions } from '../data/solutions';
+---
+<MainLayout title="Business Software Solutions" description="Explore software solutions for startups, retail, service businesses, healthcare administration, education, logistics and professional services.">
+  <PageIntro label="Solutions" title="Start with the work that slows you down." description="A better website, shared records and a few reliable automations can change how a team operates. Explore what that could look like in your business." />
+  <section class="section container">
+    <div class="intro-layout">
+      <div data-reveal><div class="eyebrow"><span></span> A practical example</div><h2>Connect the handoff.</h2><p>A customer sends an enquiry. Your sales team needs the record, the context and a clear owner. A small integration can put all three in place before anyone opens their inbox.</p></div>
+      <ConnectedSystems />
+    </div>
+  </section>
+  <section class="section container">
+    <div class="section-lead"><div class="eyebrow"><span></span> By industry</div><h2>Find a familiar problem.</h2></div>
+    <div class="solutions-list">
+      {solutions.map((solution) => <article class="solution-row" data-reveal>
+        <div class="solution-heading"><span class="icon-tile"><Icon name={solution.icon} size={21} /></span><h3>{solution.title}</h3></div>
+        <div><h4>Where work gets stuck</h4><p>{solution.challenge}</p></div>
+        <div><h4>What we could build</h4><p>{solution.build}</p><div class="solution-links">{solution.services.map(([label, slug]) => <a href={'/services/' + slug + '/'}>{label}<Icon name="diagonal" size={12} /></a>)}</div></div>
+      </article>)}
+    </div>
+  </section>
+  <Closing title="Tell us where the work gets stuck." />
+</MainLayout>

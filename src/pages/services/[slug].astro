@@ -1,0 +1,48 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import DemoPanel from '../../components/DemoPanel.astro';
+import Button from '../../components/Button.astro';
+import Icon from '../../components/Icon.astro';
+import Closing from '../../components/Closing.astro';
+import { services } from '../../data/services';
+import { projects } from '../../data/projects';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+interface Props { service: typeof services[number] }
+const { service } = Astro.props;
+const relevant = projects.find((project) => project.demo === service.demo);
+---
+<MainLayout title={service.title} description={service.summary}>
+  <section class="page-intro detail-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/services/">Services</a><span aria-hidden="true">/</span><span aria-current="page">{service.title}</span></nav>
+      <div class="detail-layout">
+        <div>
+          <h1>{service.headline}</h1>
+          <p class="lede">{service.introduction}</p>
+          <Button href={'/contact/?service=' + service.slug}>Discuss a project</Button>
+        </div>
+        <div class:list={['preview-frame', 'preview-' + service.demo]}><DemoPanel kind={service.demo} /></div>
+      </div>
+    </div>
+  </section>
+  <section class="section container editorial-grid">
+    <div data-reveal><div class="eyebrow"><span></span> Capabilities</div><h2>What we can build.</h2><p class="lede mt-4">{service.problem}</p></div>
+    <div class="info-grid">
+      {service.capabilities.map((item) => <article class="info-card" data-reveal><h3>{item.title}</h3><p>{item.description}</p></article>)}
+    </div>
+  </section>
+  <section class="section container editorial-grid">
+    <div data-reveal><div class="eyebrow"><span></span> Use cases</div><h2>Where it fits.</h2></div>
+    <div>
+      <div class="principle-list">
+        {service.useCases.map((item) => <article data-reveal><Icon name="check" size={19} /><div><h3>{item.title}</h3><p>{item.description}</p></div></article>)}
+      </div>
+      <div class="integration-list" data-reveal><h3>Common integrations</h3><div class="tags">{service.integrations.map((item) => <span>{item}</span>)}</div></div>
+      {relevant && <Button href={'/work/' + relevant.slug + '/'} variant="text" icon="arrow">See the {relevant.title} concept</Button>}
+    </div>
+  </section>
+  <Closing title="Let’s talk through what you need." />
+</MainLayout>

@@ -1,0 +1,60 @@
+---
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import geistLatinUrl from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { brand } from '../data/brand';
+
+interface Props { title: string; description?: string; noindex?: boolean; home?: boolean }
+const { title, description = brand.description, noindex = false, home = false } = Astro.props;
+const pageTitle = title + ' | ' + brand.name;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL(brand.socialCard, Astro.site);
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: brand.name,
+  description: brand.description,
+  url: Astro.site?.href,
+  logo: new URL(brand.logo, Astro.site).href,
+  ...(brand.email.endsWith('.example') ? {} : { email: brand.email }),
+  ...(brand.phone ? { telephone: brand.phone } : {}),
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#020203" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={brand.logo} type="image/svg+xml" />
+    <link rel="preload" href={geistLatinUrl} as="font" type="font/woff2" crossorigin="anonymous" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content={brand.name + ' software engineering studio'} />
+    <meta property="og:site_name" content={brand.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    {home && <script type="application/ld+json" set:html={JSON.stringify(organization).replace(/</g, '\\u003c')} />}
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <Navbar />
+    <main id="main-content"><slot /></main>
+    <Footer />
+    <script>
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>

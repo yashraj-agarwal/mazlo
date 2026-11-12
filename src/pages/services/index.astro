@@ -1,0 +1,35 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import DemoPanel from '../../components/DemoPanel.astro';
+import Button from '../../components/Button.astro';
+import Icon from '../../components/Icon.astro';
+import Closing from '../../components/Closing.astro';
+import { services } from '../../data/services';
+---
+<MainLayout title="Software Development Services" description="Explore website and app development, CRM and ERP, business automation and custom software engineering.">
+  <PageIntro label="Services" title="Build the tools your business needs." description="From a customer-facing website to the systems behind it, we design, develop and integrate software around the work your team does." />
+  <div class="container">
+    {services.map((service, index) => (
+      <section class:list={['section', 'service-overview', { 'service-reverse': index % 2 === 1 }]}>
+        <div class="service-overview-copy" data-reveal>
+          <span class="icon-tile"><Icon name={service.icon} size={22} /></span>
+          <h2>{service.title}</h2>
+          <p class="lede">{service.summary}</p>
+          <p class="muted">{service.problem}</p>
+          <ul class="check-list">{service.capabilities.slice(0, 3).map((item) => <li><Icon name="check" size={16} />{item.title}</li>)}</ul>
+          <Button href={'/services/' + service.slug + '/'} variant="secondary">Explore {service.title.toLowerCase()}</Button>
+        </div>
+        <div class:list={['preview-frame', 'preview-' + service.demo]} data-reveal><DemoPanel kind={service.demo} /></div>
+      </section>
+    ))}
+    <section class="section editorial-grid">
+      <div><div class="eyebrow"><span></span> Supporting services</div><h2>Keep the pieces connected.</h2></div>
+      <div class="info-grid">
+        <div class="info-card"><h3>Payments and integrations</h3><p>Connect payment gateways, WhatsApp Business, accounting systems and the third-party tools your team uses.</p></div>
+        <div class="info-card"><h3>Deployment and maintenance</h3><p>Plan hosting, releases, monitoring and technical support around the system you’re putting into service.</p></div>
+      </div>
+    </section>
+  </div>
+  <Closing title="Which part of your business needs better software?" />
+</MainLayout>

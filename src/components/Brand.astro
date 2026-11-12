@@ -1,0 +1,7 @@
+---
+import { brand } from '../data/brand';
+---
+<a class="wordmark" href="/" aria-label={brand.name + ' home'}>
+  <img src={brand.logo} alt="" width="32" height="32" />
+  <span>{brand.name.toLowerCase()}<span class="wordmark-dot">.</span></span>
+</a>

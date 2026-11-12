@@ -1,0 +1,114 @@
+---
+interface Props {
+  type?: 'bar' | 'line';
+  values: readonly number[];
+  labels?: readonly string[];
+  label: string;
+  color?: string;
+  highlight?: string;
+  duration?: number;
+  delay?: number;
+  radius?: number;
+  glow?: number;
+  interactive?: boolean;
+}
+const {
+  type = 'bar', values, labels, label, color = '#2674f5', highlight = '#79e0ff',
+  duration = 650, delay = 0, radius = 2, glow = 5, interactive = false,
+} = Astro.props;
+const max = Math.max(1, ...values);
+const points = values.map((value, index) => ({
+  x: (index + 0.5) * 350 / values.length,
+  y: 49 - value / max * 45,
+  text: (labels?.[index] ?? `Sample ${index + 1}`) + ': ' + value,
+}));
+const path = points.map(({ x, y }, index) => `${index ? 'L' : 'M'}${x} ${y}`).join(' ');
+---
+<div class:list={['activity-chart', 'chart-' + type]} data-chart
+  data-points={interactive ? JSON.stringify(points.map(({ text }) => text)) : undefined}
+  style={`--chart-color:${color};--chart-highlight:${highlight};--chart-duration:${duration}ms;--chart-delay:${delay}ms;--chart-radius:${radius}px;--chart-glow:${glow}px`}
+  role="img" aria-label={label}>
+  {type === 'bar' ? (
+    <div class="chart-bars" aria-hidden="true">
+      {values.map((value, index) => <i style={`--height:${value / max * 100}%;--point:${index}`}></i>)}
+    </div>
+  ) : (
+    <div class="chart-plot" aria-hidden="true">
+      <svg viewBox="0 0 350 52" preserveAspectRatio="none">
+        <path class="chart-line" d={path} pathLength="1" />
+        {points.map(({ x, y }, index) => <circle cx={x} cy={y} r="2.5" style={`--point:${index}`} />)}
+      </svg>
+      {labels && <div class="chart-axis">{labels.map((tick) => <span>{tick}</span>)}</div>}
+    </div>
+  )}
+  {interactive && <span class="chart-readout" aria-hidden="true" hidden></span>}
+</div>
+<script>
+  const charts = document.querySelectorAll<HTMLElement>('[data-chart]');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      target.classList.add('chart-seen');
+      observer.unobserve(target);
+      if (!(target instanceof HTMLElement) || !target.dataset.count) return;
+      const preference = matchMedia('(prefers-reduced-motion: reduce)');
+      if (preference.matches) return;
+      const value = Number(target.dataset.count);
+      const start = performance.now();
+      const tick = (time: number) => {
+        const progress = preference.matches ? 1 : Math.min(1, (time - start) / 650);
+        target.textContent = String(Math.round(value * (1 - (1 - progress) ** 3)));
+        if (progress < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('[data-count]').forEach((counter) => observer.observe(counter));
+
+  charts.forEach((chart) => {
+    observer.observe(chart);
+    const tooltip = chart.querySelector<HTMLElement>('.chart-readout');
+    if (!tooltip || !chart.dataset.points) return;
+    const labels = JSON.parse(chart.dataset.points) as string[];
+    if (!labels.length) return;
+    chart.setAttribute('role', 'slider');
+    chart.tabIndex = 0;
+    chart.setAttribute('aria-valuemin', '1');
+    chart.setAttribute('aria-valuemax', String(labels.length));
+    chart.setAttribute('aria-valuenow', '1');
+    chart.setAttribute('aria-valuetext', labels[0]);
+    const marks = chart.querySelectorAll('.chart-bars i, circle');
+    let selected = 0;
+    const show = (index: number) => {
+      marks[selected]?.removeAttribute('data-selected');
+      selected = Math.max(0, Math.min(labels.length - 1, index));
+      marks[selected]?.setAttribute('data-selected', '');
+      chart.setAttribute('aria-valuenow', String(selected + 1));
+      chart.setAttribute('aria-valuetext', labels[selected]);
+      tooltip.textContent = labels[selected];
+      tooltip.style.setProperty('--tooltip-x', `${(selected + 0.5) * 100 / labels.length}%`);
+      tooltip.hidden = false;
+    };
+    const track = (event: PointerEvent) => {
+      const { left, width } = chart.getBoundingClientRect();
+      show(Math.floor((event.clientX - left) / width * labels.length));
+    };
+    chart.addEventListener('pointermove', (event) => { if (event.pointerType !== 'touch') track(event); });
+    chart.addEventListener('pointerdown', track);
+    const hide = () => {
+      tooltip.hidden = true;
+      marks[selected]?.removeAttribute('data-selected');
+    };
+    chart.addEventListener('pointerleave', () => { if (!chart.matches(':focus-visible')) hide(); });
+    chart.addEventListener('focus', () => show(selected));
+    chart.addEventListener('blur', hide);
+    chart.addEventListener('keydown', (event) => {
+      const index = { ArrowLeft: selected - 1, ArrowDown: selected - 1, ArrowRight: selected + 1,
+        ArrowUp: selected + 1, Home: 0, End: labels.length - 1 }[event.key];
+      if (event.key === 'Escape') { hide(); return; }
+      if (typeof index !== 'number') return;
+      event.preventDefault();
+      show(index);
+    });
+  });
+</script>

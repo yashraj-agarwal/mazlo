@@ -1,0 +1,24 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import Icon from '../components/Icon.astro';
+import { brand } from '../data/brand';
+---
+<MainLayout title="Start a Project" description="Tell our studio about your website, business system, automation or software project.">
+  <section class="contact-page">
+    <div class="container contact-layout">
+      <div class="contact-copy">
+        <div class="eyebrow"><span></span> Contact</div>
+        <h1>Let’s talk about your project.</h1>
+        <p class="lede">Tell us what you want to build or what’s getting in the way. We’ll use your enquiry to start a conversation about scope, priorities and the next step.</p>
+        <div class="contact-points">
+          {!brand.email.endsWith('.example') && <a href={'mailto:' + brand.email}><Icon name="mail" size={19} />{brand.email}</a>}
+          {brand.phone && <a href={'tel:' + brand.phone}><Icon name="phone" size={19} />{brand.phone}</a>}
+          <p><Icon name="globe" size={19} />Working with teams in India and internationally</p>
+        </div>
+        <div class="contact-prompts"><h2>What to include</h2><ul><li>The problem you want to solve</li><li>Who will use the software</li><li>Any timing or tools we should know about</li></ul></div>
+      </div>
+      <EnquiryForm />
+    </div>
+  </section>
+</MainLayout>

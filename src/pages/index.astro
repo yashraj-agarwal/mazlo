@@ -1,0 +1,119 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Hero from '../components/Hero.astro';
+import Icon from '../components/Icon.astro';
+import Button from '../components/Button.astro';
+import Closing from '../components/Closing.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import ConnectedSystems from '../components/ConnectedSystems.astro';
+import Process from '../components/Process.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import DemoPanel from '../components/DemoPanel.astro';
+import { services } from '../data/services';
+import { projects } from '../data/projects';
+
+const capabilities = [
+  ['code', 'Custom software'],
+  ['workflow', 'Business automation'],
+  ['layers', 'CRM & ERP'],
+  ['globe', 'Web applications'],
+  ['bolt', 'AI integration'],
+  ['database', 'API development'],
+];
+const transformations = [
+  { before: 'Leads scattered across inboxes', after: 'A shared CRM', detail: 'Capture every enquiry, assign an owner and track follow-ups from one pipeline.' },
+  { before: 'Repetitive customer messages', after: 'WhatsApp automation', detail: 'Send routine confirmations and updates automatically, with a handoff for conversations that need a person.' },
+  { before: 'Orders and stock tracked separately', after: 'Connected operations', detail: 'Bring orders, reservations and available stock into one view so teams can coordinate fulfilment.' },
+  { before: 'The same data entered twice', after: 'Automated workflows', detail: 'Move information between systems as work happens and surface exceptions for review.' },
+  { before: 'Visitors struggle to take the next step', after: 'A clearer website', detail: 'Give each service a clear journey from discovery to enquiry, booking or purchase.' },
+  { before: 'Internal tools with awkward workarounds', after: 'Purpose-built software', detail: 'Build a shared application around the rules and permissions your team uses every day.' },
+];
+const principles = [
+  { title: 'Designed around your business', detail: 'We start with how your team works and what customers need. Those conversations shape the scope, interface and integrations.' },
+  { title: 'Built to be maintained', detail: 'Clear architecture, documentation and a practical release process make it easier to improve the software after launch.' },
+  { title: 'Clear decisions at every stage', detail: 'You see work in progress, understand the trade-offs and know which decisions need your input.' },
+  { title: 'A plan for after launch', detail: 'We agree how to handle monitoring, fixes and improvements before the system goes live.' },
+];
+---
+<MainLayout title="Custom Software, Web Development & Automation" description="Custom software, websites, CRM and automation for startups and growing businesses in India and internationally." home>
+  <Hero />
+  <div class="capability-strip">
+    <ul class="container" aria-label="Capabilities">
+      {capabilities.map(([icon, label]) => <li><Icon name={icon} size={17} />{label}</li>)}
+    </ul>
+  </div>
+
+  <section class="section container intro-section">
+    <div class="intro-heading" data-reveal>
+      <div class="framed-kicker"><span>Your technology partner</span></div>
+      <h2>Make your tools work together.</h2>
+    </div>
+    <div class="intro-layout intro-feature">
+      <div data-reveal>
+        <h3>One connected workspace.</h3>
+        <p>When sales, support and operations run in separate tools, your team spends time moving information around. We build the websites, systems and integrations that put the right information where it’s needed.</p>
+        <Button href="/about/" variant="secondary" icon="arrow">Get to know us</Button>
+      </div>
+      <ConnectedSystems />
+    </div>
+  </section>
+
+  <section class="section services-section">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div><div class="eyebrow"><span></span> Services</div><h2>What we build.</h2><p>From a first website to the systems behind a growing business.</p></div>
+        <Button href="/services/" variant="secondary" icon="arrow">All services</Button>
+      </div>
+      <div class="service-grid" data-stagger>
+        {services.slice(0, 4).map((service, index) => <ServiceCard service={service} number={String(index + 1).padStart(2, '0')} />)}
+      </div>
+      <div class="service-note"><Icon name="phone" size={19} /><span>Need an iOS or Android app?</span><Button href="/services/mobile-development/" variant="text" icon="arrow">Explore mobile development</Button></div>
+    </div>
+  </section>
+
+  <section class="section container solutions-section">
+    <div class="solution-feature">
+      <div class="solution-feature-copy" data-reveal>
+        <div class="eyebrow"><span></span> Business solutions</div>
+        <h2>Less manual work. More room to grow.</h2>
+        <p class="lede">Start with a bottleneck your team knows well. We’ll help you identify a practical way to remove it.</p>
+        <div class="transformation-list">
+          {transformations.map((item, index) => <details open={index === 0}>
+            <summary><span>{item.before}</span><Icon name="down" size={16} /></summary>
+            <div><strong><Icon name="arrow" size={16} />{item.after}</strong><p>{item.detail}</p></div>
+          </details>)}
+        </div>
+        <Button href="/solutions/" variant="text" icon="arrow">Explore business solutions</Button>
+      </div>
+      <div class="solution-feature-visual" data-reveal>
+        <div class="solution-window-back"><DemoPanel kind="workflow" /></div>
+        <div class="solution-window-front"><DemoPanel kind="pipeline" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section process-section">
+    <div class="container">
+      <div class="section-lead" data-reveal><div class="eyebrow"><span></span> How we work</div><h2>From first conversation to launch.</h2><p>You can review decisions and see the software take shape at each stage.</p></div>
+      <Process />
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="section-head" data-reveal>
+      <div><div class="eyebrow"><span></span> Selected work</div><h2>Ideas you can see in action.</h2><p>Studio concepts that show how we’d solve everyday business problems.</p></div>
+      <Button href="/work/" variant="secondary" icon="arrow">View all work</Button>
+    </div>
+    <div class="project-grid" data-stagger>{projects.slice(0, 2).map((project) => <ProjectCard project={project} />)}</div>
+  </section>
+
+  <section class="section container principles-section">
+    <div class="editorial-grid">
+      <div data-reveal><div class="eyebrow"><span></span> Working with us</div><h2>Good technology should make business simpler.</h2></div>
+      <div class="principle-list">
+        {principles.map((item) => <article data-reveal><Icon name="check" size={18} /><div><h3>{item.title}</h3><p>{item.detail}</p></div></article>)}
+      </div>
+    </div>
+  </section>
+  <Closing startWithEmail />
+</MainLayout>
