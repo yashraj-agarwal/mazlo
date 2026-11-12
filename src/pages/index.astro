@@ -10,7 +10,7 @@ import Process from '../components/Process.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import DemoPanel from '../components/DemoPanel.astro';
 import { services } from '../data/services';
-import { projects } from '../data/projects';
+import { clientProjects } from '../data/projects';
 
 const capabilities = [
   ['code', 'Custom software'],
@@ -101,10 +101,10 @@ const principles = [
 
   <section class="section container">
     <div class="section-head" data-reveal>
-      <div><div class="eyebrow"><span></span> Selected work</div><h2>Ideas you can see in action.</h2><p>Studio concepts that show how we’d solve everyday business problems.</p></div>
+      <div><div class="eyebrow"><span></span> Selected work</div><h2>Ideas you can see in action.</h2><p>Explore websites and web applications built for clients.</p></div>
       <Button href="/work/" variant="secondary" icon="arrow">View all work</Button>
     </div>
-    <div class="project-grid" data-stagger>{projects.slice(0, 2).map((project) => <ProjectCard project={project} />)}</div>
+    <div class="project-grid" data-stagger>{clientProjects.slice(0, 2).map((project) => <ProjectCard project={project} />)}</div>
   </section>
 
   <section class="section container principles-section">

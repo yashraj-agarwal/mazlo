@@ -1,6 +1,6 @@
 # Veyraform
 
-An Astro website for an independent software engineering agency. **Veyraform** is the working brand. The portfolio contains four labelled concept projects with illustrative interface data.
+An Astro website for an independent software engineering agency. **Veyraform** is the working brand. The portfolio contains six client projects with desktop and mobile captures, alongside four labelled studio concepts.
 
 ## Run locally
 

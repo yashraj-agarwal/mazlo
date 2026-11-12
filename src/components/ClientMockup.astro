@@ -1,0 +1,107 @@
+---
+import type { ClientProject } from '../data/projects';
+
+interface Props { project: ClientProject; priority?: boolean }
+const { project, priority = false } = Astro.props;
+const base = '/work-captures/' + project.slug;
+const hostname = new URL(project.url).hostname.replace(/^www\./, '');
+---
+<figure class="client-mockup" style={`--capture-accent: ${project.accent}`}>
+  <div class="capture-browser">
+    <div class="capture-chrome" aria-hidden="true">
+      <span class="capture-dots"><i></i><i></i><i></i></span>
+      <span class="capture-address">{hostname}</span>
+    </div>
+    <img src={base + '-desktop.webp'}
+      srcset={`${base}-desktop-small.webp 680w, ${base}-desktop.webp 1280w`}
+      sizes="(max-width: 740px) 80vw, 510px"
+      width="1280" height="889" alt={project.capture}
+      loading={priority ? 'eager' : 'lazy'} decoding="async" />
+  </div>
+  <div class="capture-phone" aria-hidden="true">
+    <img src={base + '-mobile.webp'} width="360" height="779" alt="" loading="lazy" decoding="async" />
+  </div>
+</figure>
+
+<style>
+  .client-mockup {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin: 0;
+    aspect-ratio: 16 / 10.5;
+    border-radius: inherit;
+    background:
+      radial-gradient(ellipse at 78% 88%, color-mix(in srgb, var(--capture-accent) 32%, transparent), transparent 65%),
+      radial-gradient(ellipse at 20% 10%, #18346a55, transparent 65%),
+      #080b12;
+  }
+  .client-mockup::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.38;
+    background: repeating-linear-gradient(90deg, transparent 0 46px, #8bb6ff22 46px 47px);
+    mask-image: linear-gradient(#000, transparent 86%);
+  }
+  .capture-browser,
+  .capture-phone {
+    position: absolute;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 2px #a1ccff20,
+      0 12px 32px #000a,
+      0 0 28px color-mix(in srgb, var(--capture-accent) 28%, transparent);
+    transition: translate 0.42s var(--ease);
+  }
+  .capture-browser {
+    top: 11%;
+    left: 7%;
+    width: 78%;
+    border: 1px solid #b1c9ef75;
+    border-radius: clamp(6px, 1vw, 13px);
+    background: #0d1422;
+  }
+  .capture-chrome {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 8px;
+    border-bottom: 1px solid #b1c9ef36;
+    background: linear-gradient(180deg, #263148, #151b28);
+  }
+  .capture-dots {
+    display: flex;
+    gap: 3px;
+  }
+  .capture-dots i {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #8fabc5;
+  }
+  .capture-address {
+    overflow: hidden;
+    max-width: 79%;
+    color: #d6e4f8;
+    font: 0.54rem/1.2 var(--font-mono);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .capture-phone {
+    right: 5%;
+    bottom: 8%;
+    width: 23%;
+    padding: 3px;
+    border: 1px solid #c0d7fa8a;
+    border-radius: clamp(8px, 1.5vw, 17px);
+    background: linear-gradient(145deg, #4c5a70, #080d17 60%, #26334b);
+  }
+  img { display: block; width: 100%; height: auto; }
+  .capture-phone img { border-radius: clamp(5px, 1vw, 12px); }
+  @media (hover: hover) {
+    :global(.project-card:hover) .capture-browser { translate: 0 -3px; }
+    :global(.project-card:hover) .capture-phone { translate: 0 -5px; }
+  }
+</style>

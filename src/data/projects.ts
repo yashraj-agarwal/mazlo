@@ -1,19 +1,33 @@
 import type { DemoKind } from './services';
+import { clientProjects } from './client-projects';
 
-interface Project {
+interface ProjectBase {
   slug: string;
   title: string;
   category: string;
   industry: string;
-  demo: DemoKind;
   summary: string;
-  problem: string;
-  solution: string;
-  stack: string[];
   features: { title: string; detail: string }[];
 }
 
-export const projects: Project[] = [
+interface ConceptProject extends ProjectBase {
+  demo: DemoKind;
+  problem: string;
+  solution: string;
+  stack: string[];
+}
+
+export interface ClientProject extends ProjectBase {
+  url: string;
+  overview: string;
+  accent: string;
+  capture: string;
+}
+
+export type Project = ConceptProject | ClientProject;
+export { clientProjects };
+
+export const conceptProjects: ConceptProject[] = [
   {
     slug: 'relay-crm',
     title: 'Relay CRM',
@@ -125,3 +139,5 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+export const projects: Project[] = [...clientProjects, ...conceptProjects];

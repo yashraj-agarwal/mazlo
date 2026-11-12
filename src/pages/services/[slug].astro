@@ -5,14 +5,14 @@ import Button from '../../components/Button.astro';
 import Icon from '../../components/Icon.astro';
 import Closing from '../../components/Closing.astro';
 import { services } from '../../data/services';
-import { projects } from '../../data/projects';
+import { conceptProjects } from '../../data/projects';
 
 export function getStaticPaths() {
   return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
 }
 interface Props { service: typeof services[number] }
 const { service } = Astro.props;
-const relevant = projects.find((project) => project.demo === service.demo);
+const relevant = conceptProjects.find((project) => project.demo === service.demo);
 ---
 <MainLayout title={service.title} description={service.summary}>
   <section class="page-intro detail-hero">

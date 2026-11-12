@@ -1,18 +1,26 @@
 ---
-import { projects } from '../data/projects';
+import type { Project } from '../data/projects';
 import Icon from './Icon.astro';
 import DemoPanel from './DemoPanel.astro';
-interface Props { project: typeof projects[number]; showDetails?: boolean }
+import ClientMockup from './ClientMockup.astro';
+interface Props { project: Project; showDetails?: boolean }
 const { project, showDetails = false } = Astro.props;
 ---
 <article class="project-card" data-project-category={project.category} data-reveal>
-  <div class:list={['project-visual', 'project-visual-' + project.demo]}>
-    <span class="concept-label"><i></i> Concept project</span>
-    <DemoPanel kind={project.demo} variant="compact" />
-  </div>
+  {'url' in project
+    ? <div class="client-card-preview"><ClientMockup project={project} /></div>
+    : <div class:list={['project-visual', 'project-visual-' + project.demo]}>
+        <span class="concept-label"><i></i> Concept project</span>
+        <DemoPanel kind={project.demo} variant="compact" />
+      </div>}
   <div class="project-caption">
     <div><small>{project.category} <span>·</span> {project.industry}</small><h3><a class="project-title" href={'/work/' + project.slug + '/'}>{project.title}</a></h3><p>{project.summary}</p></div>
     <span class="round-arrow"><Icon name="diagonal" size={19} /></span>
   </div>
-  {showDetails && <div class="project-stack">{project.stack.map((item) => <span>{item}</span>)}</div>}
+  {showDetails && 'stack' in project && <div class="project-stack">{project.stack.map((item) => <span>{item}</span>)}</div>}
 </article>
+<style>
+  .client-card-preview {
+    border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+  }
+</style>
