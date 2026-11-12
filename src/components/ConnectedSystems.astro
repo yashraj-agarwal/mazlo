@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 ---
-<div class="system-diagram" role="img" aria-label="A website and WhatsApp feed leads into a connected CRM and team notification">
+<div class="system-diagram" data-illustration role="img" aria-label="A website and WhatsApp feed leads into a connected CRM and team notification">
   <div class="diagram-caption" aria-hidden="true"><Icon name="workflow" size={14} /> LEAD INTAKE EXAMPLE</div>
   <div class="diagram-flow" aria-hidden="true">
     <div class="diagram-inputs">
@@ -9,7 +9,7 @@ import Icon from './Icon.astro';
       <div><Icon name="message" size={15} /> WhatsApp</div>
     </div>
     <span class="diagram-join"></span>
-    <div class="diagram-center"><span><Icon name="layers" size={22} /></span><b>Shared CRM</b><small>Record + owner</small></div>
+    <div class="diagram-center"><span><Icon name="layers" size={22} draw /></span><b>Shared CRM</b><small>Record + owner</small></div>
     <span class="diagram-wire"></span>
     <div class="diagram-output"><Icon name="check" size={15} /> Team notified</div>
   </div>

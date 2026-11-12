@@ -1,4 +1,4 @@
-export type DemoKind = 'overview' | 'web' | 'pipeline' | 'workflow' | 'api' | 'mobile' | 'store';
+export type DemoKind = 'overview' | 'web' | 'pipeline' | 'workflow' | 'api' | 'mobile' | 'store' | 'whatsapp';
 
 interface Service {
   slug: string;

@@ -4,6 +4,7 @@
 @import './home.css';
 @import './pages.css';
 @import './motion.css';
+@import './product.css';
 
 @theme {
   --font-sans: 'Geist Variable', Arial, sans-serif;

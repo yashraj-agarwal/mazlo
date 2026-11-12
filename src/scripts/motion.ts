@@ -4,7 +4,7 @@ let generation = 0;
 
 const textSelector =
   'h1, h2, h3, .lede, .section-head p, .section-lead p, .long-copy p, .check-list li, .step-copy p, .form-intro, .contact-prompts li';
-const visualSelector = '.preview-frame, .project-visual, .system-diagram, .solution-window-front';
+const visualSelector = '.preview-frame, .project-visual, .system-diagram, .solution-demo';
 
 function splitWords(heading: HTMLElement) {
   const original = heading.firstChild;

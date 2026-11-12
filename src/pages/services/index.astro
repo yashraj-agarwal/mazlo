@@ -1,7 +1,7 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
-import DemoPanel from '../../components/DemoPanel.astro';
+import ServiceVisual from '../../components/ServiceVisual.astro';
 import Button from '../../components/Button.astro';
 import Icon from '../../components/Icon.astro';
 import Closing from '../../components/Closing.astro';
@@ -11,16 +11,16 @@ import { services } from '../../data/services';
   <PageIntro label="Services" title="Build the tools your business needs." description="From a customer-facing website to the systems behind it, we design, develop and integrate software around the work your team does." />
   <div class="container">
     {services.map((service, index) => (
-      <section class:list={['section', 'service-overview', { 'service-reverse': index % 2 === 1 }]}>
+      <section id={service.slug} class:list={['section', 'service-overview', { 'service-reverse': index % 2 === 1 }]}>
         <div class="service-overview-copy" data-reveal>
-          <span class="icon-tile"><Icon name={service.icon} size={22} /></span>
+          <span class="icon-tile"><Icon name={service.icon} size={22} draw /></span>
           <h2>{service.title}</h2>
           <p class="lede">{service.summary}</p>
           <p class="muted">{service.problem}</p>
           <ul class="check-list">{service.capabilities.slice(0, 3).map((item) => <li><Icon name="check" size={16} />{item.title}</li>)}</ul>
           <Button href={'/services/' + service.slug + '/'} variant="secondary">Explore {service.title.toLowerCase()}</Button>
         </div>
-        <div class:list={['preview-frame', 'preview-' + service.demo]} data-reveal><DemoPanel kind={service.demo} /></div>
+        <ServiceVisual kind={service.demo} />
       </section>
     ))}
     <section class="section editorial-grid">

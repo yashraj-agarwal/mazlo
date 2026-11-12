@@ -2,8 +2,10 @@
 import type { DemoKind } from '../data/services';
 import Icon from './Icon.astro';
 import ActivityChart from './ActivityChart.astro';
-interface Props { kind: DemoKind; variant?: 'full' | 'compact'; interactive?: boolean }
-const { kind, variant = 'full', interactive = false } = Astro.props;
+interface Props { kind: DemoKind; variant?: 'full' | 'compact'; interactive?: boolean; showcase?: boolean }
+const { kind, variant = 'full', interactive = false, showcase = false } = Astro.props;
+const canRun = showcase && (kind === 'workflow' || kind === 'whatsapp');
+const editorial = showcase && (kind === 'pipeline' || kind === 'store');
 const headings = {
   overview: ['Workspace', 'Operations overview'],
   web: ['Forma', 'Client portal'],
@@ -12,6 +14,7 @@ const headings = {
   api: ['System console', 'Operations API'],
   mobile: ['Fieldwork', 'Today’s assignments'],
   store: ['Stockroom', 'Inventory overview'],
+  whatsapp: ['Business inbox', 'WhatsApp enquiry demo'],
 };
 const columns = [
   { title: 'New', tone: 'blue', entries: [['Orchid Studio', 'Website enquiry', 'OS'], ['Kinfolk Supply', 'Referral', 'KS']] },
@@ -29,16 +32,33 @@ const metrics = [
   { label: 'Open orders', value: '24' },
   { label: 'Runs to review', value: '4' },
 ];
+const messages = [
+  { text: 'Hi, do you install equipment in Pune?', outgoing: false },
+  { text: 'Yes. What type of equipment and when do you need it installed?', outgoing: true },
+  { text: 'Two units, ideally next Thursday.', outgoing: false },
+  { text: 'Thanks. I’ll pass this to our installation team to confirm availability.', outgoing: true },
+];
+const stock = [
+  { item: 'Canvas tote', slug: 'canvas-tote', sku: 'BAG-104', quantity: 148, status: 'In stock' },
+  { item: 'Desk organiser', slug: 'desk-organiser', sku: 'DSK-210', quantity: 12, status: 'Low stock' },
+  { item: 'Notebook set', slug: 'notebook-set', sku: 'STN-084', quantity: 84, status: 'In stock' },
+  { item: 'Travel pouch', slug: 'travel-pouch', sku: 'BAG-136', quantity: 36, status: 'In stock' },
+];
 ---
-<div class:list={['demo-window', 'demo-' + kind, 'demo-' + variant]} role={interactive ? 'group' : 'img'} aria-label={headings[kind][1] + ', illustrative interface with sample data'}>
-  {kind !== 'overview' && (
+<div class:list={['demo-window', 'demo-' + kind, 'demo-' + variant, { 'demo-showcase': showcase, 'demo-editorial': editorial }]} role={interactive || canRun ? 'group' : 'img'} aria-label={headings[kind][1] + ', illustrative interface with sample data'} data-run-demo={canRun ? kind : undefined}>
+  {editorial ? (
+    <div class="editorial-demo-chrome" aria-hidden="true">
+      <span class="editorial-demo-brand"><i><Icon name={kind === 'pipeline' ? 'layers' : 'box'} size={15} /></i>{headings[kind][0]}</span>
+      <span class="editorial-demo-badge">Sample data</span>
+    </div>
+  ) : kind !== 'overview' && (
     <div class="demo-chrome" aria-hidden="true">
       <span class="demo-dots"><i></i><i></i><i></i></span>
       <span class="chrome-name">{headings[kind][0]}</span>
       <span class="demo-tag">Demo</span>
     </div>
   )}
-  <div class="demo-content" aria-hidden={interactive ? undefined : 'true'}>
+  <div class="demo-content" aria-hidden={interactive || canRun ? undefined : 'true'}>
     {kind === 'overview' && (
       <div class="monitor">
         <div class="monitor-heading">
@@ -58,26 +78,55 @@ const metrics = [
     )}
     {kind === 'pipeline' && (
       <div class="demo-main">
-        <div class="demo-title"><div><strong>Sales pipeline</strong><small>Manage opportunities across your team</small></div><span class="demo-action"><Icon name="plus" size={10} /> New lead</span></div>
+        <div class="demo-title"><div><strong>Sales pipeline</strong><small>Manage opportunities across your team</small></div>
+          {editorial ? <span class="editorial-demo-tag"><Icon name="users" size={13} /> Sales team</span> : <span class="demo-action"><Icon name="plus" size={10} /> New lead</span>}
+        </div>
+        {editorial && <div class="crm-overview">
+          <div><b>6</b><span>Open opportunities</span></div>
+          <div><b>2</b><span>Proposals in review</span></div>
+          <div><b>1</b><span>Upcoming call</span></div>
+        </div>}
         <div class="demo-board">
           {columns.map((column) => <div class="board-column">
             <div class="board-heading"><i class={column.tone}></i>{column.title}<span>{column.entries.length}</span></div>
-            {column.entries.map(([name, note, initials]) => <div class="board-card"><b>{name}</b><small>{note}</small><span class={column.tone}>{initials}</span></div>)}
+            {column.entries.map(([name, note, initials]) => <div class="board-card">
+              {editorial && <span class={column.tone}>{initials}</span>}
+              <div class="board-card-copy"><b>{name}</b><small>{note}</small></div>
+              {!editorial && <span class={column.tone}>{initials}</span>}
+            </div>)}
           </div>)}
         </div>
+        {showcase && <div class="demo-event"><span class="demo-avatar">JD</span><span><b>Discovery call booked</b><small>Orchid Studio · Jamie assigned</small></span><span class="demo-select">Tomorrow</span></div>}
       </div>
     )}
     {kind === 'workflow' && (
       <div class="demo-main workflow-main">
         <div class="demo-title"><div><strong>Lead intake workflow</strong><small>From enquiry to assigned opportunity</small></div><span class="demo-select"><i class="green-dot"></i> Enabled</span></div>
         <div class="workflow-canvas">
-          {steps.map((step) => <div class="workflow-node">
-            <span class:list={['node-icon', step.color]}><Icon name={step.icon} size={19} /></span>
+          {steps.map((step, index) => <div class="workflow-node" style={`--demo-step:${index}`}>
+            <span class:list={['node-icon', step.color]}><Icon name={step.icon} size={19} draw={showcase} /></span>
             <b>{step.title}</b><small>{step.description}</small>
           </div>)}
         </div>
-        <div class="workflow-log"><span><Icon name="check" size={12} /> Sample run complete</span><span class="run-completion"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" pathLength="1" /></svg>3 steps executed</span></div>
-        {interactive && <ActivityChart type="line" values={[9, 14, 12, 19, 22, 20, 32]} labels={['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']} label="Sample workflow runs by day" interactive />}
+        <div class="workflow-log"><span><Icon name="check" size={12} /> <span data-run-status role={canRun ? 'status' : undefined}>Sample run complete</span></span>{canRun ? <button type="button" class="demo-replay" data-run-button hidden><Icon name="bolt" size={13} /> Run example</button> : <span class="run-completion"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" pathLength="1" /></svg>3 steps executed</span>}</div>
+        {(interactive || showcase) && <ActivityChart type="line" values={[9, 14, 12, 19, 22, 20, 32]} labels={['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']} label="Sample workflow runs by day" interactive={interactive} />}
+      </div>
+    )}
+    {kind === 'whatsapp' && (
+      <div class="demo-main whatsapp-preview">
+        <div class="demo-title">
+          <div class="chat-heading"><span class="demo-avatar"><Icon name="message" size={15} /></span><div><strong>Installation enquiry</strong><small>WhatsApp Business · Sample conversation</small></div></div>
+          <span class="demo-select">Inbox</span>
+        </div>
+        <div class="demo-conversation">
+          {messages.map(({ text, outgoing }, index) => <div class:list={['chat-bubble', { outgoing }]} style={`--demo-step:${index}`}>
+            <span class="sr-only">{outgoing ? 'Automated reply: ' : 'Customer: '}</span>{text}
+            {outgoing && <Icon name="check" size={11} />}
+          </div>)}
+        </div>
+        <div class="workflow-log"><span><Icon name="users" size={13} /><span data-run-status role={canRun ? 'status' : undefined}>Enquiry assigned to the installation team</span></span>
+          {canRun && <button type="button" class="demo-replay" data-run-button hidden><Icon name="message" size={12} /> Replay chat</button>}
+        </div>
       </div>
     )}
     {kind === 'web' && (
@@ -98,6 +147,7 @@ const metrics = [
             ['POST', '/v1/webhooks', '202 Accepted'],
           ].map(([method, path, status]) => <div><b>{method}</b><code>{path}</code><span>{status}</span></div>)}
         </div>
+        {showcase && <div class="demo-event"><span class="demo-avatar"><Icon name="activity" size={15} /></span><span><b>Job completed</b><small>Order 0148 · Webhook delivered</small></span><span class="demo-select">200 OK</span></div>}
       </div>
     )}
     {kind === 'mobile' && (
@@ -105,23 +155,60 @@ const metrics = [
         <div><small>FIELD OPERATIONS</small><strong>Every job.<br />In hand.</strong><span>Assignments, notes and updates.</span></div>
         <div class="demo-phone">
           <i></i><small>MONDAY</small><b>Today’s work</b>
-          {['Site inspection', 'Equipment pickup', 'Customer follow-up'].map((task, index) => <div><Icon name={index === 0 ? 'pin' : index === 1 ? 'package' : 'message'} size={13} />{task}</div>)}
+          {['Site inspection', 'Equipment pickup', 'Customer follow-up'].map((task, index) => <div><Icon name={index === 0 ? 'pin' : index === 1 ? 'package' : 'message'} size={13} /><span>{task}{showcase && <small>{['09:00 · On site', '11:30 · Warehouse', '14:00 · Call'][index]}</small>}</span></div>)}
         </div>
       </div>
     )}
     {kind === 'store' && (
       <div class="demo-main">
-        <div class="demo-title"><div><strong>Inventory overview</strong><small>Stock, reservations and dispatch</small></div><span class="demo-select">All locations</span></div>
-        <div class="demo-table">
+        <div class="demo-title"><div><strong>Inventory overview</strong><small>Stock, reservations and dispatch</small></div><span class={editorial ? 'editorial-demo-tag' : 'demo-select'}>All locations</span></div>
+        {editorial && <div class="inventory-metrics">
+          {[['Open orders', '24'], ['Ready to ship', '8'], ['Reorder alerts', '1']].map(([label, value]) => <div><span>{label}</span><b>{value}</b></div>)}
+        </div>}
+        {editorial ? <div class="stock-catalogue">
+          {stock.map(({ item, slug, sku, quantity, status }) => <article class="stock-item">
+            <img src={`/demo-products/${slug}.webp`} alt="" width="208" height="208" loading="lazy" decoding="async" />
+            <div class="stock-item-details">
+              <small>{sku}</small>
+              <b>{item}</b>
+              <span>{quantity} available</span>
+              <span class:list={['stock-state', { 'stock-low': status === 'Low stock' }]}>{status}</span>
+            </div>
+          </article>)}
+        </div> : <div class="demo-table">
           <div class="table-head"><b>Product</b><span>Available</span><span>Status</span></div>
-          {[
-            ['Canvas tote', '148', 'In stock'],
-            ['Desk organiser', '12', 'Low stock'],
-            ['Notebook set', '84', 'In stock'],
-            ['Travel pouch', '36', 'In stock'],
-          ].map(([item, quantity, status]) => <div><b>{item}</b><span>{quantity}</span><span class:list={{ 'low-stock': status === 'Low stock' }}>{status}</span></div>)}
-        </div>
+          {stock.map(({ item, quantity, status }) => <div><b>{item}</b><span>{quantity}</span><span class:list={{ 'low-stock': status === 'Low stock' }}>{status}</span></div>)}
+        </div>}
       </div>
     )}
   </div>
 </div>
+<script>
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  const timers = new Map<number, () => void>();
+  window.addEventListener('pagehide', () => {
+    timers.forEach((finish, timer) => { clearTimeout(timer); finish(); });
+    timers.clear();
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-run-demo]').forEach((demo) => {
+    const button = demo.querySelector<HTMLButtonElement>('[data-run-button]');
+    const status = demo.querySelector<HTMLElement>('[data-run-status]');
+    if (!button || !status) return;
+    const completion = status.textContent;
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const finish = () => {
+        demo.removeAttribute('data-running');
+        status.textContent = completion;
+        button.disabled = false;
+      };
+      if (preference.matches) { status.textContent = 'Example complete. ' + completion; return; }
+      demo.setAttribute('data-running', '');
+      status.textContent = 'Running sample…';
+      button.disabled = true;
+      const timer = window.setTimeout(() => { timers.delete(timer); finish(); }, 1250);
+      timers.set(timer, finish);
+    });
+  });
+</script>

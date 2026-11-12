@@ -28,6 +28,7 @@ const transformations = [
   { before: 'Visitors struggle to take the next step', after: 'A clearer website', detail: 'Give each service a clear journey from discovery to enquiry, booking or purchase.' },
   { before: 'Internal tools with awkward workarounds', after: 'Purpose-built software', detail: 'Build a shared application around the rules and permissions your team uses every day.' },
 ];
+const solutionDemos = ['pipeline', 'whatsapp', 'store', 'workflow', 'web', 'api'] as const;
 const principles = [
   { title: 'Designed around your business', detail: 'We start with how your team works and what customers need. Those conversations shape the scope, interface and integrations.' },
   { title: 'Built to be maintained', detail: 'Clear architecture, documentation and a practical release process make it easier to improve the software after launch.' },
@@ -72,22 +73,26 @@ const principles = [
   </section>
 
   <section class="section container solutions-section">
-    <div class="solution-feature">
+    <div class="solution-feature" data-linked-demos>
       <div class="solution-feature-copy" data-reveal>
         <div class="eyebrow"><span></span> Business solutions</div>
         <h2>Less manual work. More room to grow.</h2>
         <p class="lede">Start with a bottleneck your team knows well. We’ll help you identify a practical way to remove it.</p>
         <div class="transformation-list">
-          {transformations.map((item, index) => <details open={index === 0}>
-            <summary><span>{item.before}</span><Icon name="down" size={16} /></summary>
-            <div><strong><Icon name="arrow" size={16} />{item.after}</strong><p>{item.detail}</p></div>
+          {transformations.map((item, index) => <details name="solution-examples" data-example={solutionDemos[index]} open={index === 0}>
+            <summary aria-controls={'solution-' + solutionDemos[index]}><span>{item.before}</span><Icon name="down" size={16} /></summary>
+            <div><strong><Icon name="arrow" size={16} />{item.after}</strong><p>{item.detail}</p><a class="solution-demo-anchor" href="#solutions-preview">View example <Icon name="arrow" size={14} /></a></div>
           </details>)}
         </div>
         <Button href="/solutions/" variant="text" icon="arrow">Explore business solutions</Button>
       </div>
-      <div class="solution-feature-visual" data-reveal>
-        <div class="solution-window-back"><DemoPanel kind="workflow" /></div>
-        <div class="solution-window-front"><DemoPanel kind="pipeline" /></div>
+      <div class="solution-feature-visual" id="solutions-preview" data-reveal>
+        <div class="solution-demo">
+          <p class="solution-demo-caption"><Icon name="layers" size={15} /> Interactive examples</p>
+          {solutionDemos.map((kind, index) => <div id={'solution-' + kind} data-solution-panel={kind} hidden={index !== 0}>
+            <DemoPanel kind={kind} showcase interactive={kind === 'workflow'} />
+          </div>)}
+        </div>
       </div>
     </div>
   </section>
@@ -117,3 +122,15 @@ const principles = [
   </section>
   <Closing startWithEmail />
 </MainLayout>
+<script>
+  const walkthrough = document.querySelector<HTMLElement>('[data-linked-demos]');
+  if (walkthrough) {
+    const options = Array.from(walkthrough.querySelectorAll<HTMLDetailsElement>('[data-example]'));
+    const panels = walkthrough.querySelectorAll<HTMLElement>('[data-solution-panel]');
+    walkthrough.dataset.demosReady = '';
+    options.forEach((option) => option.addEventListener('toggle', () => {
+      if (!option.open) return;
+      panels.forEach((panel) => { panel.hidden = panel.dataset.solutionPanel !== option.dataset.example; });
+    }));
+  }
+</script>

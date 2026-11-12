@@ -59,6 +59,8 @@ The four supplied screenshots define the visual direction for the wave, floating
 
 The hero light-wave artwork was generated with built-in ImageGen and optimized as `public/cobalt-wave-768.webp` and `public/cobalt-wave-1536.webp`. The dashboards and workflow illustrations are authored in HTML, CSS and SVG.
 
+Stockroom’s sample catalogue uses cropped WebP photographs under the [Pexels License](https://www.pexels.com/license/). [Canvas tote by Brando.ltd](https://www.pexels.com/photo/plain-tote-bag-9869067/) · [Desk supplies by Jean Haifa](https://www.pexels.com/photo/organized-office-desk-with-supplies-33619266/) · [Notebook by Benedetta Marchi](https://www.pexels.com/photo/a-pen-and-a-notebook-on-a-table-5104576/) · [Travel pouch by Deniz Gezer](https://www.pexels.com/photo/holiday-essentials-27685202/)
+
 <details>
 <summary>Hero artwork prompt</summary>
 

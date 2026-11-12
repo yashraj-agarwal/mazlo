@@ -1,6 +1,6 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro';
-import DemoPanel from '../../components/DemoPanel.astro';
+import ServiceVisual from '../../components/ServiceVisual.astro';
 import Button from '../../components/Button.astro';
 import Icon from '../../components/Icon.astro';
 import Closing from '../../components/Closing.astro';
@@ -24,7 +24,7 @@ const relevant = conceptProjects.find((project) => project.demo === service.demo
           <p class="lede">{service.introduction}</p>
           <Button href={'/contact/?service=' + service.slug}>Discuss a project</Button>
         </div>
-        <div class:list={['preview-frame', 'preview-' + service.demo]}><DemoPanel kind={service.demo} /></div>
+        <ServiceVisual kind={service.demo} detail />
       </div>
     </div>
   </section>

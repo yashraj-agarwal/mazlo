@@ -1,0 +1,47 @@
+---
+import type { DemoKind } from '../data/services';
+import { clientProjects } from '../data/projects';
+import ClientMockup from './ClientMockup.astro';
+import DemoPanel from './DemoPanel.astro';
+import Icon from './Icon.astro';
+
+interface Props { kind: DemoKind; detail?: boolean }
+const { kind, detail = false } = Astro.props;
+const client = kind === 'web'
+  ? clientProjects.find(({ slug }) => slug === (detail ? 'yashraj-design' : 'tourplanner'))
+  : undefined;
+---
+<div class:list={['preview-frame', 'service-visual', 'preview-' + kind, { 'service-client-visual': client }]} data-reveal>
+  {client ? (
+    <>
+      <ClientMockup project={client} priority={detail} />
+      <a class="service-capture-link" href={'/work/' + client.slug + '/'}>
+        {client.title}<Icon name="diagonal" size={15} />
+      </a>
+    </>
+  ) : kind === 'workflow' ? (
+    <div class="service-demo-switch" data-service-demo>
+      <div class="service-demo-controls" role="group" aria-label="Choose an automation example" hidden>
+        <button type="button" data-service-mode="workflow" aria-pressed="true"><Icon name="workflow" size={15} /> Workflow</button>
+        <button type="button" data-service-mode="whatsapp" aria-pressed="false"><Icon name="message" size={15} /> WhatsApp</button>
+      </div>
+      <div data-service-panel="workflow"><DemoPanel kind="workflow" showcase interactive /></div>
+      <div data-service-panel="whatsapp" hidden><DemoPanel kind="whatsapp" showcase /></div>
+    </div>
+  ) : (
+    <DemoPanel kind={kind === 'pipeline' && !detail ? 'store' : kind} showcase />
+  )}
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-service-demo]').forEach((demo) => {
+    const controls = demo.querySelector<HTMLElement>('.service-demo-controls');
+    if (!controls) return;
+    controls.hidden = false;
+    const buttons = Array.from(controls.querySelectorAll<HTMLButtonElement>('button'));
+    const panels = demo.querySelectorAll<HTMLElement>('[data-service-panel]');
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+      panels.forEach((panel) => { panel.hidden = panel.dataset.servicePanel !== button.dataset.serviceMode; });
+    }));
+  });
+</script>
