@@ -4,7 +4,7 @@ An Astro website for an independent software engineering agency. **Veyraform** i
 
 ## Run locally
 
-Use Node.js 24 LTS, or Node.js 22.23.4 or newer.
+Use Node.js 24 LTS.
 
 ```sh
 npm ci
@@ -34,6 +34,12 @@ Add a service or project in its data file. Astro generates its detail route duri
 2. Set `PUBLIC_SITE_URL`, `PUBLIC_CONTACT_EMAIL`, and optionally `PUBLIC_CONTACT_PHONE` in the **build** environment. See `.env.example`. The site URL drives canonical links, social sharing URLs and the sitemap.
 3. Build on a Node host with `npm ci` and `npm run build`, then run `npm start`. If building elsewhere, deploy the complete `dist/` directory with `package.json` and `package-lock.json`, run `npm ci --omit=dev` on the host, and start the server. Use the host’s assigned `PORT` and bind `HOST=0.0.0.0` when required. Serve the public domain over HTTPS, preserve the external host and scheme, and have the reverse proxy overwrite client-supplied forwarding headers.
 4. Set `ENQUIRY_WEBHOOK_URL` and, if required by your receiver, `ENQUIRY_WEBHOOK_TOKEN` in the **server runtime** environment. Send a test enquiry from the deployed domain and confirm it reaches the intended inbox or storage.
+
+## Deploy on Vercel
+
+Import this repository with the Astro framework preset and keep the default build and output settings. Select Node.js 24.x in the Vercel project settings. The build selects the Vercel adapter automatically and deploys the enquiry route as a function. Leave Vercel’s system environment variables exposed to the build.
+
+Set `PUBLIC_SITE_URL` if you use a custom domain, and add your contact and webhook variables under the project’s Environment Variables settings. Redeploy after changing them.
 
 ## Enquiry delivery
 
