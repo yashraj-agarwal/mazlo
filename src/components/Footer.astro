@@ -8,7 +8,7 @@ import Brand from './Brand.astro';
     <div class="footer-grid">
       <div><Brand /><p>{brand.description}</p></div>
       <div><h2>Services</h2>{services.map((service) => <a href={'/services/' + service.slug + '/'}>{service.title}</a>)}</div>
-      <div><h2>Company</h2>{navigation.filter((item) => item.url !== '/' && item.url !== '/services/').map((item) => <a href={item.url}>{item.label}</a>)}</div>
+      <div><h2>Company</h2>{navigation.filter((item) => item.url !== '/services/').map((item) => <a href={item.url}>{item.label}</a>)}<a href="/solutions/">Solutions</a></div>
       <div>
         <h2>Contact</h2>
         {brand.email.endsWith('.example') ? <a href="/contact/">Project enquiries</a> : <a href={'mailto:' + brand.email}>{brand.email}</a>}

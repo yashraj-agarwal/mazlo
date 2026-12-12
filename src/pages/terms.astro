@@ -1,10 +1,9 @@
 ---
-import MainLayout from '../layouts/MainLayout.astro';
-import PageIntro from '../components/PageIntro.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
 ---
-<MainLayout title="Terms of Use" description="Terms for using the studio website and its illustrative software demonstrations.">
-  <PageIntro label="Legal" title="Terms of use" description="These terms cover use of the studio website and its concept demonstrations." />
-  <div class="section container long-copy">
+<SiteLayout title="Terms of Use" description="Terms for using the Veyraform website, design references and illustrative software demonstrations.">
+  <main id="main" class="section-wrap editorial-page">
+    <h1>Terms of use</h1>
     <h2>Website content</h2>
     <p>The site describes services and showcases illustrative software concepts. Sample data and screens are provided to explain how an approach could work.</p>
     <h2>Project enquiries</h2>
@@ -13,5 +12,5 @@ import PageIntro from '../components/PageIntro.astro';
     <p>Use the site and its forms lawfully. Avoid interfering with site operation, submitting spam or sharing information you lack permission to disclose.</p>
     <h2>Questions</h2>
     <p>Reach the studio through the <a href="/contact/">contact page</a> with any questions about these terms.</p>
-  </div>
-</MainLayout>
+  </main>
+</SiteLayout>

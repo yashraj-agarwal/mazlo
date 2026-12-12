@@ -1,6 +1,6 @@
 export const brand = {
   name: 'Veyraform',
-  logo: '/mark.svg',
+  logo: '/brand/veyraform-mark.svg',
   tagline: 'Software for the way you work.',
   description:
     'An independent software engineering studio building websites, business systems and automation for growing teams.',
@@ -16,10 +16,9 @@ export const brand = {
 };
 
 export const navigation = [
-  { label: 'Home', url: '/' },
   { label: 'Services', url: '/services/' },
-  { label: 'Solutions', url: '/solutions/' },
-  { label: 'Our work', url: '/work/' },
+  { label: 'Work', url: '/work/' },
+  { label: 'Designs', url: '/designs/' },
+  { label: 'Pricing', url: '/#pricing' },
   { label: 'About', url: '/about/' },
-  { label: 'Contact', url: '/contact/' },
 ];

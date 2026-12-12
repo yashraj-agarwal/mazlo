@@ -1,0 +1,34 @@
+.brand-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.brand-intro[hidden] { display: none; }
+.intro-curtain { position: absolute; inset: 0; background: #efefef; }
+.intro-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(70vw, 300px);
+  aspect-ratio: 1;
+}
+.intro-optics { position: absolute; inset: 0; z-index: 1; height: 100%; width: 100%; opacity: 0; }
+.intro-symbol { position: relative; display: block; width: 58%; height: auto; }
+.intro-lens {
+  position: absolute;
+  inset: 14%;
+  border-radius: 30%;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse at 90% 8%, #ffffff 4%, #ffd8cd8c 28%, transparent 52%),
+    linear-gradient(145deg, #ffffffb8, #ffffff22 62%, #f2ab994d);
+  box-shadow: inset 1px 2px 3px #fff, inset -1px -2px 6px #6b435034, 0 14px 38px #39212419;
+}
+.navigation.intro-docking .preview-wordmark img { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .brand-intro { display: none; }
+  .navigation.intro-docking .preview-wordmark img { opacity: 1; }
+}

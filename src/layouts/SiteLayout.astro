@@ -1,0 +1,61 @@
+---
+import '../styles/design-preview.css';
+import '../styles/preview-refinement.css';
+import '../styles/preview-polish.css';
+import '../styles/preview-finish.css';
+import SiteBrand from '../components/SiteBrand.astro';
+import BrandIntro from '../components/BrandIntro.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteMetadata from '../components/SiteMetadata.astro';
+
+interface Props { title: string; description: string; contactPage?: boolean; home?: boolean; noindex?: boolean }
+const { title, description, contactPage = false, home = false, noindex = false } = Astro.props;
+const links = [
+  { name: 'Services', href: '/services/' },
+  { name: 'Work', href: '/work/' },
+  { name: 'Designs', href: '/designs/' },
+  { name: 'Pricing', href: '/#pricing' },
+  { name: 'About', href: '/about/' },
+];
+const contact = contactPage ? '#enquiry' : '/contact/';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#efefef" />
+    <SiteMetadata {title} {description} {home} {noindex} />
+    <link rel="preload" href="/design-preview/urbanist-latin.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body id="top" tabindex="-1">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="navigation">
+      <SiteBrand href="/" />
+      <nav aria-label="Main navigation">
+        {links.map(link => (
+          <a class:list={[{ active: Astro.url.pathname.startsWith(link.href) }]}
+             aria-current={Astro.url.pathname === link.href ? 'page' : undefined} href={link.href}>{link.name}</a>
+        ))}
+      </nav>
+      <a class="pill dark nav-cta" href={contact}>Start a Project</a>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+    </header>
+    {home && <BrandIntro />}
+    <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation" hidden>
+      {links.map(link => <a aria-current={Astro.url.pathname === link.href ? 'page' : undefined} href={link.href}>{link.name}</a>)}
+      <a href={contact}>Start a Project ↗</a>
+    </nav>
+    <slot />
+    <SiteFooter />
+    {['top', 'bottom'].map(edge => (
+      <div class={`screen-edge screen-edge-${edge}`} aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+    ))}
+    <a href="#top" class="back-top" aria-label="Back to top" hidden><span aria-hidden="true">↑</span></a>
+    <script>
+      import '../scripts/design-preview';
+    </script>
+  </body>
+</html>

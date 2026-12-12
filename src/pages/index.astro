@@ -1,136 +1,182 @@
 ---
-import MainLayout from '../layouts/MainLayout.astro';
-import Hero from '../components/Hero.astro';
-import Icon from '../components/Icon.astro';
-import Button from '../components/Button.astro';
-import Closing from '../components/Closing.astro';
-import ServiceCard from '../components/ServiceCard.astro';
-import ConnectedSystems from '../components/ConnectedSystems.astro';
-import Process from '../components/Process.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import DemoPanel from '../components/DemoPanel.astro';
-import { services } from '../data/services';
-import { clientProjects } from '../data/projects';
-
-const capabilities = [
-  ['code', 'Custom software'],
-  ['workflow', 'Business automation'],
-  ['layers', 'CRM & ERP'],
-  ['globe', 'Web applications'],
-  ['bolt', 'AI integration'],
-  ['database', 'API development'],
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { clientProjects } from '../data/client-projects';
+import { caseStories, faqs, plans, reviews } from '../data/preview-content';
+const bookingUrl = import.meta.env.PUBLIC_BOOKING_URL?.trim() || '/contact/';
+const callLabel = bookingUrl === '/contact/' ? 'Request a discovery call' : 'Book a discovery call';
+const services = [
+  { name: 'Websites & Digital Experiences', text: 'A distinctive website that makes your business easy to understand—and easy to choose. Strategy, design and development, together.', items: ['Brand-led web design', 'Responsive development', 'Conversion-focused journeys'] },
+  { name: 'Web Apps & Business Systems', text: 'Turn spreadsheets and disconnected tools into a system built around the way your team works.', items: ['Custom dashboards & CRMs', 'Customer portals', 'Integrations & reporting'] },
+  { name: 'AI & Workflow Automation', text: 'Put repetitive work on autopilot with carefully scoped automations and AI features that solve a real problem.', items: ['Workflow discovery', 'AI-assisted tools', 'Connected business systems'] },
+  { name: 'Product Design & Prototyping', text: 'Find the right direction before investing in a full build. Map the journey, explore the interface and test a working prototype.', items: ['UX research & flows', 'Interface design', 'Interactive prototypes'] },
 ];
-const transformations = [
-  { before: 'Leads scattered across inboxes', after: 'A shared CRM', detail: 'Capture every enquiry, assign an owner and track follow-ups from one pipeline.' },
-  { before: 'Repetitive customer messages', after: 'WhatsApp automation', detail: 'Send routine confirmations and updates automatically, with a handoff for conversations that need a person.' },
-  { before: 'Orders and stock tracked separately', after: 'Connected operations', detail: 'Bring orders, reservations and available stock into one view so teams can coordinate fulfilment.' },
-  { before: 'The same data entered twice', after: 'Automated workflows', detail: 'Move information between systems as work happens and surface exceptions for review.' },
-  { before: 'Visitors struggle to take the next step', after: 'A clearer website', detail: 'Give each service a clear journey from discovery to enquiry, booking or purchase.' },
-  { before: 'Internal tools with awkward workarounds', after: 'Purpose-built software', detail: 'Build a shared application around the rules and permissions your team uses every day.' },
+const steps = [
+  { title: 'Discover & Scope', text: 'We understand your business, map the user journey and agree on scope, priorities and a clear estimate.', icon: '◎', time: 'A clear starting point' },
+  { title: 'Design & Build', text: 'See the direction early. Review real progress as we turn the approved design into a working product.', icon: '✳', time: 'Visible progress' },
+  { title: 'Launch & Improve', text: 'We test the details, support your launch and hand over a product your team can confidently use.', icon: '↗', time: 'A supported handover' },
 ];
-const solutionDemos = ['pipeline', 'whatsapp', 'store', 'workflow', 'web', 'api'] as const;
-const principles = [
-  { title: 'Designed around your business', detail: 'We start with how your team works and what customers need. Those conversations shape the scope, interface and integrations.' },
-  { title: 'Built to be maintained', detail: 'Clear architecture, documentation and a practical release process make it easier to improve the software after launch.' },
-  { title: 'Clear decisions at every stage', detail: 'You see work in progress, understand the trade-offs and know which decisions need your input.' },
-  { title: 'A plan for after launch', detail: 'We agree how to handle monitoring, fixes and improvements before the system goes live.' },
+const selected = ['tourplanner', 'universal-systems', 'luxore'] as const;
+const featuredWork = selected.map(slug => ({ project: clientProjects.find(item => item.slug === slug)!, story: caseStories[slug] }));
+const newWork = [
+  {
+    slug: 'elements', name: 'ELEMENTS', category: 'Fitness website concept',
+    url: 'https://elements-gym-mu.vercel.app/',
+    overview: 'A concept site for a Manipal gym, with training programmes and membership enquiries.',
+    capture: 'ELEMENTS homepage with a boxer and the Strength, Skill, Discipline headline',
+    detail: 'The training page groups programmes so visitors can compare disciplines before enquiring.',
+  },
+  {
+    slug: 'rukn', name: 'RUKN', category: 'Equipment rental',
+    url: 'https://rental-company-olive.vercel.app/en',
+    overview: 'A bilingual equipment catalogue and quote enquiry site for rentals in Saudi Arabia.',
+    capture: 'RUKN equipment catalogue with machinery and category navigation',
+    detail: 'The tracked excavator page brings equipment details and the quote enquiry together.',
+  },
+];
+const workflow = [
+  { icon: '✉', label: 'Enquiry' },
+  { icon: '⇄', label: 'Routing' },
+  { icon: '✓', label: 'Follow-up' },
 ];
 ---
-<MainLayout title="Custom Software, Web Development & Automation" description="Custom software, websites, CRM and automation for startups and growing businesses in India and internationally." home>
-  <Hero />
-  <div class="capability-strip">
-    <ul class="container" aria-label="Capabilities">
-      {capabilities.map(([icon, label]) => <li><Icon name={icon} size={17} />{label}</li>)}
-    </ul>
-  </div>
-
-  <section class="section container intro-section">
-    <div class="intro-heading" data-reveal>
-      <div class="framed-kicker"><span>Your technology partner</span></div>
-      <h2>Make your tools work together.</h2>
-    </div>
-    <div class="intro-layout intro-feature">
-      <div data-reveal>
-        <h3>One connected workspace.</h3>
-        <p>When sales, support and operations run in separate tools, your team spends time moving information around. We build the websites, systems and integrations that put the right information where it’s needed.</p>
-        <Button href="/about/" variant="secondary" icon="arrow">Get to know us</Button>
-      </div>
-      <ConnectedSystems />
-    </div>
-  </section>
-
-  <section class="section services-section">
-    <div class="container">
-      <div class="section-head" data-reveal>
-        <div><div class="eyebrow"><span></span> Services</div><h2>What we build.</h2><p>From a first website to the systems behind a growing business.</p></div>
-        <Button href="/services/" variant="secondary" icon="arrow">All services</Button>
-      </div>
-      <div class="service-grid" data-stagger>
-        {services.slice(0, 4).map((service, index) => <ServiceCard service={service} number={String(index + 1).padStart(2, '0')} />)}
-      </div>
-      <div class="service-note"><Icon name="phone" size={19} /><span>Need an iOS or Android app?</span><Button href="/services/mobile-development/" variant="text" icon="arrow">Explore mobile development</Button></div>
-    </div>
-  </section>
-
-  <section class="section container solutions-section">
-    <div class="solution-feature" data-linked-demos>
-      <div class="solution-feature-copy" data-reveal>
-        <div class="eyebrow"><span></span> Business solutions</div>
-        <h2>Less manual work. More room to grow.</h2>
-        <p class="lede">Start with a bottleneck your team knows well. We’ll help you identify a practical way to remove it.</p>
-        <div class="transformation-list">
-          {transformations.map((item, index) => <details name="solution-examples" data-example={solutionDemos[index]} open={index === 0}>
-            <summary aria-controls={'solution-' + solutionDemos[index]}><span>{item.before}</span><Icon name="down" size={16} /></summary>
-            <div><strong><Icon name="arrow" size={16} />{item.after}</strong><p>{item.detail}</p><a class="solution-demo-anchor" href="#solutions-preview">View example <Icon name="arrow" size={14} /></a></div>
-          </details>)}
+<SiteLayout home title="Custom Web Design & Software Development" description="Custom websites, software and automation for teams in India and worldwide.">
+    <main id="main">
+      <section class="hero" id="home">
+        <div class="hero-surface" aria-hidden="true"></div>
+        <div class="hero-content">
+          <span class="eyebrow hero-badge"><span aria-hidden="true">✦</span> Independent design & software studio</span>
+          <h1>Websites & software<br /><span class="hero-second">built around you.</span></h1>
+          <p>We design and build custom websites, portals and automations around how your customers buy and how your team works.</p>
+          <div class="button-row"><a class="pill dark" href="#contact">{callLabel} <span aria-hidden="true">↗</span></a><a class="pill light" href="#works">See our work</a></div>
         </div>
-        <Button href="/solutions/" variant="text" icon="arrow">Explore business solutions</Button>
-      </div>
-      <div class="solution-feature-visual" id="solutions-preview" data-reveal>
-        <div class="solution-demo">
-          <p class="solution-demo-caption"><Icon name="layers" size={15} /> Interactive examples</p>
-          {solutionDemos.map((kind, index) => <div id={'solution-' + kind} data-solution-panel={kind} hidden={index !== 0}>
-            <DemoPanel kind={kind} showcase interactive={kind === 'workflow'} />
-          </div>)}
+        <a class="scroll-cue" href="#about">Scroll for more <span aria-hidden="true">↓</span></a>
+      </section>
+
+      <section class="about section-wrap" id="about">
+        <div class="section-heading reveal"><h2>Start with how<br /><span>your business works.</span></h2></div>
+        <div class="about-grid">
+          <article class="world-card reveal"><span class="availability"><i></i> Available for worldwide projects</span><h3>Based in India.<br /><em>Building beyond borders.</em></h3><a class="pill dark" href="#contact">Start a Project</a><div class="globe" aria-hidden="true"><div class="globe-ring r1"></div><div class="globe-ring r2"></div><div class="globe-ring r3"></div><div class="globe-lat l1"></div><div class="globe-lat l2"></div><span class="globe-dot"></span></div><span class="world-coordinates">INDIA · WORKING WORLDWIDE</span></article>
+          <div class="about-right">
+            <article class="raised proof-card reveal"><p>A travel enquiry, a distributor’s coverage map, a fashion catalogue. <strong>Each starts with a different brief.</strong></p><a class="text-link" href="#works">Read the case studies <span aria-hidden="true">↗</span></a></article>
+            <div class="about-copy reveal"><p>Talk directly with the people designing and building your project.</p></div>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <section class="section process-section">
-    <div class="container">
-      <div class="section-lead" data-reveal><div class="eyebrow"><span></span> How we work</div><h2>From first conversation to launch.</h2><p>You can review decisions and see the software take shape at each stage.</p></div>
-      <Process />
-    </div>
-  </section>
+      <section class="services section-wrap" id="services">
+        <div class="section-heading reveal"><h2>What we can build for you.</h2><p>A site that brings in enquiries, a portal that gives customers access, or an automation that saves your team a manual step.</p><p><a class="text-link" href="/services/">Explore all services ↗</a></p></div>
+        <div class="services-grid">
+          <figure class="service-art raised reveal workflow-art">
+            <div class="art-grid" aria-hidden="true"></div>
+            <figcaption>Example workflow</figcaption>
+            <ol class="workflow-steps">
+              {workflow.map(step => (
+                <li><span class="workflow-icon" aria-hidden="true">{step.icon}</span><span>{step.label}</span></li>
+              ))}
+            </ol>
+          </figure>
+          <div class="service-list reveal">{services.map((service, index) => <details name="services" open={index === 0}><summary><span>{service.name}</span><span class="service-number">(0{index + 1})</span><span class="expand" aria-hidden="true">+</span></summary><div class="detail-body"><p>{service.text}</p><ul>{service.items.map(item => <li>{item}</li>)}</ul></div></details>)}</div>
+        </div>
+      </section>
 
-  <section class="section container">
-    <div class="section-head" data-reveal>
-      <div><div class="eyebrow"><span></span> Selected work</div><h2>Ideas you can see in action.</h2><p>Explore websites and web applications built for clients.</p></div>
-      <Button href="/work/" variant="secondary" icon="arrow">View all work</Button>
-    </div>
-    <div class="project-grid" data-stagger>{clientProjects.slice(0, 2).map((project) => <ProjectCard project={project} />)}</div>
-  </section>
+      <section class="works section-wrap" id="works">
+        <div class="section-heading reveal"><h2>Selected client work.</h2><p>Three different briefs, from bespoke travel to technology distribution and retail.</p></div>
+        <div class="case-list">
+          {featuredWork.map(({ project, story }, index) => (
+            <article class="case-study reveal">
+              <div class:list={['case-visual', `case-${index}`]}>
+                <img class="case-desktop" src={`/work-captures/${project.slug}-desktop-small.webp`}
+                  srcset={`/work-captures/${project.slug}-desktop-small.webp 680w, /work-captures/${project.slug}-desktop.webp 1280w`}
+                  sizes="(max-width: 650px) 78vw, (max-width: 1440px) 44vw, 640px"
+                  width="680" height="472" alt={project.capture} loading="lazy" decoding="async" />
+                <img class="case-phone" src={`/work-captures/${project.slug}-mobile.webp`} width="360" height="779" alt={`${project.title} on mobile`} loading="lazy" decoding="async" />
+              </div>
+              <div class="case-copy">
+                <p class="case-sector">{project.industry}</p>
+                <h3>{project.title}</h3>
+                <dl><dt>Brief</dt><dd>{story.need}</dd><dt>Approach</dt><dd>{story.approach}</dd><dt>Delivered</dt><dd>{story.delivery}</dd></dl>
+                <div class="case-links">
+                  <a class="text-link" href={`/work/${project.slug}/`}>Project details <span aria-hidden="true">↗</span></a>
+                  <a class="text-link" href={project.url} target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+        <h3 class="more-work">More projects</h3>
+        <div class="new-work-grid">
+          {newWork.map(project => (
+            <article class="new-work-card reveal">
+              <a class:list={['work-image', 'new-work-image', project.slug]} href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${project.name} (opens in a new tab)`}>
+                <img class="new-work-desktop" src={`/design-preview/${project.slug}-wide.webp`} width="1120" height={project.slug === 'elements' ? 630 : 699} alt={project.capture} loading="lazy" decoding="async" />
+                <img class="new-work-phone" src={`/design-preview/${project.slug}-detail.webp`} width="376" height="752" alt="" loading="lazy" decoding="async" />
+                <span class="work-open" aria-hidden="true">↗</span>
+              </a>
+              <div class="work-title"><h3>{project.name}</h3><span>{project.category}</span></div>
+              <p>{project.overview}</p>
+              <details class="project-detail">
+                <summary>View detail <span class="expand" aria-hidden="true">+</span></summary>
+                <figure class="detail-figure">
+                  <img src={`/design-preview/${project.slug}-detail.webp`} width="376" height="752" alt={`${project.name} detail page on mobile`} loading="lazy" decoding="async" />
+                  <figcaption>{project.detail}</figcaption>
+                </figure>
+              </details>
+            </article>
+          ))}
+        </div>
+        <div class="work-grid">{clientProjects.filter(project => !(project.slug in caseStories)).map((project,index) => <article class:list={['work-card', 'reveal', `work-${index+3}`]}><a class="work-image" href={`/work/${project.slug}/`} aria-label={`Read about ${project.title}`}><span class="work-tag">{project.industry}</span><div class="mock-browser"><img src={`/work-captures/${project.slug}-desktop-small.webp`} width="680" height="472" alt={project.capture} loading="lazy" /></div><span class="work-open" aria-hidden="true">↗</span></a><div class="work-title"><h3>{project.title}</h3></div><p>{project.summary}</p></article>)}</div>
+        <div class="work-call"><a class="pill dark" href="#contact">{callLabel} <span aria-hidden="true">↗</span></a></div>
+      </section>
 
-  <section class="section container principles-section">
-    <div class="editorial-grid">
-      <div data-reveal><div class="eyebrow"><span></span> Working with us</div><h2>Good technology should make business simpler.</h2></div>
-      <div class="principle-list">
-        {principles.map((item) => <article data-reveal><Icon name="check" size={18} /><div><h3>{item.title}</h3><p>{item.detail}</p></div></article>)}
-      </div>
-    </div>
-  </section>
-  <Closing startWithEmail />
-</MainLayout>
-<script>
-  const walkthrough = document.querySelector<HTMLElement>('[data-linked-demos]');
-  if (walkthrough) {
-    const options = Array.from(walkthrough.querySelectorAll<HTMLDetailsElement>('[data-example]'));
-    const panels = walkthrough.querySelectorAll<HTMLElement>('[data-solution-panel]');
-    walkthrough.dataset.demosReady = '';
-    options.forEach((option) => option.addEventListener('toggle', () => {
-      if (!option.open) return;
-      panels.forEach((panel) => { panel.hidden = panel.dataset.solutionPanel !== option.dataset.example; });
-    }));
-  }
-</script>
+      {reviews.length > 0 && (
+        <section class="section-wrap reviews">
+          <div class="section-heading reveal"><h2>What clients say.</h2></div>
+          <div class="review-grid">
+            {reviews.map(review => (
+              <figure class="raised review reveal">
+                <blockquote>{review.quote}</blockquote>
+                <figcaption><strong>{review.name}</strong><br />{review.attribution}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section class="process section-wrap" id="process">
+        <div class="process-top"><div class="section-heading reveal"><h2>How we work.</h2></div></div>
+        <ol class="process-grid reveal">
+          {steps.map(step => (
+            <li class="raised process-card">
+              <span class="process-icon" aria-hidden="true">{step.icon}</span>
+              <h3>{step.title}</h3><p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="pricing section-wrap" id="pricing">
+        <div class="section-heading reveal"><h2>What it costs to start.</h2><p>See what each package covers. We’ll confirm your scope and quote before we begin.</p></div>
+        <div class="currency-control reveal" role="group" aria-label="Pricing currency">
+          <button type="button" data-currency="INR" aria-pressed="true">INR ₹</button>
+          <button type="button" data-currency="USD" aria-pressed="false">USD $</button>
+        </div>
+        <p class="currency-status" role="status"></p>
+        <div class="pricing-grid">
+          {plans.map(plan => (
+            <article class:list={['raised','pricing-card','reveal',{featured:plan.featured}]}>
+              <h3>{plan.title}</h3><p>{plan.desc}</p>
+              <div class="plan-price"><span class="from">Starting from</span><strong data-inr={`₹${plan.inr}`} data-usd={`$${plan.usd}`}>₹{plan.inr}</strong><span class="one-time">per project</span></div>
+              <a class:list={['pill',plan.featured ? 'dark' : 'light']} href={`/contact/?service=${plan.service}`}>Discuss {plan.title.toLowerCase()} <span aria-hidden="true">↗</span></a>
+              <ul>{plan.items.map(item => <li><span aria-hidden="true">✓</span>{item}</li>)}</ul><small>{plan.note}</small>
+            </article>
+          ))}
+        </div>
+        <div class="automation-row reveal"><p>Need one workflow automated? <strong data-inr="From ₹18,000" data-usd="From $450">From ₹18,000</strong></p><a class="text-link" href="#contact">Talk through the workflow <span aria-hidden="true">↗</span></a></div>
+        <p class="pricing-note">Starting rates for India (INR) and international clients (USD). Applicable taxes, hosting and third-party costs are separate.</p>
+      </section>
+
+      <section class="faq section-wrap"><div class="section-heading reveal"><span class="eyebrow">A Few Good Questions</span><h2>Before we<br /><span>get started.</span></h2></div><div class="faq-list reveal">{faqs.map(([q,a]) => <details name="faq"><summary>{q}<span class="expand" aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></section>
+
+      <section class="contact section-wrap" id="contact"><div class="contact-surface reveal"><h2>Tell us what you<br /><span>need to build.</span></h2><p>In a free 20-minute call, we’ll talk through your goals, budget and what to build first.</p><a class="pill light" href={bookingUrl}>{callLabel} <span aria-hidden="true">↗</span></a><span class="call-note">{bookingUrl === '/contact/' ? 'Send a short brief and we’ll arrange a time.' : 'Choose a time that works in your time zone.'}</span></div></section>
+    </main>
+</SiteLayout>

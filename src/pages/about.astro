@@ -1,34 +1,18 @@
 ---
-import MainLayout from '../layouts/MainLayout.astro';
-import PageIntro from '../components/PageIntro.astro';
-import Icon from '../components/Icon.astro';
-import Button from '../components/Button.astro';
-import Closing from '../components/Closing.astro';
-import Process from '../components/Process.astro';
-import { brand } from '../data/brand';
+import SiteLayout from '../layouts/SiteLayout.astro';
 ---
-<MainLayout title="About the Studio" description="Learn how our independent software engineering studio approaches design, development and long-term support.">
-  <PageIntro label="About the studio" title="Good software starts with understanding the work." description={brand.description}>
-    <Button href="/contact/">Start a conversation</Button>
-  </PageIntro>
-  <section class="section container editorial-grid">
-    <div data-reveal><div class="eyebrow"><span></span> Our philosophy</div><h2>Make the everyday work easier.</h2></div>
-    <div class="long-copy" data-reveal>
-      <p class="lede">A growing business needs tools its team can understand, use and improve. We begin by learning how your team works, where information is lost and which changes would make the greatest difference.</p>
-      <p>Sometimes the answer is a clearer website or one integration. Sometimes it’s a shared system for the work people manage in spreadsheets. We scope the project around the outcome, then agree how we’ll know the software is ready.</p>
-      <Button href="/services/" variant="text" icon="arrow">See what we build</Button>
-    </div>
-  </section>
-  <section class="section process-section">
-    <div class="container"><div class="section-lead"><div class="eyebrow"><span></span> Our approach</div><h2>Work in the open.</h2><p>We keep decisions, progress and trade-offs visible from the first conversation through launch.</p></div><Process /></div>
-  </section>
-  <section class="section container">
-    <div class="section-lead"><div class="eyebrow"><span></span> Our commitment</div><h2>Build for life after launch.</h2></div>
-    <div class="feature-grid">
-      <article class="info-card" data-reveal><span class="icon-tile"><Icon name="code" size={21} /></span><h3>Maintainable engineering</h3><p>Readable code, documented interfaces and an agreed deployment process make future changes easier to plan.</p></article>
-      <article class="info-card" data-reveal><span class="icon-tile"><Icon name="shield" size={21} /></span><h3>Practical quality checks</h3><p>We test the workflows people depend on, including validation, permissions, errors and recovery.</p></article>
-      <article class="info-card" data-reveal><span class="icon-tile"><Icon name="message" size={21} /></span><h3>A clear handover</h3><p>We agree what your team needs to own the software and where ongoing technical support fits.</p></article>
-    </div>
-  </section>
-  <Closing />
-</MainLayout>
+<SiteLayout title="About the Studio" description="Meet Veyraform, an independent design and software studio in India working with clients worldwide.">
+  <main id="main" class="section-wrap editorial-page">
+    <h1>Meet Veyraform<span>.</span></h1>
+    <p>Veyraform is an independent design and software studio based in India. Yash Raj Agarwal leads the work on websites, business systems and automation for teams in India and abroad.</p>
+    <h2>How we work</h2>
+    <p>We start by understanding what customers need to do and where your team gets stuck. Before development begins, we agree on scope, show the proposed direction and decide how we’ll know the work is ready. At handover, we walk your team through the build and the accounts it needs to run it.</p>
+    <h2>See the work</h2>
+    <ul>
+      <li><a href="/work/tourplanner/">Tour Planner</a> — a travel site built around bespoke enquiries.</li>
+      <li><a href="/work/universal-systems/">Universal Systems</a> — coverage and brand information for distribution partners.</li>
+      <li><a href="/work/luxore/">LUXORÉ</a> — a fashion catalogue with a direct enquiry path.</li>
+    </ul>
+    <p><a class="pill dark" href="/contact/">Start a project ↗</a></p>
+  </main>
+</SiteLayout>

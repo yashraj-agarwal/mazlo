@@ -7,11 +7,19 @@ export const serviceOptions = [
   { value: 'not-sure', label: 'I’m still exploring' },
 ];
 export const budgetOptions = [
+  { value: 'inr-under-40000', label: 'INR · Under ₹40,000' },
+  { value: 'inr-40000-125000', label: 'INR · ₹40,000–₹1,25,000' },
+  { value: 'inr-125000-plus', label: 'INR · Over ₹1,25,000' },
+  { value: 'usd-under-1000', label: 'USD · Under $1,000' },
+  { value: 'usd-1000-3000', label: 'USD · $1,000–$3,000' },
+  { value: 'usd-3000-plus', label: 'USD · Over $3,000' },
+  { value: 'to-discuss', label: 'Let’s discuss' },
+];
+const legacyBudgetOptions = [
   { value: 'under-5000', label: 'Under USD $5,000' },
   { value: '5000-15000', label: 'USD $5,000–$15,000' },
   { value: '15000-40000', label: 'USD $15,000–$40,000' },
   { value: '40000-plus', label: 'USD $40,000+' },
-  { value: 'to-discuss', label: 'Let’s discuss' },
 ];
 export const contactMethods = [
   { value: 'email', label: 'Email' },
@@ -41,7 +49,7 @@ export function validateEnquiry(input: URLSearchParams) {
   if (fields.company.length > 120) errors.company = 'Enter a company name of up to 120 characters.';
   if (!listed(serviceOptions, fields.service))
     errors.service = 'Select a service or choose “I’m still exploring”.';
-  if (fields.budget && !listed(budgetOptions, fields.budget))
+  if (fields.budget && !listed(budgetOptions, fields.budget) && !listed(legacyBudgetOptions, fields.budget))
     errors.budget = 'Select a budget range from the list.';
   if (fields.message.length < 20 || fields.message.length > 3000)
     errors.message = 'Describe your project in 20 to 3,000 characters.';

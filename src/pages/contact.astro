@@ -1,24 +1,25 @@
 ---
-import MainLayout from '../layouts/MainLayout.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
-import Icon from '../components/Icon.astro';
 import { brand } from '../data/brand';
+import { designs } from '../data/design-catalogue';
+import '../styles/preview-contact.css';
 ---
-<MainLayout title="Start a Project" description="Tell our studio about your website, business system, automation or software project.">
-  <section class="contact-page">
-    <div class="container contact-layout">
-      <div class="contact-copy">
-        <div class="eyebrow"><span></span> Contact</div>
-        <h1>Let’s talk about your project.</h1>
-        <p class="lede">Tell us what you want to build or what’s getting in the way. We’ll use your enquiry to start a conversation about scope, priorities and the next step.</p>
-        <div class="contact-points">
-          {!brand.email.endsWith('.example') && <a href={'mailto:' + brand.email}><Icon name="mail" size={19} />{brand.email}</a>}
-          {brand.phone && <a href={'tel:' + brand.phone}><Icon name="phone" size={19} />{brand.phone}</a>}
-          <p><Icon name="globe" size={19} />Working with teams in India and internationally</p>
+<SiteLayout title="Start a project" description="Get a tailored proposal for a Veyraform website, portal or workflow automation." contactPage>
+  <main id="main" class="preview-contact">
+    <div class="contact-stage section-wrap">
+      <section class="contact-intro">
+        <a class="contact-back" href="/">← Back to home</a>
+        <h1 class="reveal focus-reveal">Let’s talk about<br />your project<span>.</span></h1>
+        <p>Tell us what you need to build or improve. We’ll get back to you about scope, priorities and the next step.</p>
+        <div class="contact-brief">
+          <h2>What to include</h2>
+          <ul><li>The problem you want to solve</li><li>Who will use it</li><li>Any deadlines or tools we should know about</li></ul>
         </div>
-        <div class="contact-prompts"><h2>What to include</h2><ul><li>The problem you want to solve</li><li>Who will use the software</li><li>Any timing or tools we should know about</li></ul></div>
-      </div>
-      <EnquiryForm />
+        {!brand.email.endsWith('.example') && <a class="text-link" href={'mailto:' + brand.email}>{brand.email} ↗</a>}
+        {brand.phone && <a class="text-link" href={'tel:' + brand.phone}>{brand.phone} ↗</a>}
+      </section>
+      <div id="enquiry" class="contact-form-panel"><EnquiryForm designReferences={designs} /></div>
     </div>
-  </section>
-</MainLayout>
+  </main>
+</SiteLayout>

@@ -1,0 +1,15 @@
+---
+interface Props { href: string }
+const { href } = Astro.props;
+---
+<a class="wordmark preview-wordmark" href={href} aria-label="Veyraform home">
+  <img src="/brand/veyraform.svg" alt="" width="287" height="56" />
+</a>
+
+<style>
+  .preview-wordmark img {
+    display: block;
+    width: clamp(126px, 12vw, 156px);
+    height: auto;
+  }
+</style>
