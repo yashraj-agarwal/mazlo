@@ -1,12 +1,9 @@
 ---
 import Icon from './Icon.astro';
 import { budgetOptions, contactMethods, serviceOptions } from '../data/enquiry';
-interface Props { designReferences?: { slug: string; name: string }[] }
-const { designReferences = [] } = Astro.props;
 ---
 <form class="enquiry-form" method="post" action="/api/enquiry/" data-enquiry>
   <h2>Project enquiry</h2>
-  <p class="form-intro">Tell us a little about what you need. Fields marked optional can be left blank.</p>
   <div class="form-grid">
     <div class="field">
       <label for="name">Name</label>
@@ -56,15 +53,6 @@ const { designReferences = [] } = Astro.props;
       <textarea id="message" name="message" required minlength="20" maxlength="3000" rows="5" placeholder="What are you building or trying to improve?" aria-describedby="message-error"></textarea>
       <small class="field-error" id="message-error"></small>
     </div>
-    {designReferences.length > 0 && (
-      <div class="field field-wide">
-        <label for="design-reference">Design reference <span>Optional</span></label>
-        <select id="design-reference" name="design-reference">
-          <option value="">Select a design</option>
-          {designReferences.map(design => <option value={design.slug}>{design.name}</option>)}
-        </select>
-      </div>
-    )}
     <div hidden><label for="website">Leave this blank</label><input id="website" name="website" autocomplete="off" tabindex="-1" /></div>
   </div>
   <p class="form-privacy">We’ll use this information to respond to your enquiry. <a href="/privacy/">Privacy policy</a></p>
@@ -83,11 +71,6 @@ const { designReferences = [] } = Astro.props;
   const service = form?.querySelector<HTMLSelectElement>('#service');
   const phone = form?.querySelector<HTMLInputElement>('#phone');
   const phoneField = form?.querySelector<HTMLElement>('[data-phone]');
-  const designSelect = form?.querySelector<HTMLSelectElement>('#design-reference');
-  if (designSelect) {
-    const design = new URLSearchParams(location.search).get('design');
-    if (design && [...designSelect.options].some(option => option.value === design)) designSelect.value = design;
-  }
   if (email) {
     try {
       const startingEmail = sessionStorage.getItem(enquiryEmailKey);

@@ -1,0 +1,15 @@
+---
+import type { Artwork } from '../data/portfolio-artwork';
+
+interface Props { artwork: Artwork; sizes?: string; priority?: boolean }
+const { artwork, sizes = '(max-width: 820px) 90vw, 48vw', priority = false } = Astro.props;
+const src = `/portfolio-artwork/${artwork.file}`;
+---
+<img class="portfolio-artwork" src={`${src}.webp`}
+  srcset={`${src}-small.webp ${artwork.smallWidth}w, ${src}.webp ${artwork.width}w`}
+  sizes={sizes} width={artwork.width} height={artwork.height} alt={artwork.alt}
+  loading={priority ? 'eager' : 'lazy'} decoding="async" />
+
+<style>
+  .portfolio-artwork { display: block; width: 100%; height: auto; border-radius: inherit; }
+</style>

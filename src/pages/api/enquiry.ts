@@ -1,6 +1,5 @@
 import type { APIRoute } from 'astro';
 import { validateEnquiry } from '../../data/enquiry';
-import { designs } from '../../data/design-catalogue';
 
 export const prerender = false;
 
@@ -100,8 +99,6 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (Object.keys(errors).length)
     return reply({ message: 'Check the highlighted fields and try again.', errors }, 422);
   const submissionId = input.get('submissionId') ?? '';
-  const design = designs.find(item => item.slug === input.get('design-reference'));
-  if (design) fields.message += '\n\nDesign reference: ' + design.name;
   const id = UUID_V4.test(submissionId) ? submissionId : crypto.randomUUID();
 
   const endpoint =

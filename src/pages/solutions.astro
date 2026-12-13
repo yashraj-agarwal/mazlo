@@ -8,15 +8,15 @@ import { solutions } from '../data/solutions';
 ---
 <SiteLayout title="Business Software Solutions" description="Explore software solutions for startups, retail, service businesses, healthcare administration, education, logistics and professional services.">
   <main id="main" class="interior-page">
-  <PageIntro label="Solutions" title="Start with the work that slows you down." description="A better website, shared records and a few reliable automations can change how a team operates. Explore what that could look like in your business." />
+  <PageIntro title="Business software solutions" />
   <section class="section container">
     <div class="intro-layout">
-      <div><div class="eyebrow"><span></span> A practical example</div><h2>Connect the handoff.</h2><p>A customer sends an enquiry. Your sales team needs the record, the context and a clear owner. A small integration can put all three in place before anyone opens their inbox.</p></div>
+      <h2>Lead routing in practice</h2>
       <ConnectedSystems />
     </div>
   </section>
   <section class="section container">
-    <div class="section-lead"><div class="eyebrow"><span></span> By industry</div><h2>Find a familiar problem.</h2></div>
+    <div class="section-lead"><h2>Solutions by industry</h2></div>
     <div class="solutions-list">
       {solutions.map((solution) => <article class="solution-row">
         <div class="solution-heading"><span class="icon-tile"><Icon name={solution.icon} size={21} /></span><h3>{solution.title}</h3></div>

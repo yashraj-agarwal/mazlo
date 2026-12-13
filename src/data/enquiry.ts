@@ -3,7 +3,7 @@ import { services } from './services';
 export const enquiryEmailKey = 'veyraform-enquiry-email';
 
 export const serviceOptions = [
-  ...services.map(({ slug, title }) => ({ value: slug, label: title })),
+  ...services.filter(({ contactService }) => !contactService).map(({ slug, title }) => ({ value: slug, label: title })),
   { value: 'not-sure', label: 'I’m still exploring' },
 ];
 export const budgetOptions = [

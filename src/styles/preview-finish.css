@@ -84,5 +84,4 @@
   .screen-edge > span:nth-child(n+2) { display: none; }
   :is(.section-heading, .focus-reveal).awaiting-reveal:not(:focus-within) { filter: blur(4px); }
   .preview-contact:focus-within ~ .screen-edge-bottom { visibility: hidden; }
-  .case-desktop, .case-phone, .new-work-desktop, .new-work-phone { box-shadow: 0 8px 15px #17171944; }
 }

@@ -1,0 +1,104 @@
+---
+const services = [
+  { icon: 'web', name: 'Business Websites', href: '/services/web-development/', lean: -3 },
+  { icon: 'admin', name: 'CMS & Admin Portals', href: '/services/admin-portals/', lean: 2 },
+  { icon: 'systems', name: 'CRM, ERP & Billing', href: '/services/business-systems/', lean: -2 },
+  { icon: 'automation', name: 'Workflow Automation & Integrations', href: '/services/automation/', lean: 4 },
+  { icon: 'apps', name: 'Custom Web & Mobile Apps', href: '/services/custom-software/', lean: -3 },
+  { icon: 'design', name: 'UI/UX Design & Prototyping', href: '/services/ui-ux-design/', lean: 3 },
+];
+---
+<div class="service-tiles">
+  {services.map(({ icon, name, href, lean }, index) => (
+    <a class="service-tile reveal" data-service-tilt href={href} style={`--enter-delay: ${index * 55}ms; --icon-lean: ${lean}deg`}>
+      <span class="service-icon-stage" aria-hidden="true">
+        <span class="service-icon-shadow"></span>
+        <img src={`/service-icons/${icon}.webp`} width="256" height="256" alt="" loading="lazy" decoding="async" draggable="false" />
+      </span>
+      <span class="service-tile-label">{name}</span>
+    </a>
+  ))}
+</div>
+<style>
+  .service-tiles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px 20px; }
+  .service-tile { display:flex; flex-direction:column; align-items:center; gap:12px; min-width:0; text-align:center; transition-delay:var(--enter-delay); }
+  .service-icon-stage {
+    position:relative;
+    display:grid;
+    width:clamp(96px,11vw,128px);
+    aspect-ratio:1;
+    perspective:340px;
+    pointer-events:none;
+  }
+  .service-icon-stage img {
+    position:relative;
+    width:100%;
+    height:auto;
+    object-fit:contain;
+    transform:translate3d(0,var(--lift,0px),var(--depth,0px))
+      rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg)) rotateZ(var(--roll,0deg));
+    transition:transform .4s cubic-bezier(.2,.75,.3,1);
+  }
+  .service-icon-shadow {
+    position:absolute;
+    inset:auto 13% 2% 13%;
+    height:12%;
+    border-radius:50%;
+    background:radial-gradient(ellipse,#21161651,transparent 72%);
+    opacity:var(--shadow-opacity,0);
+    transform:translateX(var(--shadow-x,0px)) scale(var(--shadow-scale,1));
+    transition:transform .4s cubic-bezier(.2,.75,.3,1), opacity .3s ease;
+  }
+  .service-tile-label { font-size:clamp(14px,1.4vw,17px); font-weight:650; line-height:1.25; }
+  .service-tile:is(:hover,:focus-visible) .service-tile-label { color:var(--red); }
+  .service-tile:focus-visible { outline-offset:6px; border-radius:12px; }
+  @media (min-width:640px) { .service-tiles { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  @media (min-width:960px) { .service-tiles { grid-template-columns:repeat(6,minmax(0,1fr)); } }
+  @media (prefers-reduced-motion:no-preference) {
+    .service-tile:is([data-tilting],:focus-visible) {
+      --lift:-8px;
+      --depth:24px;
+      --pitch:var(--pointer-pitch,8deg);
+      --yaw:var(--pointer-yaw,-12deg);
+      --roll:var(--icon-lean);
+      --shadow-opacity:.85;
+      --shadow-scale:.83;
+    }
+    .service-tile[data-tilting] .service-icon-stage img { transition-duration:.16s; }
+    .service-tile:active {
+      --lift:-2px;
+      --depth:-8px;
+      --pitch:5deg;
+      --shadow-opacity:.6;
+    }
+  }
+</style>
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (value: number) => Math.max(-1, Math.min(1, value));
+
+  document.querySelectorAll<HTMLElement>('[data-service-tilt]').forEach((tile) => {
+    const reset = () => {
+      tile.removeAttribute('data-tilting');
+      tile.style.removeProperty('--pointer-pitch');
+      tile.style.removeProperty('--pointer-yaw');
+      tile.style.removeProperty('--shadow-x');
+    };
+
+    tile.addEventListener('pointermove', (event) => {
+      if (reducedMotion.matches || event.pointerType === 'touch') return;
+
+      const bounds = tile.getBoundingClientRect();
+      const x = clamp((event.clientX - bounds.left) / bounds.width * 2 - 1);
+      const y = clamp((event.clientY - bounds.top) / bounds.height * 2 - 1);
+      tile.style.setProperty('--pointer-pitch', `${-y * 15}deg`);
+      tile.style.setProperty('--pointer-yaw', `${x * 19}deg`);
+      tile.style.setProperty('--shadow-x', `${-x * 10}px`);
+      tile.setAttribute('data-tilting', '');
+    }, { passive: true });
+
+    tile.addEventListener('pointerleave', reset);
+    tile.addEventListener('pointercancel', reset);
+    reducedMotion.addEventListener('change', reset);
+  });
+</script>

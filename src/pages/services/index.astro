@@ -1,37 +1,119 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
-import ServiceVisual from '../../components/ServiceVisual.astro';
-import Button from '../../components/Button.astro';
-import Icon from '../../components/Icon.astro';
 import Closing from '../../components/Closing.astro';
-import { services } from '../../data/services';
+
+const offerings = [
+  {
+    icon: 'web',
+    id: 'web-development',
+    title: 'Business websites',
+    summary: 'A polished, responsive website that tells customers what you do and makes the next step clear.',
+    points: ['Company and service pages', 'Product catalogues and landing pages', 'Enquiry forms and clear calls to action'],
+    for: 'Local businesses · growing companies',
+    href: '/services/web-development/',
+    link: 'Explore website development',
+  },
+  {
+    icon: 'admin',
+    id: 'admin-portals',
+    title: 'CMS & admin portals',
+    summary: 'Give your team a secure place to update site content and keep customer enquiries moving.',
+    points: ['Edit services, products or case studies', 'Review enquiries and update their status', 'Export enquiry records to CSV'],
+    for: 'Teams handling regular updates or leads',
+    href: '/services/admin-portals/',
+    link: 'Explore CMS & admin portals',
+  },
+  {
+    icon: 'systems',
+    id: 'business-systems',
+    title: 'CRM, ERP & billing',
+    summary: 'Bring customer, order and operations records into a system your team can rely on each day.',
+    points: ['Lead pipelines and follow-ups', 'Orders, stock and billing records', 'Role-based dashboards and reports'],
+    for: 'Sales · operations · finance teams',
+    href: '/services/business-systems/',
+    link: 'Explore business systems',
+  },
+  {
+    icon: 'automation',
+    id: 'automation',
+    title: 'Workflow automation & integrations',
+    summary: 'Reduce repeated admin by connecting the tools your business already uses.',
+    points: ['Enquiry routing and reminders', 'Connected apps and data sync', 'Approvals, alerts and exception handling'],
+    for: 'Businesses with repeatable handoffs',
+    href: '/services/automation/',
+    link: 'Explore automation',
+  },
+  {
+    icon: 'apps',
+    id: 'custom-apps',
+    title: 'Custom web & mobile apps',
+    summary: 'Build a customer portal or internal tool around a job your existing software cannot handle well.',
+    points: ['Customer and partner portals', 'Field-team and mobile workflows', 'APIs, accounts and data integrations'],
+    for: 'Products · internal teams · field staff',
+    href: '/services/custom-software/',
+    link: 'Explore web & mobile apps',
+    secondary: { href: '/services/mobile-development/', label: 'Explore mobile development' },
+  },
+  {
+    icon: 'design',
+    id: 'ui-ux',
+    title: 'UI/UX design & prototyping',
+    summary: 'Turn a business idea into a clear interface and a clickable prototype before development begins.',
+    points: ['User flows and page structure', 'Web and mobile interface design', 'Interactive prototype for review'],
+    for: 'New products · website redesigns',
+    href: '/services/ui-ux-design/',
+    link: 'Explore UI/UX design & prototyping',
+  },
+];
 ---
-<SiteLayout title="Software Development Services" description="Explore website and app development, CRM and ERP, business automation and custom software engineering.">
-  <main id="main" class="interior-page">
-  <PageIntro label="Services" title="Build the tools your business needs." description="From a customer-facing website to the systems behind it, we design, develop and integrate software around the work your team does." />
-  <div class="container">
-    {services.map((service, index) => (
-      <section id={service.slug} class:list={['section', 'service-overview', { 'service-reverse': index % 2 === 1 }]}>
-        <div class="service-overview-copy">
-          <span class="icon-tile"><Icon name={service.icon} size={22} /></span>
-          <h2>{service.title}</h2>
-          <p class="lede">{service.summary}</p>
-          <p class="muted">{service.problem}</p>
-          <ul class="check-list">{service.capabilities.slice(0, 3).map((item) => <li><Icon name="check" size={16} />{item.title}</li>)}</ul>
-          <Button href={'/services/' + service.slug + '/'} variant="secondary">Explore {service.title.toLowerCase()}</Button>
-        </div>
-        <ServiceVisual kind={service.demo} />
-      </section>
-    ))}
-    <section class="section editorial-grid">
-      <div><div class="eyebrow"><span></span> Supporting services</div><h2>Keep the pieces connected.</h2></div>
-      <div class="info-grid">
-        <div class="info-card"><h3>Payments and integrations</h3><p>Connect payment gateways, WhatsApp Business, accounting systems and the third-party tools your team uses.</p></div>
-        <div class="info-card"><h3>Deployment and maintenance</h3><p>Plan hosting, releases, monitoring and technical support around the system you’re putting into service.</p></div>
+<SiteLayout title="Websites, Apps & Business Software Services" description="Websites, admin portals, CRM and ERP systems, workflow automation, custom apps and interface design built for the way your business works.">
+  <main id="main" class="interior-page overview-page">
+    <PageIntro title="Websites, apps & business software." description="Launch a website, give your team a better way to manage enquiries, or connect the tools you use every day." />
+    <section class="container overview-content" aria-label="Services">
+      <div class="services-grid">
+        {offerings.map((service, index) => (
+          <article class="service-card" id={service.id}>
+            <div class:list={['service-card-art', `service-art-${service.icon}`]}>
+              <img src={`/service-icons/${service.icon}.webp`} alt="" width="256" height="256" loading={index < 3 ? 'eager' : 'lazy'} decoding="async" />
+            </div>
+            <div class="service-card-copy">
+              <h2 class="card-heading">{service.title}</h2>
+              <p class="service-audience">{service.for}</p>
+              <p class="service-card-summary">{service.summary}</p>
+              <ul class="service-points">
+                {service.points.map((point) => <li><span aria-hidden="true"></span>{point}</li>)}
+              </ul>
+              <a class="service-card-link" href={service.href}>{service.link}</a>
+              {service.secondary && <a class="service-card-link service-secondary" href={service.secondary.href}>{service.secondary.label}</a>}
+            </div>
+          </article>
+        ))}
       </div>
     </section>
-  </div>
-  <Closing title="Which part of your business needs better software?" />
+    <Closing title="Let’s find the right scope for your business." />
   </main>
 </SiteLayout>
+
+<style>
+  .services-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--card-gap); }
+  .service-card { overflow:hidden; min-width:0; border:1px solid var(--card-border); border-radius:var(--card-radius); background:var(--card-surface); box-shadow:0 8px 24px #2721240a; scroll-margin-top:100px; }
+  .service-card-art { position:relative; display:grid; place-items:center; height:clamp(190px,21vw,270px); overflow:hidden; background:radial-gradient(ellipse at 72% 110%,#792f27 0,transparent 48%),linear-gradient(140deg,#464142,#1b191b 72%); }
+  .service-card-art::before { position:absolute; inset:0; content:""; opacity:.35; background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px); background-size:34px 34px; mask-image:linear-gradient(transparent,#000); }
+  .service-card-art img { position:relative; width:min(52%,178px); height:auto; aspect-ratio:1; object-fit:contain; filter:drop-shadow(0 20px 20px #0008); animation:service-float 5.8s ease-in-out infinite; }
+  .service-card:nth-child(2n) .service-card-art img { animation-delay:-1.7s; }
+  .service-card:nth-child(3n) .service-card-art img { animation-delay:-3.2s; }
+  .service-card-copy { padding:clamp(18px,2vw,26px); }
+  .service-audience { margin-top:7px; color:#8f362d; font-size:.875rem; font-weight:650; }
+  .service-card-summary { min-height:3.2em; margin:10px 0 18px; color:#5c5a5d; line-height:1.5; }
+  .service-points { display:grid; gap:9px; margin:0 0 21px; padding:0; list-style:none; color:#39383b; font-size:14px; }
+  .service-points li { display:flex; align-items:flex-start; gap:9px; }
+  .service-points li span { width:6px; height:6px; flex:0 0 6px; margin-top:7px; border-radius:50%; background:var(--red); }
+  .service-card-link { display:flex; align-items:center; gap:14px; padding-top:15px; border-top:1px solid #dfdcda; font-weight:650; }
+  .service-card-link:hover { color:var(--red); text-decoration:underline; text-underline-offset:4px; }
+  .service-secondary { border-top:0; padding-top:9px; }
+  @keyframes service-float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-7px); } }
+  @media (max-width:900px) { .services-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:600px) { .services-grid { grid-template-columns:1fr; gap:16px; } .service-card-art { height:210px; } .service-card-summary { min-height:0; } }
+  @media (prefers-reduced-motion:reduce) { .service-card-art img { animation:none; } }
+</style>

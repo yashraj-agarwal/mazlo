@@ -12,7 +12,8 @@ export function getStaticPaths() {
 }
 interface Props { service: typeof services[number] }
 const { service } = Astro.props;
-const relevant = conceptProjects.find((project) => project.demo === service.demo);
+const relevant = service.demo && conceptProjects.find((project) => project.demo === service.demo);
+const contactHref = '/contact/?service=' + (service.contactService ?? service.slug);
 ---
 <SiteLayout title={service.title} description={service.summary}>
   <main id="main" class="interior-page">
@@ -21,30 +22,54 @@ const relevant = conceptProjects.find((project) => project.demo === service.demo
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/services/">Services</a><span aria-hidden="true">/</span><span aria-current="page">{service.title}</span></nav>
       <div class="detail-layout">
         <div>
-          <h1>{service.headline}</h1>
+          <h1>{service.title}</h1>
           <p class="lede">{service.introduction}</p>
-          <Button href={'/contact/?service=' + service.slug}>Discuss a project</Button>
+          <Button href={contactHref}>Discuss a project</Button>
         </div>
-        <ServiceVisual kind={service.demo} detail />
+        {service.demo ? <ServiceVisual kind={service.demo} detail /> : service.artwork && (
+          <div class="service-detail-art">
+            <img src={`/service-icons/${service.artwork}.webp`} width="256" height="256" alt="" decoding="async" />
+          </div>
+        )}
       </div>
     </div>
   </section>
   <section class="section container editorial-grid">
-    <div><div class="eyebrow"><span></span> Capabilities</div><h2>What we can build.</h2><p class="lede">{service.problem}</p></div>
+    <h2>What we can build</h2>
     <div class="info-grid">
       {service.capabilities.map((item) => <article class="info-card"><h3>{item.title}</h3><p>{item.description}</p></article>)}
     </div>
   </section>
   <section class="section container editorial-grid">
-    <div><div class="eyebrow"><span></span> Use cases</div><h2>Where it fits.</h2></div>
+    <h2>Use cases</h2>
     <div>
       <div class="principle-list">
         {service.useCases.map((item) => <article><Icon name="check" size={19} /><div><h3>{item.title}</h3><p>{item.description}</p></div></article>)}
       </div>
-      <div class="integration-list"><h3>Common integrations</h3><div class="tags">{service.integrations.map((item) => <span>{item}</span>)}</div></div>
+      {service.integrations.length > 0 && (
+        <div class="integration-list"><h3>Common integrations</h3><div class="tags">{service.integrations.map((item) => <span>{item}</span>)}</div></div>
+      )}
       {relevant && <Button href={'/work/' + relevant.slug + '/'} variant="text" icon="arrow">See the {relevant.title} concept</Button>}
+    </div>
+  </section>
+  <section class="section container editorial-grid">
+    <h2>What we agree upfront</h2>
+    <div>
+      <p class="lede">{service.scope}</p>
+      {service.related && <a class="text-link service-related" href={service.related.href}>{service.related.label}</a>}
     </div>
   </section>
   <Closing title="Let’s talk through what you need." />
   </main>
 </SiteLayout>
+<style>
+  .service-detail-art {
+    display: grid;
+    place-items: center;
+    min-height: clamp(220px, 28vw, 360px);
+    border-radius: var(--card-radius);
+    background: radial-gradient(ellipse at 75% 100%, #792f27, transparent 58%), #262326;
+  }
+  .service-detail-art img { width: min(48%, 220px); height: auto; }
+  .service-related { margin-top: 20px; }
+</style>

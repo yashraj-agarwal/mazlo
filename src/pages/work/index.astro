@@ -3,36 +3,31 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import Closing from '../../components/Closing.astro';
-import { clientProjects, conceptProjects, projects } from '../../data/projects';
-const categories = ['All work', ...new Set(projects.map((project) => project.category))];
-const collections = [
-  { title: 'Client projects', entries: clientProjects },
-  { title: 'Studio concepts', entries: conceptProjects },
-];
+import DesignWork from '../../components/DesignWork.astro';
+import { clientProjects } from '../../data/projects';
+const categories = ['All work', ...new Set(clientProjects.map(project => project.category))];
 ---
-<SiteLayout title="Our Work" description="Explore client websites, digital catalogues and web applications, alongside Veyraform’s studio concepts.">
-  <main id="main" class="interior-page">
-  <PageIntro label="Our work" title="From idea to interface." description="Explore client websites, digital catalogues and web applications, alongside studio concepts for everyday business workflows." />
-  <section class="section container portfolio-section">
-    <div class="work-filter" data-filter-controls hidden role="group" aria-label="Filter projects">
-      {categories.map((category, index) => <button type="button" data-category={index === 0 ? '' : category} aria-pressed={index === 0 ? 'true' : 'false'}>{category}</button>)}
-    </div>
-    <p class="sr-only" role="status" data-filter-status></p>
-    {collections.map(({ title, entries }) => (
-      <section class="work-collection" data-project-collection>
-        <h2>{title}</h2>
-        <div class="project-grid">{entries.map((project) => <ProjectCard project={project} showDetails />)}</div>
+<SiteLayout title="Our Work" description="Explore Veyraform’s client websites, digital catalogues, web applications and interface designs.">
+  <main id="main" class="interior-page overview-page">
+    <PageIntro title="Our work." description="Explore client websites, digital catalogues and apps, along with selected interface designs." />
+    <div class="container overview-content">
+      <section class="overview-section" aria-labelledby="client-projects">
+        <h2 id="client-projects">Client projects</h2>
+        <div class="page-filters" data-filter-controls hidden role="group" aria-label="Filter projects">
+          {categories.map((category, index) => <button type="button" data-category={index === 0 ? '' : category} aria-pressed={index === 0 ? 'true' : 'false'}>{category}</button>)}
+        </div>
+        <p class="sr-only" role="status" data-filter-status></p>
+        <div class="project-grid">{clientProjects.map(project => <ProjectCard project={project} />)}</div>
       </section>
-    ))}
-  </section>
-  <Closing title="Have a workflow you’d like to rethink?" />
+      <DesignWork />
+    </div>
+    <Closing title="Have a project in mind?" />
   </main>
 </SiteLayout>
 <script>
   const filters = document.querySelector<HTMLElement>('[data-filter-controls]');
   const status = document.querySelector<HTMLElement>('[data-filter-status]');
   const cards = document.querySelectorAll<HTMLElement>('[data-project-category]');
-  const collections = document.querySelectorAll<HTMLElement>('[data-project-collection]');
   if (filters && status) {
     filters.hidden = false;
     const buttons = filters.querySelectorAll<HTMLButtonElement>('button');
@@ -43,19 +38,7 @@ const collections = [
         card.hidden = Boolean(button.dataset.category && card.dataset.projectCategory !== button.dataset.category);
         if (!card.hidden) count++;
       });
-      collections.forEach((collection) => {
-        collection.hidden = !collection.querySelector('[data-project-category]:not([hidden])');
-      });
       status.textContent = count + (count === 1 ? ' project shown' : ' projects shown');
     }));
   }
 </script>
-<style>
-  .work-collection + .work-collection {
-    margin-top: clamp(54px, 8vw, 105px);
-  }
-  .work-collection h2 {
-    margin: 20px 0 18px;
-    font-size: clamp(1.7rem, 3vw, 2.5rem);
-  }
-</style>

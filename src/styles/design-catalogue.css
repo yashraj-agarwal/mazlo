@@ -1,101 +1,20 @@
-.design-catalogue { padding-top: 154px; padding-bottom: 90px; }
-.catalogue-heading { text-align: center; margin: 0 auto 42px; }
-.catalogue-heading h1 {
-  font-size: clamp(42px, 7.6vw, 98px);
-  line-height: .97;
-  letter-spacing: -.06em;
-  font-weight: 630;
-  margin: 20px 0;
-}
-.catalogue-heading h1 span { color: var(--red); }
-.catalogue-heading p { font-size: 18px; color: var(--muted); line-height: 1.5; margin: 0 auto 13px; }
-.catalogue-showcase {
-  border-radius: 32px;
-  overflow: hidden;
-  background: radial-gradient(ellipse at 78% 0%, #572621, transparent 66%), #1b1a1e;
-  padding: 0 24px 23px;
-  color: #f9f6f5;
-}
-.catalogue-deck {
-  --card-width: min(72%, 680px);
-  height: clamp(310px, 50vw, 530px);
-  touch-action: pan-y pinch-zoom;
-  user-select: none;
-  cursor: pointer;
-  position: relative;
-}
-.deck-scene {
-  position: absolute;
-  inset: 0;
-  perspective: 1000px;
-  perspective-origin: 50% -38%;
-  transform-style: preserve-3d;
-}
-.deck-card {
-  position: absolute;
-  width: var(--card-width);
-  aspect-ratio: 1.88;
-  left: calc((100% - var(--card-width)) / 2);
-  bottom: 20%;
-  transform-origin: 50% 100%;
-  transform: translate3d(0, calc(var(--depth, 0) * -22px), calc(var(--depth, 0) * -90px));
-  transition: transform .45s cubic-bezier(.2,.75,.25,1);
-  border: 1px solid #ffffff45;
-  border-radius: 12px;
-  overflow: hidden;
-  background: #0f1014;
-  box-shadow: 0 14px 32px #0006;
-}
-.deck-card img, .catalogue-cover img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-.deck-falling { pointer-events: none; transition: none; }
-.deck-controls:not([hidden]) {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 13px;
-}
-.deck-controls button {
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  flex: 0 0 44px;
-  border-radius: 50%;
-  border: 1px solid #ffffff36;
-  background: #ffffff11;
-  color: #fff;
-  font-size: 21px;
-}
-.deck-controls button:hover { background: #ffffff2b; }
-.deck-label { display: grid; min-width: 116px; text-align: center; gap: 2px; }
-.deck-label span { font-size: 11px; letter-spacing: .13em; color: #ffb2a4; }
-.deck-label strong { font-size: 17px; }
-.deck-more { min-height: 43px; margin-left: 13px; padding: 9px 16px; font-size: 14px; }
-#design-list { margin-top: 70px; }
-#design-list-title { font-weight: 620; font-size: clamp(32px, 5vw, 56px); letter-spacing: -.045em; margin-bottom: 24px; }
-.catalogue-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.catalogue-card { border: 1px solid #dbdadd; border-radius: 22px; overflow: hidden; background: #fafafa; }
-.catalogue-card:target { border-color: var(--red); }
-.catalogue-cover { display: block; aspect-ratio: 1.88; overflow: hidden; background: #25262b; }
-.catalogue-cover:focus-visible { outline-offset: -4px; }
-.catalogue-cover img { transition: transform .3s ease; }
-.catalogue-cover:hover img { transform: scale(1.025); }
-.catalogue-card-copy { padding: 19px 22px 24px; }
-.catalogue-card-copy > span { font-size: 13px; color: #96372b; font-weight: 700; }
-.catalogue-card-copy h3 { font-size: 27px; letter-spacing: -.035em; font-weight: 630; margin: 4px 0 7px; }
-.catalogue-card-copy p { color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
-@media (max-width: 850px) {
-  .catalogue-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .design-catalogue { padding-top: 120px; }
-}
-@media (max-width: 540px) {
-  .catalogue-showcase { padding-inline: 10px; border-radius: 24px; }
-  .catalogue-deck { --card-width: 89%; height: clamp(210px, 69vw, 290px); }
-  .deck-card { border-radius: 8px; bottom: 17%; }
-  .deck-controls:not([hidden]) { flex-wrap: wrap; }
-  .deck-more { margin-left: 0; }
-  .catalogue-grid { grid-template-columns: 1fr; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .deck-card, .catalogue-cover img { transition: none; }
-  .catalogue-cover:hover img { transform: none; }
-}
+.approach-grid { display:grid; gap:var(--card-gap); }
+.industry-card { display:grid; grid-template-columns:minmax(245px,.75fr) minmax(0,1.75fr); align-items:center; gap:clamp(24px,5vw,70px); padding:clamp(22px,3.3vw,44px); border:1px solid var(--card-border); border-radius:var(--card-radius); background:var(--card-surface); scroll-margin-top:106px; }
+.industry-card:target { border-color:#b84a3c; box-shadow:0 10px 32px #a0382612; }
+.industry-copy { max-width:440px; }
+.industry-copy p { margin:13px 0 23px; color:var(--muted); font-size:16px; line-height:1.6; }
+.industry-cta { display:inline-flex; align-items:center; min-height:44px; font-weight:650; text-decoration:underline; text-decoration-color:#c5c1bf; text-underline-offset:6px; }
+.industry-cta:hover { color:#9d392f; text-decoration-color:currentColor; }
+.industry-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:18px; min-width:0; }
+.industry-image { min-width:0; margin:0; }
+.industry-image a { display:block; aspect-ratio:5 / 4; overflow:hidden; border:1px solid #d5d1d0; border-radius:13px; background:#e8e5e3; box-shadow:0 10px 25px #24202016; }
+.industry-image img { display:block; width:100%; height:100%; object-fit:cover; object-position:top center; transition:transform .5s cubic-bezier(.2,.75,.25,1); }
+.industry-image a:hover img { transform:scale(1.035); }
+.industry-image figcaption { display:grid; gap:4px; margin-top:12px; line-height:1.45; }
+.industry-image figcaption strong { font-weight:700; }
+.industry-image figcaption span { color:var(--muted); font-size:.9375rem; }
+.industry-image a:focus-visible { outline:3px solid var(--red); outline-offset:-3px; }
+@media (max-width:900px) { .industry-card { grid-template-columns:minmax(175px,.65fr) minmax(0,1.35fr); gap:24px; } }
+@media (max-width:760px) { .industry-card { grid-template-columns:1fr; gap:20px; padding:20px; } .industry-copy { max-width:none; } .industry-copy p { margin-bottom:12px; } }
+@media (max-width:480px) { .industry-gallery { grid-template-columns:1fr; gap:22px; } }
+@media (prefers-reduced-motion:reduce) { .industry-image img { transition:none; } }

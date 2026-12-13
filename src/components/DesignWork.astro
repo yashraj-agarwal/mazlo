@@ -1,0 +1,39 @@
+---
+import PortfolioArtwork from './PortfolioArtwork.astro';
+import { designWork } from '../data/portfolio-artwork';
+---
+<section class="design-work overview-section" id="design-work" aria-labelledby="design-work-title">
+  <h2 id="design-work-title">Interface design</h2>
+  <div class="design-work-grid">
+    {designWork.map(({ title, category, images }) => (
+      <article class:list={['design-work-card', { paired: images.length > 1 }]}>
+        <div class="design-work-images">
+          {images.map(artwork => (
+            <a href={`/portfolio-artwork/${artwork.file}.webp`} target="_blank" rel="noopener" aria-label={`View full-size artwork: ${artwork.alt} (opens in a new tab)`}>
+              <PortfolioArtwork artwork={artwork} sizes={images.length > 1 ? '56vw' : title === 'Efferd' ? '(max-width: 1328px) 93vw, 1248px' : '(max-width: 680px) 90vw, 46vw'} />
+            </a>
+          ))}
+        </div>
+        <div class="design-work-caption"><h3>{title}</h3><span>{category}</span></div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .design-work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--card-gap); }
+  .design-work-card { min-width: 0; display: grid; align-content: start; gap: 12px; }
+  .design-work-card.paired, .design-work-card:last-child { grid-column: 1 / -1; }
+  .design-work-images { display: grid; gap: 2px; overflow: hidden; border-radius: clamp(16px, 3vw, 28px); background: #1d1d1e; }
+  .paired .design-work-images { grid-template-columns: 1.7fr 1fr; }
+  .design-work-images a { min-width: 0; display: grid; place-items: center; outline-offset: -5px; }
+  .design-work-images a:focus-visible { position: relative; z-index: 1; }
+  .design-work-images :global(img) { max-height: 470px; object-fit: contain; }
+  .design-work-caption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+  .design-work-caption h3 { font-size: clamp(18px, 2vw, 24px); font-weight: 650; }
+  .design-work-caption span { font-size: 13px; }
+  @media (max-width: 680px) {
+    .design-work-grid { grid-template-columns: 1fr; }
+    .design-work-images :global(img) { max-height: 340px; }
+  }
+</style>

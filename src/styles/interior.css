@@ -10,6 +10,10 @@
 .interior-page {
   --radius: 26px;
   --border: #d9d9de;
+  --card-surface: #faf9f8;
+  --card-border: #dedbd9;
+  --card-radius: 24px;
+  --card-gap: clamp(16px, 2vw, 22px);
   --ease: cubic-bezier(.2,.75,.25,1);
   --font-sans: Urbanist, Arial, sans-serif;
   --font-mono: ui-monospace, monospace;
@@ -30,6 +34,62 @@
   line-height: .98;
   font-weight: 630;
   margin: 19px 0 21px;
+}
+.interior-page .page-intro-description {
+  max-width: 48ch;
+  color: var(--muted);
+  font-size: clamp(17px, 1.8vw, 21px);
+  line-height: 1.55;
+}
+.overview-page .page-intro .container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: min(100% - 48px, 1248px);
+  min-height: clamp(184px, 15vw, 305px);
+}
+.overview-page .interior-closing {
+  width: min(100% - 80px, 1248px);
+  margin-inline: auto;
+  padding-inline: 0;
+}
+.overview-content {
+  padding-block: clamp(42px, 6vw, 78px) clamp(68px, 8vw, 110px);
+}
+.overview-section + .overview-section {
+  border-top: 1px solid var(--border);
+  margin-top: clamp(36px, 5vw, 64px);
+  padding-top: clamp(36px, 5vw, 64px);
+}
+.overview-section > h2 { margin-bottom: clamp(18px, 2vw, 26px); }
+.interior-page .card-heading {
+  font-size: clamp(22px, 2.2vw, 30px);
+  line-height: 1.08;
+  letter-spacing: -.04em;
+  font-weight: 650;
+}
+.page-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: clamp(20px, 3vw, 32px);
+}
+.page-filters :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 9px 15px;
+  border: 1px solid var(--card-border);
+  border-radius: 99px;
+  background: var(--card-surface);
+  font-size: .875rem;
+  font-weight: 600;
+}
+.page-filters :is(a, button):is(:hover,:focus-visible) { border-color: var(--red); }
+.page-filters button[aria-pressed="true"] {
+  border-color: #29272c;
+  background: #29272c;
+  color: white;
 }
 .interior-page .detail-hero h1 { font-size: clamp(38px, 5.6vw, 76px); }
 .interior-page .lede, .interior-page .muted { max-width: 64ch; color: var(--muted); line-height: 1.55; }
@@ -79,18 +139,15 @@
 .diagram-flow { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-block: 18px; }
 .diagram-inputs, .diagram-center { display: grid; gap: 6px; }
 .diagram-inputs > div, .diagram-center, .diagram-output { padding: 10px; border-radius: 8px; background: #3a363e; }
-.diagram-caption, .diagram-status { font-size: 13px; color: #eecac4; }
+.diagram-caption { font-size: 13px; color: #eecac4; }
 .diagram-join, .diagram-wire { width: 12px; height: 1px; background: #ff8069; }
-.work-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-.work-filter button {
-  border: 1px solid #cdccd1;
-  border-radius: 99px;
-  padding: 9px 15px;
-  min-height: 44px;
-  background: #fafafa;
-}
-.work-filter button[aria-pressed='true'] { background: #29272c; color: white; border-color: #29272c; }
 .interior-page .project-card { border-color: var(--border); background: #fafafa; box-shadow: none; }
+.overview-page .project-grid { gap: var(--card-gap); }
+.overview-page .project-card {
+  border-color: var(--card-border);
+  border-radius: var(--card-radius);
+  background: var(--card-surface);
+}
 .interior-page .project-card:hover, .interior-page .project-card:focus-within { border-color: #b1483b; }
 .interior-page .project-caption p { color: #53565b; }
 .interior-page .project-caption small { color: #8e342c; }
@@ -113,12 +170,15 @@
 .interior-page + .agency-footer { margin-top: 20px; }
 @media (max-width: 850px) {
   .interior-page .container { width: min(100% - 44px, 1248px); }
+  .overview-page .page-intro .container { width: calc(100% - 12px); }
+  .overview-page .interior-closing { width: calc(100% - 44px); }
   .interior-page :is(.feature-grid, .project-grid) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .solution-row { grid-template-columns: 1fr 1fr; }
   .solution-heading { grid-column: 1 / -1; }
 }
 @media (max-width: 650px) {
   .interior-page .page-intro { margin: 10px 10px 0; border-radius: 26px; }
+  .overview-page .page-intro .container { width: calc(100% - 24px); }
   .service-overview, .detail-layout, .editorial-grid, .intro-layout, .interior-page :is(.feature-grid, .project-grid), .solution-row { grid-template-columns: 1fr; }
   .service-reverse .preview-frame { grid-column: auto; grid-row: auto; }
 }
