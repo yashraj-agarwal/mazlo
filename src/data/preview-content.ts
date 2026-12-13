@@ -38,14 +38,46 @@ export const caseStories = {
 };
 
 
+export type ReviewLocation = 'assam' | 'bengaluru' | 'dubai' | 'saudi-arabia';
+
 interface Review {
   quote: string;
   name: string;
   attribution: string;
+  location?: ReviewLocation;
+  image?: string;
 }
 
 // Add client-approved quotes and attribution here.
 export const reviews: Review[] = [];
+
+// Preview copy and portraits. Approved reviews with a location take their place on the globe.
+export const globeSampleReviews = {
+  assam: {
+    name: 'Anika Das',
+    attribution: 'Operations Lead',
+    quote: 'Our team finally has one place to check orders and follow-ups. The handover made it easy to get everyone started.',
+    image: '/testimonial-samples/assam.webp',
+  },
+  bengaluru: {
+    name: 'Rohan Mehta',
+    attribution: 'Product Lead',
+    quote: 'Seeing a working prototype early helped us make better decisions about what to build. We could try the flow and give specific feedback.',
+    image: '/testimonial-samples/bengaluru.webp',
+  },
+  dubai: {
+    name: 'Maya Rahman',
+    attribution: 'Founder',
+    quote: 'The new site makes it much easier to explain what we offer. I can share one link and let customers find the right service before they call.',
+    image: '/testimonial-samples/dubai.webp',
+  },
+  'saudi-arabia': {
+    name: 'Omar Khalid',
+    attribution: 'Commercial Director',
+    quote: 'Customers can now browse the catalogue in their own language and request a quote from the product page. That saves us a lot of back and forth.',
+    image: '/testimonial-samples/saudi-arabia.webp',
+  },
+} satisfies Record<ReviewLocation, Review>;
 
 export const faqs = [
   ['How long does a project take?', 'The timeline depends on scope, content readiness and feedback. We agree on dates for design, development and launch in the proposal.'],

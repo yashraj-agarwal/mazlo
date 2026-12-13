@@ -1,0 +1,96 @@
+---
+import { globeSampleReviews, reviews, type ReviewLocation } from '../data/preview-content';
+const locations = [
+  { id: 'assam', region: 'Assam', lat: 26.14, lng: 91.74 },
+  { id: 'bengaluru', region: 'Bengaluru', lat: 12.97, lng: 77.59 },
+  { id: 'dubai', region: 'Dubai', lat: 25.20, lng: 55.27 },
+  { id: 'saudi-arabia', region: 'Saudi Arabia', lat: 24.71, lng: 46.68 },
+] satisfies { id: ReviewLocation; region: string; lat: number; lng: number }[];
+---
+<div class="about-grid" data-world-showcase>
+  <article class="world-card reveal">
+    <span class="availability"><i></i> Available for worldwide projects</span>
+    <h3>Based in India.<br /><em>Building beyond borders.</em></h3>
+    <a class="pill dark" href="#contact">Start a Project</a>
+    <div class="world-visual" data-world-visual aria-hidden="true">
+      <div class="globe">
+        <div class="globe-ring r1"></div><div class="globe-ring r2"></div><div class="globe-ring r3"></div>
+        <div class="globe-lat l1"></div><div class="globe-lat l2"></div><div class="globe-dot"></div>
+      </div>
+      <div class="world-map" data-world-map>
+        {locations.map(({ id, region }) => (
+          <span class="world-pin-label" data-world-pin={id} style={`--pin-anchor: --cobe-${id}; --pin-visible: var(--cobe-visible-${id}, 0)`}>{region}</span>
+        ))}
+      </div>
+    </div>
+    <span class="world-coordinates">INDIA · WORKING WORLDWIDE</span>
+  </article>
+  <div class="about-right">
+    <section class="raised proof-card world-proof reveal" aria-labelledby="world-proof-title">
+      <h3 id="world-proof-title">Client testimonials</h3>
+      <div class="world-projects">
+        {locations.map(({ id, region, lat, lng }) => {
+          const approved = reviews.find(review => review.location === id);
+          const review = approved ?? globeSampleReviews[id];
+          return (
+            <article class="world-project" data-world-project={id} data-lat={lat} data-lng={lng}>
+              <div class="world-review-meta">
+                <p class="world-region"><i aria-hidden="true"></i>{region}</p>
+                {!approved && <span class="world-sample">Sample testimonial</span>}
+              </div>
+              <figure class="world-review">
+                <blockquote>“{review.quote}”</blockquote>
+                <figcaption>
+                  {review.image && <img src={review.image} alt="" width="64" height="64" loading="lazy" decoding="async" />}
+                  <span><strong>{review.name}</strong><br />{review.attribution}</span>
+                </figcaption>
+              </figure>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+    <div class="about-copy reveal"><p>Talk directly with the people designing and building your project.</p></div>
+  </div>
+</div>
+<script>
+  import '../scripts/worldwide-work';
+</script>
+<style>
+  .world-card { display: flex; flex-direction: column; align-items: center; min-height: 580px; }
+  .world-visual { position: relative; width: min(100%, 390px); aspect-ratio: 1; margin: auto auto 0; }
+  .world-visual .globe { width: 80%; height: auto; aspect-ratio: 1; bottom: auto; top: 10%; }
+  .world-map { position: absolute; inset: 0; opacity: 0; }
+  .world-visual[data-ready] .world-map { opacity: 1; }
+  .world-visual[data-ready] .globe { visibility: hidden; }
+  .world-coordinates { position: static; color: #b4b4b4; }
+  .world-proof { justify-content: start; gap: 20px; }
+  .world-proof h3 { font-size: 20px; font-weight: 650; }
+  .world-pin-label { display: none; }
+  @supports (position-anchor: --test) {
+    .world-pin-label[data-highlighted] {
+      display: block; position: absolute; z-index: 1; position-anchor: var(--pin-anchor);
+      left: anchor(center); bottom: anchor(top); translate: -50% -12px;
+      padding: 4px 10px; color: #fff; background: #252120; border: 1px solid #ff785d80;
+      border-radius: 999px; font-size: 12px; white-space: nowrap; pointer-events: none;
+      opacity: var(--pin-visible);
+    }
+  }
+  .world-projects { display: grid; gap: 20px; }
+  .world-project { padding-top: 17px; border-top: 1px solid #dedadc; }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-world-playing] .world-projects { gap: 0; }
+    [data-world-playing] .world-project { grid-area: 1 / 1; transition: opacity 420ms ease, transform 420ms ease, visibility 420ms; }
+    [data-world-playing] .world-project[inert] { opacity: 0; transform: translateY(7px); visibility: hidden; }
+  }
+  .world-review-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 20px; }
+  .world-region { display: flex; align-items: center; gap: 8px; color: #9a3128; font-size: 14px; font-weight: 650; }
+  .world-region i { width: 7px; height: 7px; border-radius: 50%; background: #c33b2e; box-shadow: 0 0 0 4px #c33b2e18; }
+  .world-sample { color: var(--muted); font-size: 12px; }
+  .world-review { margin: 0; }
+  .world-review blockquote { margin: 0; font-size: clamp(20px, 2.7vw, 30px); line-height: 1.35; letter-spacing: -.025em; }
+  .world-review figcaption { display: flex; gap: 14px; align-items: center; margin-top: 24px; color: var(--muted); font-size: 14px; }
+  .world-review figcaption strong { color: var(--ink, #191b1d); font-size: 16px; font-weight: 700; }
+  .world-review figcaption img { object-fit: cover; border-radius: 50%; border: 1px solid #1c141820; }
+  @media (max-width: 850px) { .world-card { min-height: 0; } }
+</style>
