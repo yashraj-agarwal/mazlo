@@ -1,4 +1,5 @@
 ---
+import StudioPromises from './StudioPromises.astro';
 import { globeSampleReviews, reviews, type ReviewLocation } from '../data/preview-content';
 const locations = [
   { id: 'assam', region: 'Assam', lat: 26.14, lng: 91.74 },
@@ -25,38 +26,40 @@ const locations = [
     </div>
     <span class="world-coordinates">INDIA · WORKING WORLDWIDE</span>
   </article>
-  <div class="about-right">
+  <div class="about-right world-stack">
     <section class="raised proof-card world-proof reveal" aria-labelledby="world-proof-title">
       <h3 id="world-proof-title">Client testimonials</h3>
       <div class="world-projects">
-        {locations.map(({ id, region, lat, lng }) => {
+        {locations.map(({ id, lat, lng }) => {
           const approved = reviews.find(review => review.location === id);
           const review = approved ?? globeSampleReviews[id];
           return (
             <article class="world-project" data-world-project={id} data-lat={lat} data-lng={lng}>
-              <div class="world-review-meta">
-                <p class="world-region"><i aria-hidden="true"></i>{region}</p>
-                {!approved && <span class="world-sample">Sample testimonial</span>}
-              </div>
               <figure class="world-review">
-                <blockquote>“{review.quote}”</blockquote>
                 <figcaption>
                   {review.image && <img src={review.image} alt="" width="64" height="64" loading="lazy" decoding="async" />}
-                  <span><strong>{review.name}</strong><br />{review.attribution}</span>
+                  <div class="world-review-person">
+                    <strong>{review.name}</strong>
+                    <span>{review.attribution}</span>
+                    {review.company && <span class="world-company">{review.company}</span>}
+                  </div>
+                  {!approved && <span class="world-sample">Sample testimonial</span>}
                 </figcaption>
+                <blockquote>“{review.quote}”</blockquote>
               </figure>
             </article>
           );
         })}
       </div>
     </section>
-    <div class="about-copy reveal"><p>Talk directly with the people designing and building your project.</p></div>
+    <StudioPromises />
   </div>
 </div>
 <script>
   import '../scripts/worldwide-work';
 </script>
 <style>
+  .world-stack { gap: 20px; min-width: 0; }
   .world-card { display: flex; flex-direction: column; align-items: center; min-height: 580px; }
   .world-visual { position: relative; width: min(100%, 390px); aspect-ratio: 1; margin: auto auto 0; }
   .world-visual .globe { width: 80%; height: auto; aspect-ratio: 1; bottom: auto; top: 10%; }
@@ -83,14 +86,14 @@ const locations = [
     [data-world-playing] .world-project { grid-area: 1 / 1; transition: opacity 420ms ease, transform 420ms ease, visibility 420ms; }
     [data-world-playing] .world-project[inert] { opacity: 0; transform: translateY(7px); visibility: hidden; }
   }
-  .world-review-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 20px; }
-  .world-region { display: flex; align-items: center; gap: 8px; color: #9a3128; font-size: 14px; font-weight: 650; }
-  .world-region i { width: 7px; height: 7px; border-radius: 50%; background: #c33b2e; box-shadow: 0 0 0 4px #c33b2e18; }
-  .world-sample { color: var(--muted); font-size: 12px; }
+  .world-sample { color: var(--muted); font-size: 12px; margin-left: auto; align-self: start; }
   .world-review { margin: 0; }
   .world-review blockquote { margin: 0; font-size: clamp(20px, 2.7vw, 30px); line-height: 1.35; letter-spacing: -.025em; }
-  .world-review figcaption { display: flex; gap: 14px; align-items: center; margin-top: 24px; color: var(--muted); font-size: 14px; }
+  .world-review figcaption { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 24px; color: var(--muted); font-size: 14px; }
+  .world-review-person { display: grid; flex: 1 1 130px; gap: 2px; line-height: 1.3; }
+  .world-company { color: #9a3128; font-weight: 600; }
   .world-review figcaption strong { color: var(--ink, #191b1d); font-size: 16px; font-weight: 700; }
   .world-review figcaption img { object-fit: cover; border-radius: 50%; border: 1px solid #1c141820; }
   @media (max-width: 850px) { .world-card { min-height: 0; } }
+  @media (max-width: 420px) { .world-sample { margin-left: 0; } }
 </style>
