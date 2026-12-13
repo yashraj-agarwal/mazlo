@@ -24,7 +24,7 @@ const cover = projectArtwork[project.slug]?.[0];
         srcset={images ? undefined : `${base}-desktop-small.webp 680w, ${base}-desktop.webp 1280w`}
         sizes={images ? undefined : sizes}
         width={images?.desktopWidth ?? 680} height={images?.desktopHeight ?? 472} alt={project.capture}
-        loading={priority ? 'eager' : 'lazy'} decoding="async" />
+        loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" />
     </div>
     <div class="capture-base" aria-hidden="true"></div>
   </div>

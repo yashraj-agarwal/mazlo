@@ -37,7 +37,7 @@ const sample = globeSampleReviews.assam;
     </section>
 
     <div class="container project-article">
-      <div class:list={['story-image', 'story-cover', 'reveal', { 'story-demo': concept }]}>
+      <div class:list={['story-image', 'story-cover', { 'story-demo': concept }]}>
         {client && <ClientMockup project={client} priority sizes="(max-width: 850px) 95vw, 1248px" />}
         {concept && <DemoPanel kind={concept.demo} />}
       </div>

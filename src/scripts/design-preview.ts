@@ -68,6 +68,7 @@ if (!reducedMotion.matches && 'IntersectionObserver' in window) {
     pending.delete(element);
   }), { threshold: 0.08 });
   document.querySelectorAll<HTMLElement>('.reveal').forEach(element => {
+    if (element.getBoundingClientRect().top < window.innerHeight) return;
     element.classList.add('awaiting-reveal');
     pending.add(element);
     observer.observe(element);

@@ -1,0 +1,95 @@
+---
+const tools = [
+  { name: 'Figma', logo: 'figma', use: 'Interface design' },
+  { name: 'Astro', logo: 'astro', use: 'Websites' },
+  { name: 'TypeScript', logo: 'typescript', use: 'Web apps' },
+  { name: 'PostgreSQL', logo: 'postgresql', use: 'Databases' },
+  { name: 'n8n', logo: 'n8n', use: 'Automation' },
+  { name: 'Stripe', logo: 'stripe', use: 'Payments' },
+];
+---
+
+<section class="technology section-wrap" id="technology" aria-labelledby="technology-title">
+  <div class="technology-copy section-heading">
+    <span class="eyebrow"><span aria-hidden="true">•</span> Tools &amp; technology</span>
+    <h2 id="technology-title">The tools behind<br /> what we build.</h2>
+    <p>From clickable prototypes to websites, apps and payment flows, we choose a stack that fits what you’re building and how your team works.</p>
+    <a class="pill dark" href="/contact/">Discuss your project <span aria-hidden="true">↗</span></a>
+  </div>
+  <ul class="technology-tools" role="list" aria-label="Technology and platform examples">
+    {tools.map(({ name, logo, use }) => (
+      <li class="technology-tool">
+        <span class="technology-tile">
+          <img src={`/tech-logos/${logo}.svg`} width="42" height="42" loading="lazy" decoding="async" alt="" />
+        </span>
+        <span class="technology-name">{name}</span>
+        <span class="technology-use">{use}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .technology {
+    display: grid;
+    grid-template-columns: minmax(120px, 1fr) minmax(320px, 2.35fr) minmax(120px, 1fr);
+    grid-template-rows: repeat(3, auto);
+    align-items: center;
+    row-gap: 18px;
+    padding-block: clamp(52px, 7vw, 106px);
+    background: radial-gradient(ellipse at center, #f8f7f7b3, transparent 72%);
+  }
+
+  .technology-copy { grid-area: 1 / 2 / 4 / 3; margin: 0; padding: 14px 0; text-align: center; }
+  .technology-copy .eyebrow { color: var(--red); }
+  .technology-copy h2 { margin-top: clamp(16px, 2.2vw, 30px); text-wrap: balance; }
+  .technology-copy p { max-width: 44ch; margin: 20px auto 24px; color: var(--muted); font-size: clamp(16px, 1.45vw, 19px); line-height: 1.55; }
+  .technology-tools { display: contents; }
+  .technology-tool {
+    --tilt: -12deg;
+    display: grid;
+    justify-items: center;
+    justify-self: center;
+    text-align: center;
+    line-height: 1.2;
+  }
+  .technology-tool:nth-child(odd) { grid-column: 1; }
+  .technology-tool:nth-child(even) { grid-column: 3; --tilt: 12deg; }
+  .technology-tool:nth-child(-n+2) { grid-row: 1; translate: 0 9px; }
+  .technology-tool:nth-child(3), .technology-tool:nth-child(4) { grid-row: 2; }
+  .technology-tool:nth-child(n+5) { grid-row: 3; translate: 0 -9px; }
+  .technology-tool:nth-child(3) { justify-self: start; --tilt: 11deg; }
+  .technology-tool:nth-child(4) { justify-self: end; --tilt: -11deg; }
+
+  .technology-tile {
+    display: grid;
+    place-items: center;
+    width: clamp(62px, 7vw, 98px);
+    aspect-ratio: 1;
+    margin-bottom: 17px;
+    border: 1px solid white;
+    border-radius: clamp(13px, 1.5vw, 21px);
+    background: linear-gradient(145deg, #fff, #f3f1f2);
+    box-shadow: inset 0 -3px #dedbdd, 0 8px 13px #25202916, 0 19px 27px #25202914;
+    transform: perspective(500px) rotateZ(var(--tilt)) rotateX(7deg);
+  }
+  .technology-tile img { width: 48%; height: auto; }
+  .technology-name { font-size: 1rem; font-weight: 750; }
+  .technology-use { margin-top: 4px; color: var(--muted); font-size: .875rem; }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .technology-tile { transition: transform .35s cubic-bezier(.2,.7,.3,1), box-shadow .35s ease; }
+    .technology-tool:hover .technology-tile {
+      transform: perspective(500px) translateY(-8px) rotateZ(0) rotateY(-12deg) rotateX(10deg);
+      box-shadow: inset 0 -3px #dedbdd, 0 14px 24px #25202922, 0 24px 34px #25202919;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .technology { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; row-gap: 28px; }
+    .technology-copy { grid-area: auto; padding: 0; }
+    .technology-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 8px; }
+    .technology-tools .technology-tool:nth-child(n) { grid-area: auto; justify-self: center; translate: none; --tilt: 0deg; }
+    .technology-tile { margin-bottom: 10px; }
+  }
+</style>

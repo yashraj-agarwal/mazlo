@@ -1,9 +1,9 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import WorldwideWork from '../components/WorldwideWork.astro';
-import HeroServiceIcons from '../components/HeroServiceIcons.astro';
 import FeaturedWork from '../components/FeaturedWork.astro';
 import StudioPromises from '../components/StudioPromises.astro';
+import TechnologyStack from '../components/TechnologyStack.astro';
 import ServiceGrid from '../components/ServiceGrid.astro';
 import { faqs, plans, reviews } from '../data/preview-content';
 const additionalReviews = reviews.filter(review => !review.location || reviews.find(item => item.location === review.location) !== review);
@@ -19,13 +19,12 @@ const steps = [
 <SiteLayout home title="Custom Web Design & Software Development" description="Custom websites, software and automation for teams in India and worldwide.">
     <main id="main">
       <section class="hero" id="home">
-        <div class="hero-surface" aria-hidden="true"></div>
+        <div class="hero-backdrop" aria-hidden="true"><div class="hero-surface"></div></div>
         <div class="hero-content">
           <span class="eyebrow hero-badge"><span aria-hidden="true">✦</span> Independent design &amp; software studio</span>
           <h1>Websites & software<br /><span class="hero-second">built around you.</span></h1>
           <p>We design and build custom websites, portals and automations around how your customers buy and how your team works.</p>
-          <div class="button-row"><a class="pill dark" href="#contact">{callLabel} <span aria-hidden="true">↗</span></a><a class="pill light" href="#works">See our work</a></div>
-          <HeroServiceIcons />
+          <div class="button-row"><a class="pill accent" href="#contact">{callLabel} <span aria-hidden="true">↗</span></a><a class="pill light" href="#works">See our work</a></div>
         </div>
         <a class="scroll-cue" href="#about">Scroll for more <span aria-hidden="true">↓</span></a>
       </section>
@@ -70,6 +69,8 @@ const steps = [
 
       <StudioPromises />
 
+      <TechnologyStack />
+
       <section class="pricing section-wrap" id="pricing">
         <div class="section-heading reveal"><h2>Pricing</h2></div>
         <div class="pricing-controls reveal">
@@ -107,13 +108,30 @@ const steps = [
 
 <style>
   .hero {
+    --hero-gutter: 16px;
+    --hero-min-height: 640px;
     box-sizing: border-box;
     display: grid;
     place-items: center;
     height: auto;
-    min-height: max(640px, calc(100svh - 16px));
+    min-height: max(var(--hero-min-height), calc(100svh - var(--hero-gutter)));
     max-height: none;
     padding: clamp(110px, 16vh, 166px) 0 clamp(76px, 10vh, 112px);
+  }
+  .hero-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 40px;
+    clip-path: inset(0 round 40px);
+    background: #d9d9df;
+  }
+  .hero-backdrop .hero-surface {
+    position: fixed;
+    inset: var(--hero-gutter) var(--hero-gutter) auto;
+    height: max(var(--hero-min-height), calc(100svh - var(--hero-gutter)));
+    z-index: auto;
+    border-radius: 0;
   }
   .hero-content { width: 100%; max-width: 82rem; padding: 0 20px; }
   .hero h1 {
@@ -124,6 +142,7 @@ const steps = [
   .hero-second { margin-top: .08em; }
   .hero-content > p { max-width: 58ch; margin: 0 auto clamp(18px, 3vh, 28px); text-wrap: balance; }
   .hero .button-row { flex-wrap: wrap; gap: 10px; }
+  .hero h1, .hero-content > p, .hero .button-row { animation: none; }
   .scroll-cue { color: #30343a; }
   .pricing-controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px 20px; margin-bottom: clamp(24px, 4vw, 42px); }
   .pricing-controls .currency-control { margin: 0; }
@@ -141,7 +160,8 @@ const steps = [
   }
 
   @media (max-width: 600px) {
-    .hero { min-height: max(590px, calc(100svh - 10px)); padding-block: 99px 76px; }
+    .hero { --hero-gutter: 10px; --hero-min-height: 590px; padding-block: 99px 76px; }
+    .hero-backdrop { border-radius: 28px; clip-path: inset(0 round 28px); }
     .hero-content { padding-inline: 14px; }
     .hero h1 { font-size: clamp(30px, 9vw, 52px); }
     .hero-content > p { max-width: 35ch; }

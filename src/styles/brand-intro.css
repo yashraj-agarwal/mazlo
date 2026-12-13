@@ -7,7 +7,6 @@
   pointer-events: none;
 }
 .brand-intro[hidden] { display: none; }
-.intro-curtain { position: absolute; inset: 0; background: #efefef; }
 .intro-stage {
   position: relative;
   display: grid;
@@ -15,7 +14,6 @@
   width: min(70vw, 300px);
   aspect-ratio: 1;
 }
-.intro-optics { position: absolute; inset: 0; z-index: 1; height: 100%; width: 100%; opacity: 0; }
 .intro-symbol { position: relative; display: block; width: 58%; height: auto; }
 .intro-lens {
   position: absolute;
@@ -27,8 +25,8 @@
     linear-gradient(145deg, #ffffffb8, #ffffff22 62%, #f2ab994d);
   box-shadow: inset 1px 2px 3px #fff, inset -1px -2px 6px #6b435034, 0 14px 38px #39212419;
 }
-.navigation.intro-docking .preview-wordmark img { opacity: 0; }
+.navigation.intro-docking .preview-wordmark img { clip-path: inset(0 0 0 22.3%); }
 @media (prefers-reduced-motion: reduce) {
   .brand-intro { display: none; }
-  .navigation.intro-docking .preview-wordmark img { opacity: 1; }
+  .navigation.intro-docking .preview-wordmark img { clip-path: none; }
 }

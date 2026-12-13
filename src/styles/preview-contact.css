@@ -23,7 +23,7 @@
 .contact-brief ul { margin-top: 12px; display: grid; gap: 9px; color: #e4dfe0; }
 .contact-brief li::before { content: '↗'; color: var(--accent-bright); margin-right: 9px; }
 .contact-intro .text-link { margin: 18px 12px 0 0; }
-.contact-form-panel { min-width: 0; padding: clamp(21px, 3.4vw, 45px); background: #fafaf9; border: 1px solid #d8d7db; box-shadow: 0 12px 32px #27232c0d; }
+.contact-form-panel { min-width: 0; padding: clamp(21px, 3.4vw, 45px); background: #fafaf9; border: 1px solid #d8d7db; box-shadow: var(--shadow-surface); }
 .enquiry-form h2 { font-size: clamp(26px, 3vw, 39px); font-weight: 620; letter-spacing: -.035em; }
 .enquiry-form .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
 .enquiry-form .field:not([hidden]) { display: grid; align-content: start; gap: 6px; }

@@ -4,6 +4,7 @@ import '../styles/preview-refinement.css';
 import '../styles/preview-polish.css';
 import '../styles/preview-finish.css';
 import '../styles/interior.css';
+import '../styles/site-theme.css';
 import SiteBrand from '../components/SiteBrand.astro';
 import BrandIntro from '../components/BrandIntro.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -30,6 +31,17 @@ const currentLocation = (href: string) => {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#efefef" />
+    <script is:inline>
+      (() => {
+        let theme;
+        try { theme = localStorage.getItem('veyraform-theme'); } catch {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+        if (theme === 'dark') document.querySelector('meta[name="theme-color"]').content = '#151417';
+      })();
+    </script>
     <SiteMetadata {title} {description} {home} {noindex} />
     <link rel="preload" href="/design-preview/urbanist-latin.woff2" as="font" type="font/woff2" crossorigin />
   </head>
@@ -43,8 +55,14 @@ const currentLocation = (href: string) => {
              aria-current={currentLocation(link.href)} href={link.href}>{link.name}</a>
         ))}
       </nav>
-      <a class="pill dark nav-cta" href={contact}>Start a Project</a>
-      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" aria-label="Dark mode" title="Toggle dark mode" aria-pressed="false" hidden>
+          <svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="20" height="20"><path d="M20.5 15.1A8.8 8.8 0 0 1 8.9 3.5 8.8 8.8 0 1 0 20.5 15.1Z" stroke-linejoin="round"/></svg>
+          <svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" width="20" height="20"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+        </button>
+        <a class="pill dark nav-cta" href={contact}>Start a Project</a>
+        <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+      </div>
     </header>
     <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation" hidden>
       {links.map(link => <a aria-current={currentLocation(link.href)} href={link.href}>{link.name}</a>)}
@@ -61,6 +79,7 @@ const currentLocation = (href: string) => {
     <a href="#top" class="back-top" aria-label="Back to top" hidden><span aria-hidden="true">↑</span></a>
     <script>
       import '../scripts/design-preview';
+      import '../scripts/site-theme';
     </script>
   </body>
 </html>

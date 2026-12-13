@@ -25,6 +25,7 @@
   margin: 16px 16px 0;
   padding: clamp(126px, 16vw, 195px) 0 clamp(44px, 7vw, 94px);
   border-radius: 36px;
+  box-shadow: var(--shadow-surface);
   background: radial-gradient(ellipse at 100% 12%, #e6bcb4, transparent 53%), linear-gradient(145deg, #fafafa, #e5e6ea);
 }
 .interior-page .page-intro h1 {
@@ -168,7 +169,7 @@
 .diagram-inputs > div, .diagram-center, .diagram-output { padding: 10px; border-radius: 8px; background: #3a363e; }
 .diagram-caption { font-size: 13px; color: #eecac4; }
 .diagram-join, .diagram-wire { width: 12px; height: 1px; background: #ff8069; }
-.interior-page .project-card { border-color: var(--border); background: #fafafa; box-shadow: none; }
+.interior-page .project-card { border-color: var(--border); background: #fafafa; box-shadow: var(--shadow-surface); }
 .overview-page .project-grid { gap: var(--card-gap); }
 .overview-page .project-card {
   border-color: var(--card-border);

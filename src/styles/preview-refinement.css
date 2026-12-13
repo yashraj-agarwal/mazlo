@@ -30,7 +30,6 @@
   transform: rotate(-29deg);
   background: linear-gradient(100deg, #ff997c, #f73b25 25%, #aa201b 42%, #20191e 61%, #141419);
   box-shadow: -18px 0 80px #fa604d85, inset 12px 0 24px #fff8;
-  animation: surface-drift 17s ease-in-out infinite alternate;
 }
 .hero-surface::after {
   content: '';
@@ -136,10 +135,6 @@
     transition: block-size .32s, opacity .24s, content-visibility .32s allow-discrete;
   }
   details[open]::details-content { block-size: auto; opacity: 1; }
-}
-@keyframes surface-drift {
-  from { transform: translateX(0) rotate(-29deg); }
-  to { transform: translateX(-3%) rotate(-24deg); }
 }
 @media (max-width: 850px) {
   .hero h1 { font-size: clamp(44px, 9vw, 76px); }
