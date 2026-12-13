@@ -1,189 +1,60 @@
 ---
+import Icon from './Icon.astro';
+
 const promises = [
-  { id: 'custom', title: '100% custom-made software', detail: 'Tell us where work gets stuck. We’ll design the first version around the steps your team actually takes, then review it with you before we build further.' },
-  { id: 'pricing', title: 'No hidden fees', detail: 'Your proposal shows what’s included, when payments are due, and what you’ll pay for hosting or other tools. If the scope changes, you approve the cost before work starts.' },
-  { id: 'guarantee', title: 'Know what you’re agreeing to', detail: 'We agree on what a finished project needs to do before work starts. If your project includes a money-back guarantee, the proposal sets out what qualifies and how to request a refund.' },
-  { id: 'handover', title: 'Know what you’ll own at launch', detail: 'Before you sign, you’ll know which code, files, and accounts you’ll receive. We’ll walk you through the handover so your team can manage the product day to day.' },
+  { icon: 'code', title: '100% custom-made software', detail: 'Tell us where work gets stuck. We’ll design the first version around the steps your team actually takes, then review it with you before we build further.' },
+  { icon: 'package', title: 'No hidden fees', detail: 'Your proposal shows what’s included, when payments are due, and what you’ll pay for hosting or other tools. If the scope changes, you approve the cost before work starts.' },
+  { icon: 'shield', title: 'Know what you’re agreeing to', detail: 'We agree on what a finished project needs to do before work starts. If your project includes a money-back guarantee, the proposal sets out what qualifies and how to request a refund.' },
+  { icon: 'box', title: 'Know what you’ll own at launch', detail: 'Before you sign, you’ll know which code, files, and accounts you’ll receive. We’ll walk you through the handover so your team can manage the product day to day.' },
+  { icon: 'layers', title: 'UI & UX', detail: 'We map how people use your site or app, design the screens and build prototypes you can try before development.' },
+  { icon: 'workflow', title: 'Workflow automation & integrations', detail: 'Reduce repeated admin by connecting the tools your business already uses.' },
 ];
 ---
-<section class="studio-promises reveal" data-studio-promises aria-labelledby="studio-promises-title">
-  <h3 id="studio-promises-title">What you can expect</h3>
-  <div class="promise-deck">
-    {promises.map(({ id, title, detail }) => (
-      <article class="promise-slide" data-promise-slide={id}>
-        <div class="promise-art" aria-hidden="true">
-          {id === 'custom' && (
-            <div class="workflow">
-              <div class="workflow-node"><small>01</small> Map the workflow</div>
-              <div class="workflow-wire"></div>
-              <div class="workflow-node"><small>02</small> Review a prototype</div>
-              <div class="workflow-wire"></div>
-              <div class="workflow-node"><small>03</small> Build and test</div>
-            </div>
-          )}
-          {id === 'pricing' && (
-            <div class="estimate">
-              <div><span>Build scope</span><b>Included</b></div>
-              <div><span>Third-party costs</span><b>Itemised</b></div>
-              <div class="estimate-total"><span>Scope changes</span><b>Pre-approved</b></div>
-            </div>
-          )}
-          {id === 'guarantee' && (
-            <div class="refund">
-              <div class="refund-step"><i>01</i> Terms agreed</div>
-              <div class="refund-step"><i>02</i> Claim reviewed</div>
-              <div class="refund-step"><i>03</i> Eligible refund</div>
-            </div>
-          )}
-          {id === 'handover' && (
-            <div class="handover">
-              <div class="handover-label">Launch package</div>
-              <div class="handover-files"><span>Code</span><span>Files</span><span>Accounts</span></div>
-            </div>
-          )}
-        </div>
-        <div class="promise-copy">
-          <h4>{title}</h4>
-          <p>{detail}</p>
-        </div>
+<section class="why-choose section-wrap" id="why-choose-us" aria-labelledby="why-title">
+  <div class="section-heading reveal"><h2 id="why-title">Why choose us?</h2></div>
+  <div class="why-network">
+    <div class="why-hub">
+      <img src="/brand/veyraform-symbol.svg" width="50" height="50" alt="" />
+      <strong>Veyraform</strong>
+    </div>
+    <div class="why-rail why-left" aria-hidden="true"></div>
+    <div class="why-rail why-right" aria-hidden="true"></div>
+    {promises.map(({ icon, title, detail }, i) => (
+      <article class:list={['why-point', { 'why-point-right': i >= 3 }]} style={`--point-row:${i % 3 + 1}`}>
+        <span class="why-icon"><Icon name={icon} size={24} /></span>
+        <h3>{title}</h3>
+        <p>{detail}</p>
       </article>
     ))}
   </div>
-  <div class="promise-progress" aria-hidden="true">
-    {promises.map(() => <span data-promise-progress></span>)}
-  </div>
 </section>
 
-<script>
-  const deck = document.querySelector<HTMLElement>('[data-studio-promises]');
-  if (deck) {
-    const slides = [...deck.querySelectorAll<HTMLElement>('[data-promise-slide]')];
-    const indicators = [...deck.querySelectorAll<HTMLElement>('[data-promise-progress]')];
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    const duration = 7800;
-    let current = 0;
-    let visible = false;
-    let timer: number | undefined;
-    let started = 0;
-    let remaining = duration;
-
-    function render() {
-      slides.forEach((slide, index) => { slide.inert = !reducedMotion.matches && index !== current; });
-      indicators.forEach((indicator, index) => indicator.toggleAttribute('data-active', index === current));
-    }
-
-    function sync() {
-      const playing = visible && !document.hidden && !reducedMotion.matches;
-      deck!.toggleAttribute('data-playing', playing);
-      if (!playing && timer !== undefined) {
-        clearTimeout(timer);
-        timer = undefined;
-        remaining = Math.max(0, remaining - (performance.now() - started));
-      }
-      if (playing && timer === undefined) {
-        started = performance.now();
-        timer = window.setTimeout(() => {
-          timer = undefined;
-          current = (current + 1) % slides.length;
-          remaining = duration;
-          render();
-          sync();
-        }, remaining);
-      }
-    }
-
-    function updateMotion() {
-      deck!.toggleAttribute('data-rotating', !reducedMotion.matches);
-      render();
-      sync();
-    }
-
-    reducedMotion.addEventListener('change', updateMotion);
-    document.addEventListener('visibilitychange', sync);
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      sync();
-    }, { threshold: .3 });
-    observer.observe(deck);
-    updateMotion();
-  }
-</script>
-
 <style>
-  .studio-promises {
-    --promise-red: #ff735e;
-    min-width: 0;
-    padding: clamp(24px, 3.5vw, 42px);
-    border: 1px solid #ffffff20;
-    border-radius: 30px;
-    background: radial-gradient(ellipse at 0 0, #353030, transparent 55%), #1c1b1b;
-    color: #fff;
-    box-shadow: inset 0 -5px #ffffff0b, 0 5px 10px #0002;
+  .why-choose { max-width:1440px; margin-inline:auto; padding-block:clamp(48px,6vw,90px); }
+  .why-choose .section-heading { margin-bottom:clamp(26px,4vw,52px); }
+  .why-network { --wire:#cbc8cc; --point-gap:clamp(14px,2.6vw,32px); display:grid; position:relative; grid-template-columns:minmax(0,1fr) minmax(160px,.82fr) minmax(0,1fr); grid-template-rows:repeat(3,minmax(0,1fr)); gap:var(--point-gap) 0; }
+  .why-hub { position:relative; z-index:2; grid-area:2 / 2; align-self:center; justify-self:center; display:grid; place-items:center; gap:5px; width:min(57%,178px); padding:clamp(16px,2vw,26px) 8px; border-radius:clamp(16px,3vw,28px); color:white; background:linear-gradient(148deg,#ff5b45,#ea2e1e 75%); box-shadow:0 7px 12px #b92a263f,0 14px 46px #ee3c2c69,inset 0 1px #fffd; font-size:clamp(16px,2.2vw,25px); }
+  .why-hub img { filter:brightness(0) invert(1); width:clamp(28px,4vw,50px); height:auto; }
+  .why-point { position:relative; grid-column:1; grid-row:var(--point-row); min-width:0; min-height:clamp(190px,20vw,220px); padding:clamp(17px,2.7vw,34px); border:1px solid #e6e4e5; border-radius:clamp(18px,3vw,32px); background:#f2f2f3; box-shadow:inset 0 -6px #e8e8e9,inset 0 3px #ffffffae,0 5px 11px #17131913; }
+  .why-point-right { grid-column:3; }
+  .why-point h3 { margin:18px 0 7px; font-size:clamp(19px,2vw,24px); letter-spacing:-.028em; line-height:1.18; }
+  .why-point p { margin:0; color:var(--muted); font-size:clamp(14px,1.4vw,16px); line-height:1.5; }
+  .why-icon { display:grid; place-items:center; width:48px; aspect-ratio:1; border-radius:12px; background:linear-gradient(145deg,#3b3b3f,#212124); color:#fff; box-shadow:inset 0 -3px #0e0e10,0 8px 15px #1113; }
+  .why-rail { position:relative; grid-area:1 / 2 / -1; align-self:center; z-index:1; height:calc((100% + var(--point-gap)) * 2 / 3); width:22%; border-block:1px solid var(--wire); pointer-events:none; }
+  .why-left { justify-self:start; border-right:1px solid var(--wire); border-radius:0 18px 18px 0; }
+  .why-right { justify-self:end; border-left:1px solid var(--wire); border-radius:18px 0 0 18px; }
+  .why-rail::after { content:''; position:absolute; top:50%; width:225%; height:1px; background:linear-gradient(90deg,var(--wire) 60%,#ef4e40); }
+  .why-right::after { right:0; background:linear-gradient(90deg,#ef4e40,var(--wire) 40%); }
+  @media (max-width:900px) {
+    .why-network { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto; gap:var(--point-gap); }
+    .why-hub { grid-area:auto / 1 / auto / -1; width:124px; }
+    .why-rail { display:none; }
+    .why-point,.why-point-right { grid-area:auto; min-height:0; }
   }
-  .studio-promises h3 { margin-bottom: 22px; font-size: 18px; font-weight: 650; }
-  .promise-deck { display: grid; gap: 14px; }
-  .promise-slide {
-    display: grid; grid-template-columns: minmax(140px, .9fr) minmax(0, 1fr); align-items: center; gap: clamp(14px, 2vw, 24px);
-  }
-  [data-rotating] .promise-deck { gap: 0; }
-  [data-rotating] .promise-slide { grid-area: 1 / 1; transition: opacity .4s, transform .4s, visibility .4s; }
-  [data-rotating] .promise-slide[inert] { opacity: 0; visibility: hidden; transform: translateY(6px); }
-  .promise-copy h4 { margin: 0 0 8px; font-size: clamp(22px, 2.4vw, 29px); line-height: 1.13; letter-spacing: -.035em; }
-  .promise-copy p { color: #ded7d5; font-size: 15px; line-height: 1.55; }
-  .promise-art {
-    display: grid; align-content: center; min-height: 166px; padding: 14px; overflow: hidden;
-    border-radius: 16px; border: 1px solid #ffffff19;
-    background: radial-gradient(circle, #ffffff1b 1px, transparent 1px) 0 0 / 12px 12px, #141313;
-    font: 11px/1.25 ui-monospace, Consolas, monospace;
-  }
-  .workflow { display: grid; justify-items: center; }
-  .workflow-node, .refund-step, .estimate, .handover-label, .handover-files span {
-    border: 1px solid #ffffff22; border-radius: 6px; background: #242120;
-  }
-  .workflow-node { width: 90%; padding: 5px 7px; }
-  .workflow-node small { margin-right: 5px; color: var(--promise-red); }
-  .workflow-wire { position: relative; width: 1px; height: 10px; background: #ff735e60; }
-  .workflow-wire::after { content: ''; position: absolute; width: 3px; height: 4px; left: -1px; background: var(--promise-red); opacity: 0; }
-  .estimate { padding: 4px 7px; }
-  .estimate > div { display: flex; justify-content: space-between; gap: 6px; padding: 7px 0; }
-  .estimate b { color: #ffad9e; font-weight: 500; }
-  .estimate-total { border-top: 1px dashed #ffffff45; }
-  .refund { display: grid; gap: 5px; }
-  .refund-step { display: flex; align-items: center; gap: 7px; padding: 5px; }
-  .refund-step i { display: grid; place-items: center; width: 21px; height: 18px; border-radius: 4px; background: #ff735e24; color: #ffad9e; font-style: normal; }
-  .handover { display: grid; gap: 8px; text-align: center; }
-  .handover-label { padding: 8px; color: #ffad9e; }
-  .handover-files { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
-  .handover-files span { padding: 4px; }
-  [data-rotating] :is(.workflow-node, .estimate > div, .refund-step, .handover-files span) {
-    --step: 0;
-  }
-  [data-rotating] :is(.workflow-node:nth-child(3), .estimate > div:nth-child(2), .refund-step:nth-child(2), .handover-files span:nth-child(2)) { --step: 1; }
-  [data-rotating] :is(.workflow-node:nth-child(5), .estimate-total, .refund-step:nth-child(3), .handover-files span:nth-child(3)) { --step: 2; }
-  [data-rotating] .promise-slide:not([inert]) :is(.workflow-node, .estimate > div, .refund-step, .handover-files span) {
-    animation: promise-trace .65s calc(var(--step) * .42s + .22s) ease-out both paused;
-  }
-  [data-rotating] .promise-slide:not([inert]) .workflow-wire::after { animation: promise-signal .35s .56s ease-in both paused; }
-  [data-rotating] .promise-slide:not([inert]) .workflow-wire:nth-child(4)::after { animation-delay: .98s; }
-  .promise-progress { display: none; gap: 5px; margin-top: 22px; }
-  [data-rotating] .promise-progress { display: flex; }
-  .promise-progress span { flex: 1; height: 2px; background: #ffffff28; border-radius: 2px; overflow: hidden; }
-  .promise-progress [data-active]::after {
-    content: ''; display: block; height: 100%; background: var(--promise-red);
-    transform-origin: left; animation: promise-fill 7.8s linear both paused;
-  }
-  [data-playing] .promise-slide:not([inert]) :is(.workflow-node, .estimate > div, .refund-step, .handover-files span),
-  [data-playing] .promise-slide:not([inert]) .workflow-wire::after,
-  [data-playing] .promise-progress [data-active]::after { animation-play-state: running; }
-  @keyframes promise-trace {
-    0% { opacity: .52; transform: translateY(5px); }
-    60% { opacity: 1; background-color: #633a32; transform: translateY(0); }
-    100% { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes promise-signal { 10%, 80% { opacity: 1; } to { transform: translateY(7px); opacity: 0; } }
-  @keyframes promise-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  @media (max-width: 520px), (min-width: 601px) and (max-width: 1000px) {
-    .promise-slide { grid-template-columns: 1fr; }
-    .promise-art { min-height: 140px; }
+  @media (max-width:540px) { .why-network { grid-template-columns:1fr; } }
+  @media (prefers-reduced-motion:no-preference) {
+    .why-point,.why-icon { transition:transform .25s ease,box-shadow .25s ease; }
+    .why-point:hover { transform:translateY(-4px); }
+    .why-point:hover .why-icon { box-shadow:inset 0 -3px #0e0e10,0 8px 18px #a528224d; }
   }
 </style>

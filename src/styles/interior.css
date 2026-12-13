@@ -48,6 +48,33 @@
   width: min(100% - 48px, 1248px);
   min-height: clamp(184px, 15vw, 305px);
 }
+.overview-page .page-intro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 96% 0%, #e5b7ad, transparent 55%), linear-gradient(145deg, #fafafa, #e5e6ea);
+}
+.overview-page .page-intro::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -60% -18% -54% 65%;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fff8, #ebae9f33 48%, #f354342a);
+  border: 1px solid #fffc;
+  box-shadow: inset 28px 0 68px #fff7, 0 0 85px #d2543522;
+  transform: rotate(-24deg);
+  pointer-events: none;
+}
+.overview-page .overview-content :is(a, button):focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
+}
+@media (max-height: 820px) {
+  .overview-page .page-intro { padding-block: clamp(100px, 17vh, 148px) clamp(35px, 7vh, 62px); }
+  .overview-page .page-intro .container { min-height: 0; }
+  .overview-page .overview-content { padding-top: clamp(26px, 5vh, 48px); }
+}
 .overview-page .interior-closing {
   width: min(100% - 80px, 1248px);
   margin-inline: auto;

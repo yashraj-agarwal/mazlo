@@ -84,8 +84,10 @@ const offerings = [
               <ul class="service-points">
                 {service.points.map((point) => <li><span aria-hidden="true"></span>{point}</li>)}
               </ul>
-              <a class="service-card-link" href={service.href}>{service.link}</a>
-              {service.secondary && <a class="service-card-link service-secondary" href={service.secondary.href}>{service.secondary.label}</a>}
+              <div class="service-card-actions">
+                <a class="service-card-link" href={service.href}>{service.link}</a>
+                {service.secondary && <a class="service-card-link service-secondary" href={service.secondary.href}>{service.secondary.label}</a>}
+              </div>
             </div>
           </article>
         ))}
@@ -97,13 +99,12 @@ const offerings = [
 
 <style>
   .services-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--card-gap); }
-  .service-card { overflow:hidden; min-width:0; border:1px solid var(--card-border); border-radius:var(--card-radius); background:var(--card-surface); box-shadow:0 8px 24px #2721240a; scroll-margin-top:100px; }
+  .service-card { display:flex; flex-direction:column; overflow:hidden; min-width:0; border:1px solid var(--card-border); border-radius:var(--card-radius); background:var(--card-surface); box-shadow:0 8px 24px #2721240a; scroll-margin-top:100px; }
   .service-card-art { position:relative; display:grid; place-items:center; height:clamp(190px,21vw,270px); overflow:hidden; background:radial-gradient(ellipse at 72% 110%,#792f27 0,transparent 48%),linear-gradient(140deg,#464142,#1b191b 72%); }
   .service-card-art::before { position:absolute; inset:0; content:""; opacity:.35; background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px); background-size:34px 34px; mask-image:linear-gradient(transparent,#000); }
-  .service-card-art img { position:relative; width:min(52%,178px); height:auto; aspect-ratio:1; object-fit:contain; filter:drop-shadow(0 20px 20px #0008); animation:service-float 5.8s ease-in-out infinite; }
-  .service-card:nth-child(2n) .service-card-art img { animation-delay:-1.7s; }
-  .service-card:nth-child(3n) .service-card-art img { animation-delay:-3.2s; }
-  .service-card-copy { padding:clamp(18px,2vw,26px); }
+  .service-card-art img { position:relative; width:min(52%,178px); height:auto; aspect-ratio:1; object-fit:contain; filter:drop-shadow(0 20px 20px #0008); }
+  .service-card-copy { display:flex; flex:1; flex-direction:column; padding:clamp(18px,2vw,26px); }
+  .service-card-actions { margin-top:auto; }
   .service-audience { margin-top:7px; color:#8f362d; font-size:.875rem; font-weight:650; }
   .service-card-summary { min-height:3.2em; margin:10px 0 18px; color:#5c5a5d; line-height:1.5; }
   .service-points { display:grid; gap:9px; margin:0 0 21px; padding:0; list-style:none; color:#39383b; font-size:14px; }
@@ -112,8 +113,10 @@ const offerings = [
   .service-card-link { display:flex; align-items:center; gap:14px; padding-top:15px; border-top:1px solid #dfdcda; font-weight:650; }
   .service-card-link:hover { color:var(--red); text-decoration:underline; text-underline-offset:4px; }
   .service-secondary { border-top:0; padding-top:9px; }
-  @keyframes service-float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-7px); } }
+  @media (prefers-reduced-motion:no-preference) {
+    .service-card-art img { transition:transform .35s cubic-bezier(.2,.75,.3,1); }
+    .service-card:is(:hover,:focus-within) .service-card-art img { transform:perspective(420px) translateY(-6px) rotateX(7deg) rotateY(-9deg); }
+  }
   @media (max-width:900px) { .services-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
   @media (max-width:600px) { .services-grid { grid-template-columns:1fr; gap:16px; } .service-card-art { height:210px; } .service-card-summary { min-height:0; } }
-  @media (prefers-reduced-motion:reduce) { .service-card-art img { animation:none; } }
 </style>

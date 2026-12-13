@@ -5,7 +5,7 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import Closing from '../../components/Closing.astro';
 import DesignWork from '../../components/DesignWork.astro';
 import { clientProjects } from '../../data/projects';
-const categories = ['All work', ...new Set(clientProjects.map(project => project.category))];
+const categories = ['All client projects', ...new Set(clientProjects.map(project => project.category))];
 ---
 <SiteLayout title="Our Work" description="Explore Veyraform’s client websites, digital catalogues, web applications and interface designs.">
   <main id="main" class="interior-page overview-page">

@@ -4,6 +4,7 @@ import ServiceVisual from '../../components/ServiceVisual.astro';
 import Button from '../../components/Button.astro';
 import Icon from '../../components/Icon.astro';
 import Closing from '../../components/Closing.astro';
+import ConnectedSystems from '../../components/ConnectedSystems.astro';
 import { services } from '../../data/services';
 import { conceptProjects } from '../../data/projects';
 
@@ -26,14 +27,31 @@ const contactHref = '/contact/?service=' + (service.contactService ?? service.sl
           <p class="lede">{service.introduction}</p>
           <Button href={contactHref}>Discuss a project</Button>
         </div>
-        {service.demo ? <ServiceVisual kind={service.demo} detail /> : service.artwork && (
+        {service.demo ? <ServiceVisual kind={service.demo} detail /> : service.artwork === 'design' ? (
+          <figure class="service-design-example">
+            <img src="/portfolio-artwork/efferd-dashboard.webp" width="1805" height="1072" alt="Efferd interface showing dashboard navigation, revenue figures and charts" decoding="async" />
+            <figcaption>Efferd · Dashboard interface</figcaption>
+          </figure>
+        ) : service.artwork && (
           <div class="service-detail-art">
             <img src={`/service-icons/${service.artwork}.webp`} width="256" height="256" alt="" decoding="async" />
+            <div class="admin-flow" aria-label="Example enquiry workflow">
+              <span>New enquiry</span><span>Contacted</span><span>Closed</span>
+            </div>
           </div>
         )}
       </div>
     </div>
   </section>
+  {service.slug === 'automation' && (
+    <section class="section container editorial-grid">
+      <div>
+        <h2>Lead routing in practice</h2>
+        <a class="text-link service-related" href="/solutions/#lead-routing">See the workflow in Solutions</a>
+      </div>
+      <ConnectedSystems />
+    </section>
+  )}
   <section class="section container editorial-grid">
     <h2>What we can build</h2>
     <div class="info-grid">
@@ -71,5 +89,11 @@ const contactHref = '/contact/?service=' + (service.contactService ?? service.sl
     background: radial-gradient(ellipse at 75% 100%, #792f27, transparent 58%), #262326;
   }
   .service-detail-art img { width: min(48%, 220px); height: auto; }
+  .service-detail-art { align-content:center; gap:14px; padding:20px; }
+  .admin-flow { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+  .admin-flow span { color:#f6eae7; border:1px solid #ffffff35; border-radius:99px; padding:5px 10px; background:#ffffff10; font-size:.875rem; }
+  .service-design-example { margin:0; overflow:hidden; background:#252327; color:white; border-radius:var(--card-radius); }
+  .service-design-example img { display:block; width:100%; height:auto; }
+  .service-design-example figcaption { padding:10px 16px; font-size:.875rem; }
   .service-related { margin-top: 20px; }
 </style>

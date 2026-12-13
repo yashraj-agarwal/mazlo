@@ -1,6 +1,7 @@
 ---
-import StudioPromises from './StudioPromises.astro';
 import { globeSampleReviews, reviews, type ReviewLocation } from '../data/preview-content';
+interface Props { projectCount: number }
+const { projectCount } = Astro.props;
 const locations = [
   { id: 'assam', region: 'Assam', lat: 26.14, lng: 91.74 },
   { id: 'bengaluru', region: 'Bengaluru', lat: 12.97, lng: 77.59 },
@@ -27,6 +28,13 @@ const locations = [
     <span class="world-coordinates">INDIA · WORKING WORLDWIDE</span>
   </article>
   <div class="about-right world-stack">
+    <div class="raised world-stat reveal">
+      <p>Selected work in travel, technology distribution and retail.</p>
+      <div class="world-stat-bottom">
+        <a class="text-link" href="#works">Featured projects</a>
+        <strong>{projectCount}</strong>
+      </div>
+    </div>
     <section class="raised proof-card world-proof reveal" aria-labelledby="world-proof-title">
       <h3 id="world-proof-title">Client testimonials</h3>
       <div class="world-projects">
@@ -36,23 +44,23 @@ const locations = [
           return (
             <article class="world-project" data-world-project={id} data-lat={lat} data-lng={lng}>
               <figure class="world-review">
-                <figcaption>
-                  {review.image && <img src={review.image} alt="" width="64" height="64" loading="lazy" decoding="async" />}
+                {review.image && <img class="review-portrait" src={review.image} alt="" width="256" height="256" loading="lazy" decoding="async" />}
+                <figcaption class="review-copy">
+                  {!approved && <span class="world-sample">Sample testimonial</span>}
+                  <p class="review-quote" aria-hidden="true">“</p>
+                  <blockquote>“{review.quote}”</blockquote>
                   <div class="world-review-person">
                     <strong>{review.name}</strong>
                     <span>{review.attribution}</span>
                     {review.company && <span class="world-company">{review.company}</span>}
                   </div>
-                  {!approved && <span class="world-sample">Sample testimonial</span>}
                 </figcaption>
-                <blockquote>“{review.quote}”</blockquote>
               </figure>
             </article>
           );
         })}
       </div>
     </section>
-    <StudioPromises />
   </div>
 </div>
 <script>
@@ -60,6 +68,10 @@ const locations = [
 </script>
 <style>
   .world-stack { gap: 20px; min-width: 0; }
+  .world-stat { padding:clamp(22px,3.3vw,44px); box-shadow:inset 0 -7px #e8e8e9,inset 0 3px #ffffffae,0 5px 11px #17131916; }
+  .world-stat p { max-width:33ch; margin:0; font-size:clamp(18px,2.1vw,25px); font-weight:620; line-height:1.34; }
+  .world-stat-bottom { display:flex; justify-content:space-between; align-items:end; gap:16px; min-height:clamp(65px,9vw,126px); }
+  .world-stat-bottom strong { color:#8d3430; font-size:clamp(60px,10vw,138px); line-height:.79; letter-spacing:-.08em; }
   .world-card { display: flex; flex-direction: column; align-items: center; min-height: 580px; }
   .world-visual { position: relative; width: min(100%, 390px); aspect-ratio: 1; margin: auto auto 0; }
   .world-visual .globe { width: 80%; height: auto; aspect-ratio: 1; bottom: auto; top: 10%; }
@@ -67,7 +79,7 @@ const locations = [
   .world-visual[data-ready] .world-map { opacity: 1; }
   .world-visual[data-ready] .globe { visibility: hidden; }
   .world-coordinates { position: static; color: #b4b4b4; }
-  .world-proof { justify-content: start; gap: 20px; }
+  .world-proof { justify-content: start; gap: 15px; min-height:0; box-shadow:inset 0 -7px #e8e8e9,inset 0 3px #ffffffae,0 5px 11px #17131916; }
   .world-proof h3 { font-size: 20px; font-weight: 650; }
   .world-pin-label { display: none; }
   @supports (position-anchor: --test) {
@@ -80,20 +92,22 @@ const locations = [
     }
   }
   .world-projects { display: grid; gap: 20px; }
-  .world-project { padding-top: 17px; border-top: 1px solid #dedadc; }
+  .world-project { padding-top: 13px; border-top: 1px solid #dedadc; }
   @media (prefers-reduced-motion: no-preference) {
     [data-world-playing] .world-projects { gap: 0; }
     [data-world-playing] .world-project { grid-area: 1 / 1; transition: opacity 420ms ease, transform 420ms ease, visibility 420ms; }
     [data-world-playing] .world-project[inert] { opacity: 0; transform: translateY(7px); visibility: hidden; }
   }
-  .world-sample { color: var(--muted); font-size: 12px; margin-left: auto; align-self: start; }
-  .world-review { margin: 0; }
-  .world-review blockquote { margin: 0; font-size: clamp(20px, 2.7vw, 30px); line-height: 1.35; letter-spacing: -.025em; }
-  .world-review figcaption { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 24px; color: var(--muted); font-size: 14px; }
-  .world-review-person { display: grid; flex: 1 1 130px; gap: 2px; line-height: 1.3; }
+  .world-sample { color: var(--muted); font-size: 13px; font-weight:650; }
+  .world-review { margin:0; display:grid; grid-template-columns:minmax(80px,.75fr) minmax(0,1.5fr); gap:clamp(13px,2.3vw,28px); align-items:center; }
+  .world-review:not(:has(.review-portrait)) { grid-template-columns:1fr; }
+  .world-review blockquote { margin:0 0 13px; color:var(--ink,#191b1d); font-size:clamp(17px,1.9vw,24px); line-height:1.32; letter-spacing:-.02em; }
+  .world-review figcaption { min-width:0; color:var(--muted); font-size:14px; }
+  .review-quote { margin:6px 0 -10px; color:#c58d87; font-size:46px; font-weight:700; line-height:1; }
+  .world-review-person { display:flex; flex-wrap:wrap; gap:3px 8px; align-items:baseline; line-height:1.3; }
   .world-company { color: #9a3128; font-weight: 600; }
   .world-review figcaption strong { color: var(--ink, #191b1d); font-size: 16px; font-weight: 700; }
-  .world-review figcaption img { object-fit: cover; border-radius: 50%; border: 1px solid #1c141820; }
+  .review-portrait { display:block; width:100%; height:auto; aspect-ratio:3 / 4; object-fit:cover; border-radius:clamp(12px,2vw,22px); background:#7e3629; box-shadow:0 8px 14px #1c141840; }
   @media (max-width: 850px) { .world-card { min-height: 0; } }
   @media (max-width: 420px) { .world-sample { margin-left: 0; } }
 </style>

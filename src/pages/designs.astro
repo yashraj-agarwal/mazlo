@@ -9,7 +9,7 @@ import '../styles/design-catalogue.css';
   <main id="main" class="interior-page overview-page">
     <PageIntro title="Website design catalogue." description="Browse design references by business type and see how each layout helps visitors find what they need." />
     <div class="container overview-content">
-      <nav class="page-filters" aria-label="Browse by business type">
+      <nav class="page-filters catalogue-filters" aria-label="Browse by business type">
         {designApproaches.map(({ slug, name }) => <a href={`#${slug}`}>{name}</a>)}
       </nav>
 
@@ -25,7 +25,7 @@ import '../styles/design-catalogue.css';
               {need.images.map((image) => {
                 const url = `/pinterest-references/${image.file}.webp`;
                 return <figure class="industry-image">
-                  <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Open full reference: ${image.alt}`}>
+                  <a href={url} target="_blank" rel="noopener noreferrer" data-reference aria-label={`Open full reference: ${image.alt}`}>
                     <img src={url} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
                   </a>
                   <figcaption><strong>{image.principle}</strong><span>{image.detail}</span></figcaption>
@@ -37,5 +37,87 @@ import '../styles/design-catalogue.css';
       </div>
     </div>
     <Closing title="Have a design direction in mind?" />
+    <dialog class="reference-viewer" aria-labelledby="reference-title">
+      <header>
+        <h2 id="reference-title">Design reference</h2>
+        <button type="button" data-reference-close autofocus>Close</button>
+      </header>
+      <div class="reference-canvas" tabindex="0" aria-label="Full reference image">
+        <img alt="" decoding="async" />
+      </div>
+      <footer>
+        <button type="button" data-reference-prev>Previous</button>
+        <button type="button" data-reference-zoom aria-pressed="false">Actual size</button>
+        <button type="button" data-reference-next>Next</button>
+        <output data-reference-count aria-live="polite"></output>
+      </footer>
+    </dialog>
   </main>
 </SiteLayout>
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('.reference-viewer');
+  const references = [...document.querySelectorAll<HTMLAnchorElement>('[data-reference]')];
+  const filters = [...document.querySelectorAll<HTMLAnchorElement>('.catalogue-filters a')];
+  const sections = filters.map((link) => document.getElementById(link.hash.slice(1)));
+
+  if (filters.length && 'IntersectionObserver' in window) {
+    function setActive() {
+      let active = 0;
+      sections.forEach((section, index) => {
+        if (section && section.getBoundingClientRect().top < window.innerHeight * .42) active = index;
+      });
+      filters.forEach((link, index) => {
+        if (index === active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    const observer = new IntersectionObserver(setActive, { rootMargin: '0px 0px -58% 0px' });
+    sections.forEach((section) => { if (section) observer.observe(section); });
+    setActive();
+  }
+
+  if (viewer && typeof viewer.showModal === 'function') {
+    const image = viewer.querySelector<HTMLImageElement>('img')!;
+    const canvas = viewer.querySelector<HTMLElement>('.reference-canvas')!;
+    const title = viewer.querySelector<HTMLElement>('#reference-title')!;
+    const count = viewer.querySelector<HTMLOutputElement>('[data-reference-count]')!;
+    const zoom = viewer.querySelector<HTMLButtonElement>('[data-reference-zoom]')!;
+    const prev = viewer.querySelector<HTMLButtonElement>('[data-reference-prev]')!;
+    const next = viewer.querySelector<HTMLButtonElement>('[data-reference-next]')!;
+    let index = 0;
+    let opener: HTMLAnchorElement | undefined;
+    function setZoom(enabled: boolean) {
+      canvas.classList.toggle('is-zoomed', enabled);
+      zoom.setAttribute('aria-pressed', String(enabled));
+      canvas.scrollTo(0, 0);
+    }
+    function show(at: number) {
+      index = (at + references.length) % references.length;
+      const link = references[index];
+      image.src = link.href;
+      image.alt = link.querySelector('img')?.alt ?? '';
+      title.textContent = link.closest('figure')?.querySelector('strong')?.textContent ?? 'Design reference';
+      count.textContent = `${index + 1} of ${references.length}`;
+      setZoom(false);
+    }
+    references.forEach((link, i) => link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      opener = link;
+      show(i);
+      viewer.showModal();
+    }));
+    viewer.querySelector('[data-reference-close]')?.addEventListener('click', () => viewer.close());
+    prev.addEventListener('click', () => show(index - 1));
+    next.addEventListener('click', () => show(index + 1));
+    zoom.addEventListener('click', () => setZoom(zoom.getAttribute('aria-pressed') !== 'true'));
+    viewer.addEventListener('close', () => opener?.focus());
+    viewer.addEventListener('keydown', (event) => {
+      if (zoom.getAttribute('aria-pressed') === 'true') return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        show(index + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
+  }
+</script>

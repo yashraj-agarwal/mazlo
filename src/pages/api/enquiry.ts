@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { validateEnquiry } from '../../data/enquiry';
+import { plans } from '../../data/preview-content';
 
 export const prerender = false;
 
@@ -99,6 +100,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (Object.keys(errors).length)
     return reply({ message: 'Check the highlighted fields and try again.', errors }, 422);
   const submissionId = input.get('submissionId') ?? '';
+  const plan = plans.find((item) => item.id === input.get('package') && item.service === fields.service);
+  if (plan) fields.message = `Selected package: ${plan.title}\n\n${fields.message}`;
   const id = UUID_V4.test(submissionId) ? submissionId : crypto.randomUUID();
 
   const endpoint =

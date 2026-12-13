@@ -9,8 +9,7 @@
 .editorial-page p, .editorial-page li { margin-top: 14px; max-width: 64ch; color: #53565b; font-size: 18px; line-height: 1.6; }
 .editorial-page a:not(.pill) { text-decoration: underline; text-underline-offset: 3px; color: #9a291e; }
 .editorial-page .policy-date { font-size: 14px; }
-.agency-footer .footer-bottom nav { flex-wrap: wrap; gap: 12px 20px; }
-.agency-footer .footer-bottom { color: #595b62; }
+.mobile-menu a[aria-current] { color: var(--red); font-weight: 700; }
 .screen-edge {
   position: fixed;
   inset-inline: 0;
@@ -26,6 +25,7 @@
   bottom: 0;
   --toward-edge: to bottom;
 }
+[data-hero-in-view] .screen-edge { visibility: hidden; }
 .screen-edge > span {
   position: absolute;
   inset: 0;

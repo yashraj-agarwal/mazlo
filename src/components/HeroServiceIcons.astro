@@ -1,0 +1,51 @@
+---
+import Icon from './Icon.astro';
+
+const icons = [
+  { name: 'Websites', icon: 'browser', href: '/services/web-development/' },
+  { name: 'Admin portals', icon: 'layers', href: '/services/admin-portals/' },
+  { name: 'Automation', icon: 'workflow', href: '/services/automation/' },
+];
+---
+<nav class="hero-icons" aria-label="Featured services">
+  {icons.map(({ name, icon, href }) => (
+    <a href={href} aria-label={name} data-hero-icon>
+      <Icon name={icon} size={32} />
+      <span>{name}</span>
+    </a>
+  ))}
+</nav>
+
+<style>
+  .hero-icons { position:relative; isolation:isolate; display:flex; align-items:center; justify-content:center; gap:12px; width:max-content; margin:clamp(20px, 3.5vh, 37px) auto 0; padding:11px 20px; perspective:440px; }
+  .hero-icons::before { content:''; position:absolute; inset:10% -4%; z-index:-1; border-radius:99px; background:linear-gradient(150deg,#ff593f,#ed2c1a 65%); box-shadow:0 6px 9px #90170e29,0 15px 32px #ee3e2d63,inset 0 1px #ffffff5e; }
+  .hero-icons a { --angle:-12deg; --offset:-4px; display:grid; position:relative; place-items:center; width:clamp(44px,4.7vw,62px); aspect-ratio:1; border-radius:13px; color:#a62b22; background:linear-gradient(155deg,#fff,#f0eced); box-shadow:0 7px 12px #581a2340,inset 0 0 0 1px #fff; transform:translateY(var(--offset)) rotate(var(--angle)); }
+  .hero-icons a:nth-child(2) { --angle:0deg; --offset:5px; color:#353940; }
+  .hero-icons a:nth-child(3) { --angle:12deg; }
+  .hero-icons a:hover,.hero-icons a:focus-visible { z-index:1; }
+  .hero-icons a:focus-visible { outline:2px solid #17171b; outline-offset:4px; }
+  .hero-icons a span { position:absolute; top:calc(100% + 8px); left:50%; translate:-50% 0; opacity:0; padding:4px 9px; color:white; background:#242326; border-radius:99px; white-space:nowrap; font-size:.75rem; font-weight:650; pointer-events:none; }
+  .hero-icons a:is(:hover,:focus-visible) span { opacity:1; }
+  @media (max-width:600px) { .hero-icons { padding:9px 17px; } .hero-icons svg { width:24px; height:24px; } }
+  @media (prefers-reduced-motion:no-preference) {
+    .hero-icons a { transition:transform .4s cubic-bezier(.18,.78,.25,1),box-shadow .3s; }
+    .hero-icons a:is(:hover,:focus-visible) { transform:translate3d(0,calc(var(--offset) - 8px),35px) rotateX(var(--pitch,8deg)) rotateY(var(--yaw,-10deg)) rotateZ(0deg); box-shadow:0 13px 20px #581a2355; }
+    .hero-icons a span { transition:opacity .2s; }
+  }
+</style>
+
+<script>
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  for (const icon of document.querySelectorAll<HTMLElement>('[data-hero-icon]')) {
+    icon.addEventListener('pointermove', (event) => {
+      if (!motion.matches || event.pointerType === 'touch') return;
+      const bounds = icon.getBoundingClientRect();
+      icon.style.setProperty('--pitch', `${(0.5 - (event.clientY - bounds.top) / bounds.height) * 28}deg`);
+      icon.style.setProperty('--yaw', `${((event.clientX - bounds.left) / bounds.width - 0.5) * 32}deg`);
+    }, { passive: true });
+    icon.addEventListener('pointerleave', () => {
+      icon.style.removeProperty('--pitch');
+      icon.style.removeProperty('--yaw');
+    });
+  }
+</script>

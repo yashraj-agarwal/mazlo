@@ -1,24 +1,24 @@
 export const plans = [
   {
-    title: 'Essential Website', action: 'Discuss website',
+    id: 'essential-website', title: 'Essential Website', action: 'Discuss website',
     price: { inr: '14,490', usd: '290' }, service: 'web-development',
     items: ['3–5 mobile-friendly pages', 'Layouts adapted to your brand', 'Click-to-call, WhatsApp or email links', 'Launch on your domain', 'One consolidated revision round'],
     note: 'You supply the logo, copy and images.', featured: false,
   },
   {
-    title: 'Business Website', action: 'Discuss website',
+    id: 'business-website', title: 'Business Website', action: 'Discuss website',
     price: { inr: '28,990', usd: '490' }, service: 'web-development',
     items: ['5–7 mobile-friendly pages', 'Contact form with email delivery, spam protection and confirmation', 'On-page SEO, sitemap and social previews', 'Basic analytics and enquiry tracking', 'Copy cleanup and image optimisation', 'Two consolidated revision rounds'],
     featured: true,
   },
   {
-    title: 'Website + Admin Portal', action: 'Discuss admin portal',
+    id: 'website-admin-portal', title: 'Website + Admin Portal', action: 'Discuss admin portal',
     price: { inr: '47,790', usd: '890' }, service: 'web-development',
     items: ['8–10 public pages with Business Website features', 'CMS for up to two content types', 'Enquiry admin portal with one admin role', 'Review enquiries, update statuses and export CSVs', 'Google Search Console and sitemap submission', 'Admin walkthrough and two consolidated revision rounds'],
     featured: false,
   },
   {
-    title: 'Custom Business Software', action: 'Request a quote',
+    id: 'custom-business-software', title: 'Custom Business Software', action: 'Request a quote',
     service: 'custom-software',
     items: ['CRM, ERP or billing systems', 'Integrations and workflow automation', 'Scope, roles and data migration agreed upfront', 'Testing and handover'],
     note: 'Quoted after discovery.', featured: false,

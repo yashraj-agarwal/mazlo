@@ -1,18 +1,29 @@
 const menuButton = document.querySelector<HTMLButtonElement>('.menu-toggle');
 const mobileMenu = document.querySelector<HTMLElement>('#mobile-menu');
+const hero = document.querySelector<HTMLElement>('.hero');
+if (hero && 'IntersectionObserver' in window) {
+  const heroEdge = new IntersectionObserver(([entry]) => {
+    document.body.toggleAttribute('data-hero-in-view', entry.isIntersecting && entry.intersectionRatio >= .25);
+  }, { threshold: [.25] });
+  heroEdge.observe(hero);
+}
 const closeMenu = () => {
   menuButton?.setAttribute('aria-expanded', 'false');
   menuButton?.setAttribute('aria-label', 'Open navigation');
   if (mobileMenu) mobileMenu.hidden = true;
 };
-menuButton?.addEventListener('click', () => {
+menuButton?.addEventListener('click', event => {
   if (!mobileMenu) return;
   const open = menuButton.getAttribute('aria-expanded') !== 'true';
   menuButton.setAttribute('aria-expanded', String(open));
   menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
   mobileMenu.hidden = !open;
+  if (open && event.detail === 0) mobileMenu.querySelector('a')?.focus();
 });
 mobileMenu?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+window.matchMedia('(max-width: 850px)').addEventListener('change', event => {
+  if (!event.matches) closeMenu();
+});
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') {
     closeMenu();
