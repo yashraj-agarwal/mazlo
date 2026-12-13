@@ -569,15 +569,6 @@
     repeating-linear-gradient(0deg, transparent 0 49px, #83a7ff1a 49px 50px);
   mask-image: linear-gradient(transparent, black);
 }
-.project-visual::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: url('/cobalt-wave-768.webp') 50% 66% / cover no-repeat;
-  opacity: 0.42;
-  mix-blend-mode: screen;
-}
 .project-visual-workflow {
   background:
     radial-gradient(ellipse at 28% 105%, #5144b7, transparent 65%),

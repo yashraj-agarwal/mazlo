@@ -11,7 +11,7 @@ const client = kind === 'web'
   ? clientProjects.find(({ slug }) => slug === (detail ? 'yashraj-design' : 'tourplanner'))
   : undefined;
 ---
-<div class:list={['preview-frame', 'service-visual', 'preview-' + kind, { 'service-client-visual': client }]} data-reveal>
+<div class:list={['preview-frame', 'service-visual', { 'service-client-visual': client }]}>
   {client ? (
     <>
       <ClientMockup project={client} priority={detail} />

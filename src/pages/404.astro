@@ -1,10 +1,12 @@
 ---
-import MainLayout from '../layouts/MainLayout.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import Button from '../components/Button.astro';
 ---
-<MainLayout title="Page Not Found" description="The requested page could not be found." noindex>
+<SiteLayout title="Page Not Found" description="The requested page could not be found." noindex>
+  <main id="main" class="interior-page">
   <PageIntro label="404" title="This page couldn’t be found." description="Head back to the homepage or explore our software development services.">
     <div class="button-row"><Button href="/" icon="arrow">Back to home</Button><Button href="/services/" variant="secondary" icon="arrow">Explore services</Button></div>
   </PageIntro>
-</MainLayout>
+  </main>
+</SiteLayout>

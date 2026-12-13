@@ -1,5 +1,5 @@
 ---
-import MainLayout from '../../layouts/MainLayout.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
 import Icon from '../../components/Icon.astro';
 import DemoPanel from '../../components/DemoPanel.astro';
 import ClientMockup from '../../components/ClientMockup.astro';
@@ -13,7 +13,8 @@ export function getStaticPaths() {
 interface Props { project: typeof projects[number] }
 const { project } = Astro.props;
 ---
-<MainLayout title={'url' in project ? project.title : project.title + ' Concept'} description={project.summary}>
+<SiteLayout title={'url' in project ? project.title : project.title + ' Concept'} description={project.summary}>
+  <main id="main" class="interior-page">
   <section class="page-intro detail-hero">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/work/">Our work</a><span aria-hidden="true">/</span><span aria-current="page">{project.title}</span></nav>
@@ -41,16 +42,17 @@ const { project } = Astro.props;
     </> : <>
       <div><div class="eyebrow"><span></span> The problem</div><h2>What the concept explores.</h2></div>
       <div class="long-copy">
-        <p class="lede">{project.problem}</p><h3>The approach</h3><p class="mt-3">{project.solution}</p>
+        <p class="lede">{project.problem}</p><h3>The approach</h3><p>{project.solution}</p>
       </div>
     </>}
   </section>
   <section class="section container">
     <div class="section-head"><div><div class="eyebrow"><span></span> In the interface</div><h2>{'url' in project ? 'Project highlights.' : 'Designed for the next action.'}</h2></div><Button href="/work/" variant="text" icon="arrow">All work</Button></div>
-    <div class="feature-grid">{project.features.map((feature) => <article class="info-card" data-reveal><span class="icon-tile"><Icon name="check" size={20} /></span><h3>{feature.title}</h3><p>{feature.detail}</p></article>)}</div>
+    <div class="feature-grid">{project.features.map((feature) => <article class="info-card"><span class="icon-tile"><Icon name="check" size={20} /></span><h3>{feature.title}</h3><p>{feature.detail}</p></article>)}</div>
   </section>
   <Closing title="Building something similar?" />
-</MainLayout>
+  </main>
+</SiteLayout>
 <style>
   .client-detail-preview {
     min-height: 0;

@@ -1,5 +1,5 @@
 ---
-import MainLayout from '../../layouts/MainLayout.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import ServiceVisual from '../../components/ServiceVisual.astro';
 import Button from '../../components/Button.astro';
@@ -7,13 +7,14 @@ import Icon from '../../components/Icon.astro';
 import Closing from '../../components/Closing.astro';
 import { services } from '../../data/services';
 ---
-<MainLayout title="Software Development Services" description="Explore website and app development, CRM and ERP, business automation and custom software engineering.">
+<SiteLayout title="Software Development Services" description="Explore website and app development, CRM and ERP, business automation and custom software engineering.">
+  <main id="main" class="interior-page">
   <PageIntro label="Services" title="Build the tools your business needs." description="From a customer-facing website to the systems behind it, we design, develop and integrate software around the work your team does." />
   <div class="container">
     {services.map((service, index) => (
       <section id={service.slug} class:list={['section', 'service-overview', { 'service-reverse': index % 2 === 1 }]}>
-        <div class="service-overview-copy" data-reveal>
-          <span class="icon-tile"><Icon name={service.icon} size={22} draw /></span>
+        <div class="service-overview-copy">
+          <span class="icon-tile"><Icon name={service.icon} size={22} /></span>
           <h2>{service.title}</h2>
           <p class="lede">{service.summary}</p>
           <p class="muted">{service.problem}</p>
@@ -32,4 +33,5 @@ import { services } from '../../data/services';
     </section>
   </div>
   <Closing title="Which part of your business needs better software?" />
-</MainLayout>
+  </main>
+</SiteLayout>

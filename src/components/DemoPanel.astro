@@ -2,6 +2,8 @@
 import type { DemoKind } from '../data/services';
 import Icon from './Icon.astro';
 import ActivityChart from './ActivityChart.astro';
+import '../styles/demo.css';
+import '../styles/product.css';
 interface Props { kind: DemoKind; variant?: 'full' | 'compact'; interactive?: boolean; showcase?: boolean }
 const { kind, variant = 'full', interactive = false, showcase = false } = Astro.props;
 const canRun = showcase && (kind === 'workflow' || kind === 'whatsapp');

@@ -1,5 +1,5 @@
 ---
-import MainLayout from '../../layouts/MainLayout.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import Closing from '../../components/Closing.astro';
@@ -10,7 +10,8 @@ const collections = [
   { title: 'Studio concepts', entries: conceptProjects },
 ];
 ---
-<MainLayout title="Our Work" description="Explore client websites, digital catalogues and web applications, alongside Veyraform’s studio concepts.">
+<SiteLayout title="Our Work" description="Explore client websites, digital catalogues and web applications, alongside Veyraform’s studio concepts.">
+  <main id="main" class="interior-page">
   <PageIntro label="Our work" title="From idea to interface." description="Explore client websites, digital catalogues and web applications, alongside studio concepts for everyday business workflows." />
   <section class="section container portfolio-section">
     <div class="work-filter" data-filter-controls hidden role="group" aria-label="Filter projects">
@@ -25,7 +26,8 @@ const collections = [
     ))}
   </section>
   <Closing title="Have a workflow you’d like to rethink?" />
-</MainLayout>
+  </main>
+</SiteLayout>
 <script>
   const filters = document.querySelector<HTMLElement>('[data-filter-controls]');
   const status = document.querySelector<HTMLElement>('[data-filter-status]');

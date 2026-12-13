@@ -65,11 +65,11 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       .join('');
     return new Response(
       '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Project enquiry</title>' +
-        '<body style="font:1rem system-ui;background:#07090f;color:#f5f7fc;max-width:40rem;margin:4rem auto;padding:1rem"><main><h1>Project enquiry</h1><p>' +
+      '<body style="font:1rem system-ui;background:#efefef;color:#19191d;max-width:40rem;margin:4rem auto;padding:1rem"><main><h1>Project enquiry</h1><p>' +
         escape(body.message) +
         '</p>' +
         (errors ? '<ul>' + errors + '</ul>' : '') +
-        '<p><a style="color:#b6d2ff" href="/contact/">Return to the enquiry form</a></p></main></body></html>',
+        '<p><a style="color:#9a291e" href="/contact/">Return to the enquiry form</a></p></main></body></html>',
       { status, headers },
     );
   };

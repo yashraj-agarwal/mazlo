@@ -1,45 +1,12 @@
 ---
 import Button from './Button.astro';
-import Icon from './Icon.astro';
-interface Props { title?: string; description?: string; startWithEmail?: boolean }
-const {
-  title,
-  description = 'Tell us what you’re working on. We’ll help you work out the right approach and the next step.',
-  startWithEmail = false,
-} = Astro.props;
+interface Props { title: string }
+const { title } = Astro.props;
 ---
-<section class="section container closing-section" data-reveal>
-  <div class="closing-panel">
-    {title
-      ? <h2 class="light-text">{title}</h2>
-      : <h2>Have an idea? Let’s build<br class="closing-break" /> <span class="light-text">something meaningful.</span></h2>}
-    <p>{description}</p>
-    {startWithEmail
-      ? <form action="/contact/" method="get" class="closing-form" data-closing-form>
-          <label class="closing-field" hidden>
-            <span class="sr-only">Work email (optional)</span>
-            <input type="email" autocomplete="email" placeholder="Work email (optional)" maxlength="254" />
-          </label>
-          <button class="button button-primary" type="submit">Start a conversation <Icon name="diagonal" size={16} /></button>
-        </form>
-      : <Button href="/contact/">Start a conversation</Button>}
+<section class="section-wrap interior-closing">
+  <div class="contact-surface">
+    <h2>{title}</h2>
+    <p>Tell us what you’re working on. We’ll help you find the right next step.</p>
+    <Button href="/contact/" variant="secondary">Start a conversation</Button>
   </div>
 </section>
-<script>
-  import { enquiryEmailKey } from '../data/enquiry';
-
-  const form = document.querySelector<HTMLFormElement>('[data-closing-form]');
-  const field = form?.querySelector<HTMLElement>('.closing-field');
-  const email = field?.querySelector<HTMLInputElement>('input');
-  if (form && field && email) {
-    field.hidden = false;
-    form.addEventListener('submit', () => {
-      try {
-        if (email.value.trim()) sessionStorage.setItem(enquiryEmailKey, email.value.trim());
-        else sessionStorage.removeItem(enquiryEmailKey);
-      } catch {
-        // The contact form is still available if browser storage is restricted.
-      }
-    });
-  }
-</script>

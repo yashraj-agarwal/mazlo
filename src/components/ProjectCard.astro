@@ -6,7 +6,7 @@ import ClientMockup from './ClientMockup.astro';
 interface Props { project: Project; showDetails?: boolean }
 const { project, showDetails = false } = Astro.props;
 ---
-<article class="project-card" data-project-category={project.category} data-reveal>
+<article class="project-card" data-project-category={project.category}>
   {'url' in project
     ? <div class="client-card-preview"><ClientMockup project={project} /></div>
     : <div class:list={['project-visual', 'project-visual-' + project.demo]}>
