@@ -1,54 +1,12 @@
 import type { APIRoute } from 'astro';
 import { validateEnquiry } from '../../data/enquiry';
 import { plans } from '../../data/preview-content';
+import { allowAttempt, readForm, UUID_V4 } from '../../server/contact-request';
+import { saveEnquiry } from '../../server/contact-store';
 
 export const prerender = false;
 
-const MAX_BYTES = 16_384;
-const WINDOW = 10 * 60 * 1000;
-const MAX_ATTEMPTS = 8;
-const UUID_V4 = /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i;
-const attempts = new Map<string, { count: number; expires: number }>();
-
-function allowAttempt(client: string) {
-  const now = Date.now();
-  const prior = attempts.get(client);
-  if (prior && prior.expires > now) {
-    if (prior.count >= MAX_ATTEMPTS) return false;
-    prior.count++;
-    return true;
-  }
-  if (attempts.size >= 4096) {
-    for (const [key, record] of attempts) if (record.expires <= now) attempts.delete(key);
-    if (attempts.size >= 4096) return false;
-  }
-  attempts.set(client, { count: 1, expires: now + WINDOW });
-  return true;
-}
-
-async function readForm(request: Request) {
-  if (Number(request.headers.get('content-length')) > MAX_BYTES || !request.body) return null;
-  const reader = request.body.getReader();
-  const decoder = new TextDecoder();
-  let size = 0;
-  let text = '';
-  try {
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) return new URLSearchParams(text + decoder.decode());
-      size += value.byteLength;
-      if (size > MAX_BYTES) {
-        await reader.cancel();
-        return null;
-      }
-      text += decoder.decode(value, { stream: true });
-    }
-  } finally {
-    reader.releaseLock();
-  }
-}
-
-type Result = { message: string; status?: 'sent' | 'preview'; errors?: Record<string, string> };
+type Result = { message: string; status?: 'sent'; errors?: Record<string, string> };
 
 export const POST: APIRoute = async ({ request, clientAddress }) => {
   const json = request.headers.get('accept')?.includes('application/json');
@@ -78,7 +36,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (contentType !== 'application/x-www-form-urlencoded') {
     return reply({ message: 'This submission format is unsupported.' }, 415);
   }
-  if (!allowAttempt(clientAddress)) {
+  if (!allowAttempt('enquiry:' + clientAddress)) {
     return reply({ message: 'Too many attempts. Wait a few minutes before trying again.' }, 429, {
       'Retry-After': '600',
     });
@@ -109,23 +67,16 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const token =
     process.env.ENQUIRY_WEBHOOK_TOKEN ||
     (import.meta.env.DEV ? import.meta.env.ENQUIRY_WEBHOOK_TOKEN : '');
-  if (!endpoint) {
-    if (import.meta.env.DEV)
-      return reply(
-        {
-          status: 'preview',
-          message:
-            'Preview only. Your enquiry passed validation. Delivery requires a configured webhook.',
-        },
-        200,
-      );
-    return reply(
-      { message: 'Online enquiries are currently unavailable. Please try again later.' },
-      503,
-    );
-  }
+  const success = () => reply(
+    { status: 'sent', message: 'Your enquiry has been submitted. Thanks for telling us about your project.' },
+    200,
+  );
 
   try {
+    if (!endpoint) {
+      await saveEnquiry(id, fields);
+      return success();
+    }
     const receiver = new URL(endpoint);
     const local = ['localhost', '127.0.0.1', '[::1]'].includes(receiver.hostname);
     if (
@@ -148,13 +99,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     });
     if (!response.ok)
       return reply({ message: 'We couldn’t confirm delivery. Please try again in a moment.' }, 502);
-    return reply(
-      {
-        status: 'sent',
-        message: 'Your enquiry has been submitted. Thanks for telling us about your project.',
-      },
-      200,
-    );
+    return success();
   } catch {
     return reply({ message: 'We couldn’t confirm delivery. Please try again in a moment.' }, 502);
   }

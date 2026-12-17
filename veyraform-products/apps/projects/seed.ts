@@ -1,0 +1,12 @@
+const id=(n:number)=>`d1000000-0000-4000-8000-${String(n).padStart(12,'0')}`;
+const day=(n:number)=>new Date(Date.now()+n*86400000).toISOString().slice(0,10);
+export const seed:Record<string,Record<string,any>[]>={
+ clients:[{_id:id(1),name:'Northstar Studio',contactName:'Priya Nair',email:'priya@northstar.example',phone:'+91 98000 02001',address:'Bengaluru',notes:''}],
+ projects:[{_id:id(10),name:'Northstar client portal',clientId:id(1),description:'A clear, accessible project space for delivery updates.',status:'active',startDate:day(-12),endDate:day(35),budget:480000,hourlyRate:8000,costRate:4200,memberUserIds:[],progress:0,portalEnabled:true,notes:''}],
+ tasks:[{_id:id(20),name:'Map the client journey',projectId:id(10),description:'Agree on portal navigation and key milestones.',status:'done',priority:'high',assigneeUserId:'',dueDate:day(-2),estimatedMinutes:240,dependencies:[],recurrence:'none',completedAt:new Date(Date.now()-86400000).toISOString(),clientId:id(1),originTaskId:''},{_id:id(21),name:'Build the project overview',projectId:id(10),description:'Create the client facing project summary.',status:'in-progress',priority:'normal',assigneeUserId:'',dueDate:day(5),estimatedMinutes:480,dependencies:[id(20)],recurrence:'none',completedAt:'',clientId:id(1),originTaskId:''}],
+ milestones:[{_id:id(30),name:'Experience approved',projectId:id(10),dueDate:day(7),status:'in-progress',description:'Review the proposed client journey.',clientVisible:true,clientId:id(1)},{_id:id(31),name:'Portal handoff',projectId:id(10),dueDate:day(30),status:'planned',description:'Share the completed portal and operating guide.',clientVisible:true,clientId:id(1)}],
+ 'time-entries':[{_id:id(40),name:'Journey mapping workshop',projectId:id(10),taskId:id(20),date:day(-3),minutes:120,billable:true,hourlyRate:8000,costRate:4200,userId:'',billableAmount:16000,costAmount:8400,clientId:id(1),timerId:''}],
+ documents:[{_id:id(50),name:'Approved journey map',projectId:id(10),kind:'deliverable',status:'approved',content:'The portal opens with delivery status, next milestone, and a direct channel for requests.',clientVisible:true,clientId:id(1)}],
+ invoices:[{_id:id(60),name:'NS-2026-001',projectId:id(10),status:'issued',dueDate:day(14),items:[{description:'Discovery and planning',quantity:1,unitPrice:48000,taxBps:0}],discount:0,subtotal:48000,tax:0,total:48000,paid:0,outstanding:48000,clientId:id(1)}],
+ requests:[],comments:[],templates:[],portal:[],timers:[]
+};

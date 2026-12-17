@@ -17,6 +17,7 @@
     "@astrojs/node": "^11.1.12",
     "@astrojs/sitemap": "^3.7.4",
     "@astrojs/vercel": "^11.0.21",
+    "@libsql/client": "^0.18.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.11",
     "cobe": "^2.2.0",

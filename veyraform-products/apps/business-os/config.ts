@@ -1,0 +1,73 @@
+import type { ProductDefinition, ResourceDefinition, Field } from '../../packages/shared/types.js';
+
+const name: Field = { key: 'name', label: 'Name', required: true };
+const notes: Field = { key: 'notes', label: 'Notes', type: 'textarea' };
+const person = (key: string, label: string, singular: string): ResourceDefinition => ({
+  key, label, singular, description: `Contact information and commercial terms for ${label.toLowerCase()}.`,
+  titleField: 'name', columns: ['name', 'company', 'email', 'phone', 'paymentTermsDays'],
+  fields: [name, { key: 'company', label: 'Company' }, { key: 'email', label: 'Email', type: 'email' },
+    { key: 'phone', label: 'Phone', type: 'tel' }, { key: 'taxId', label: 'Tax identifier' },
+    { key: 'address', label: 'Address', type: 'textarea' }, { key: 'paymentTermsDays', label: 'Payment terms (days)', type: 'number', min: 0 }, notes],
+});
+const lineItems: Field = { key: 'items', label: 'Line items', type: 'json', required: true,
+  help: 'Array of {productId, quantity, unitPrice, taxBps, discountBps}. Prices use minor currency units; 1800 taxBps means 18%.' };
+const orders = (purchase: boolean): ResourceDefinition => ({
+  key: purchase ? 'purchase-orders' : 'sales-orders', label: purchase ? 'Purchasing' : 'Sales orders',
+  singular: purchase ? 'Purchase order' : 'Sales order', titleField: 'number', statusField: 'status',
+  description: purchase ? 'Confirm an order, then receive it to post inventory atomically.' : 'Confirm an order, then dispatch it. Insufficient stock blocks dispatch.',
+  columns: ['number', purchase ? 'supplierId' : 'customerId', 'status', 'expectedDate', 'total'],
+  fields: [{ key: 'number', label: 'Order number', required: true },
+    { key: purchase ? 'supplierId' : 'customerId', label: purchase ? 'Supplier' : 'Customer', reference: purchase ? 'suppliers' : 'customers', required: true },
+    { key: 'warehouseId', label: 'Warehouse', reference: 'warehouses', required: true },
+    { key: 'status', label: 'Status', type: 'select', options: purchase ? ['draft', 'confirmed', 'received', 'cancelled'] : ['draft', 'confirmed', 'dispatched', 'cancelled'] },
+    { key: 'expectedDate', label: 'Expected date', type: 'date' }, lineItems,
+    { key: 'total', label: 'Total', type: 'money', readOnly: true }, notes],
+});
+
+export const definition: ProductDefinition = {
+  id: 'business-os', name: 'Business OS', tagline: 'A clear view of every moving part.', icon: 'Boxes',
+  description: 'Inventory, purchasing and sales in one precise workspace.',
+  highlights: ['Transaction-safe inventory', 'Purchase to receipt', 'Order to dispatch'],
+  resources: [
+    { key: 'products', label: 'Catalogue', singular: 'Product', description: 'Your products, commercial pricing and replenishment thresholds.', titleField: 'name', statusField: 'status',
+      columns: ['name', 'sku', 'category', 'sellingPrice', 'reorderPoint', 'status'],
+      fields: [name, { key: 'sku', label: 'SKU', required: true }, { key: 'barcode', label: 'Barcode' },
+        { key: 'category', label: 'Category' }, { key: 'variant', label: 'Variant' }, { key: 'unit', label: 'Unit of measure' },
+        { key: 'costPrice', label: 'Cost price', type: 'money', required: true, min: 0 },
+        { key: 'sellingPrice', label: 'Selling price', type: 'money', required: true, min: 0 },
+        { key: 'taxBps', label: 'Tax (basis points)', type: 'number', min: 0, help: '1800 = 18%; prices exclude tax.' },
+        { key: 'reorderPoint', label: 'Reorder at (units)', type: 'number', min: 0 },
+        { key: 'status', label: 'Status', type: 'select', options: ['active', 'archived'] }, notes] },
+    { key: 'warehouses', label: 'Warehouses', singular: 'Warehouse', description: 'Physical inventory locations. Transfers preserve your full movement history.', titleField: 'name',
+      columns: ['name', 'code', 'address'], fields: [name, { key: 'code', label: 'Location code', required: true }, { key: 'address', label: 'Address', type: 'textarea' }, notes] },
+    { key: 'stock-movements', label: 'Stock movements', singular: 'Stock movement', titleField: 'reason', statusField: 'type',
+      description: 'Append-only inventory ledger. Corrections require a new adjustment; posted movements cannot be edited.',
+      columns: ['productId', 'type', 'quantity', 'fromWarehouseId', 'toWarehouseId', 'reason'],
+      fields: [{ key: 'productId', label: 'Product', reference: 'products', required: true },
+        { key: 'type', label: 'Movement', type: 'select', options: ['receipt', 'issue', 'transfer', 'adjustment-in', 'adjustment-out'], required: true },
+        { key: 'quantity', label: 'Quantity (whole units)', type: 'number', required: true, min: 1 },
+        { key: 'fromWarehouseId', label: 'From warehouse', reference: 'warehouses', help: 'Required for stock-out and transfers.' },
+        { key: 'toWarehouseId', label: 'To warehouse', reference: 'warehouses', help: 'Required for stock-in and transfers.' },
+        { key: 'batch', label: 'Batch reference' }, { key: 'reason', label: 'Reason / reference', required: true }, notes] },
+    orders(true), orders(false), person('suppliers', 'Suppliers', 'Supplier'), person('customers', 'Customers', 'Customer'),
+    { key: 'invoices', label: 'Invoices', singular: 'Invoice', titleField: 'number', statusField: 'status',
+      description: 'Track issued sales and purchase invoices. These records do not post inventory.',
+      columns: ['number', 'type', 'status', 'dueDate', 'total'],
+      fields: [{ key: 'number', label: 'Invoice number', required: true },
+        { key: 'type', label: 'Type', type: 'select', options: ['sales', 'purchase'], required: true },
+        { key: 'customerId', label: 'Customer (sales)', reference: 'customers' }, { key: 'supplierId', label: 'Supplier (purchase)', reference: 'suppliers' },
+        { key: 'status', label: 'Status', type: 'select', options: ['draft', 'issued', 'void'] },
+        { key: 'issuedDate', label: 'Issue date', type: 'date', required: true }, { key: 'dueDate', label: 'Due date', type: 'date', required: true }, lineItems,
+        { key: 'total', label: 'Total', type: 'money', readOnly: true }, notes] },
+    { key: 'payments', label: 'Payments', singular: 'Payment', titleField: 'reference',
+      description: 'Append-only payment records against issued invoices. Overpayments are rejected.',
+      columns: ['reference', 'invoiceId', 'amount', 'date', 'method'],
+      fields: [{ key: 'invoiceId', label: 'Invoice', reference: 'invoices', required: true },
+        { key: 'reference', label: 'Payment reference', required: true }, { key: 'amount', label: 'Amount', type: 'money', min: 1, required: true },
+        { key: 'date', label: 'Payment date', type: 'date', required: true }, { key: 'method', label: 'Method', type: 'select', options: ['bank', 'cash', 'card', 'other'] }, notes] },
+    { key: 'expenses', label: 'Expenses', singular: 'Expense', titleField: 'description',
+      description: 'Operating expenses for a management view of business performance.', columns: ['description', 'category', 'amount', 'date'],
+      fields: [{ key: 'description', label: 'Description', required: true }, { key: 'category', label: 'Category', required: true },
+        { key: 'amount', label: 'Amount', type: 'money', min: 1, required: true }, { key: 'date', label: 'Date', type: 'date', required: true }, notes] },
+  ],
+};

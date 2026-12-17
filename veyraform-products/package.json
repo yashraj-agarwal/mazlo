@@ -1,0 +1,67 @@
+{
+  "name": "veyraform-products",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "tsx watch packages/server/index.ts",
+    "dev:web": "vite --host 127.0.0.1",
+    "build": "tsx infrastructure/scripts/build.ts",
+    "check": "tsc --noEmit",
+    "start": "node dist/server/index.js",
+    "db:migrate": "tsx infrastructure/scripts/migrate.ts",
+    "db:seed": "tsx infrastructure/scripts/seed.ts",
+    "db:provision": "tsx infrastructure/scripts/provision.ts",
+    "test": "tsx --test --test-concurrency=1 tests/*.test.ts apps/*/*.test.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.922.0",
+    "@electric-sql/pglite": "^0.3.14",
+    "@fontsource-variable/geist": "^5.2.8",
+    "argon2": "^0.44.0",
+    "csv-parse": "^7.0.3",
+    "dotenv": "^17.2.3",
+    "exceljs": "^4.4.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.2.1",
+    "express-session": "^1.18.2",
+    "helmet": "^8.1.0",
+    "lucide-react": "^0.468.0",
+    "multer": "^2.0.2",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0",
+    "pdfkit": "^0.17.2",
+    "pg": "^8.16.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.5",
+    "@types/express-session": "^1.18.2",
+    "@types/multer": "^2.0.0",
+    "@types/node": "^24.10.0",
+    "@types/passport": "^1.0.17",
+    "@types/passport-local": "^1.0.38",
+    "@types/pdfkit": "^0.17.3",
+    "@types/pg": "^8.15.6",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@types/supertest": "^6.0.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "esbuild": "^0.25.12",
+    "playwright-core": "^1.65.1",
+    "supertest": "^7.1.4",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.2"
+  },
+  "overrides": {
+    "exceljs": {
+      "uuid": "^11.1.1"
+    }
+  }
+}

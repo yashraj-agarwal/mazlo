@@ -101,12 +101,18 @@
 :root[data-theme="dark"] :is(.reference-canvas, .industry-image a, .story-image:not(.story-demo)) { background: #19171b; border-color: var(--night-border); }
 
 :root[data-theme="dark"] .preview-contact { background: radial-gradient(ellipse at 100% 0%,#42232a,transparent 50%),var(--night-bg); }
-:root[data-theme="dark"] .enquiry-form :is(input, select, textarea) { background: #17161a; color: var(--ink); border-color: #6e626b; }
-:root[data-theme="dark"] .enquiry-form :is(input, textarea)::placeholder { color: #b5aab3; }
-:root[data-theme="dark"] .enquiry-form :is(label span, .form-privacy) { color: var(--muted); }
-:root[data-theme="dark"] .enquiry-form .form-status { background: var(--night-raised); }
-:root[data-theme="dark"] .enquiry-form .form-status[data-state="error"] { background: #48252a; color: #ffc0b4; }
-:root[data-theme="dark"] .enquiry-form :is([aria-invalid="true"], .field-error) { border-color: var(--red); color: var(--red); }
+:root[data-theme="dark"] .contact-fields :is(input, select, textarea) { background: #17161a; color: var(--ink); border-color: #6e626b; }
+:root[data-theme="dark"] .contact-fields :is(input, textarea)::placeholder { color: #b5aab3; }
+:root[data-theme="dark"] .contact-fields :is(label span, .form-privacy) { color: var(--muted); }
+:root[data-theme="dark"] .contact-fields .form-status { background: var(--night-raised); }
+:root[data-theme="dark"] .contact-fields .form-status:is([data-state="error"], [data-state="success"]) { background: #48252a; color: #ffc0b4; }
+:root[data-theme="dark"] .contact-fields :is([aria-invalid="true"], .field-error) { border-color: var(--red); color: var(--red); }
+:root[data-theme="dark"] .booking-calendar { background: #17161a; border-color: var(--night-border); }
+:root[data-theme="dark"] :is(.booking-nav, .booking-grid button):not(:disabled) { background: var(--night-raised); }
+:root[data-theme="dark"] :is(.booking-nav, .booking-grid button):not(:disabled):hover { background: #48252a; color: #ffc0b4; }
+:root[data-theme="dark"] .booking-grid button[aria-pressed="true"]:not(:disabled) { background: #ab2c21; color: #fff; }
+:root[data-theme="dark"] :is(.booking-grid span, .booking-hours, .booking-note, .booking-fallback) { color: var(--muted); }
+:root[data-theme="dark"] .booking-duration { background: #48252a; color: #ffc0b4; border-color: #925247; }
 :root[data-theme="dark"] .ref-footer { background: #19171b; }
 :root[data-theme="dark"] .footer-watermark { background-image: linear-gradient(#fff1,transparent 94%); }
 :root[data-theme="dark"] .ref-footer .footer-cards > a { background: var(--night-raised); box-shadow: var(--shadow); }

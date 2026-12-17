@@ -10,9 +10,13 @@ Use Node.js 24 and run `npm ci`, `npm run dev` and `npm run check`. Run `npm run
 
 Use the Astro preset and Node.js 24.x on Vercel. The build selects the Vercel adapter when running there. Set `PUBLIC_SITE_URL` for a custom production domain. It controls canonical URLs, social metadata and the sitemap. Submit `/sitemap-index.xml` in Search Console once the domain is verified.
 
-Set `PUBLIC_CONTACT_EMAIL`, optionally `PUBLIC_CONTACT_PHONE` and `PUBLIC_PRIVACY_EMAIL`, and `PUBLIC_BOOKING_URL` if a scheduler is available. The enquiry form works with an HTTPS receiver configured via the server-only `ENQUIRY_WEBHOOK_URL` and optional `ENQUIRY_WEBHOOK_TOKEN`. Local development without a receiver validates the form and reports preview status. Production without a receiver returns an unavailable response. Confirm delivery with a real deployment test after setting the receiver.
+Set `PUBLIC_CONTACT_EMAIL` and optionally `PUBLIC_CONTACT_PHONE` and `PUBLIC_PRIVACY_EMAIL`. The contact page has its own booking calendar. Set `PUBLIC_BOOKING_URL` to offer a secondary external scheduler if needed.
 
-The receiver gets JSON containing the enquiry fields, an ID and the receipt time. It should return 2xx after accepting the enquiry and deduplicate retries using the Idempotency-Key header. The endpoint uses per-process rate limiting. Review privacy copy against the actual providers and practices when changing data collection.
+Set the server-only `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` on Vercel to enable bookings and database-backed enquiries. The first request creates `call_bookings` and `enquiries`. Local Node runs use `.data/contact.db` when those variables are unset. For a self-hosted Node deployment, mount a persistent writable directory and set `CONTACT_DATA_DIR` to its path, or use the remote database.
+
+View upcoming reservations in `call_bookings`, which stores start times in UTC. The calendar offers 20-minute calls every day from 11:00 AM to 5:00 PM India time for the next 60 days, including today. The studio uses the saved email address to arrange how to join the call. The site does not send email or sync to an external calendar automatically. Enquiries are saved to `enquiries` unless you configure an HTTPS receiver via `ENQUIRY_WEBHOOK_URL` and optionally `ENQUIRY_WEBHOOK_TOKEN`.
+
+The receiver gets JSON containing the enquiry fields, an ID and the receipt time. It should return 2xx after accepting the enquiry and deduplicate retries using the Idempotency-Key header. Both submission endpoints use per-process rate limiting. After configuring production, test a booking and an enquiry and verify that they reach the database or receiver.
 
 ## Assets
 
