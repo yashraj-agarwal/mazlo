@@ -1,7 +1,8 @@
 import type { APIRoute } from 'astro';
-import { bookingDate, bookingDates, bookingSlots } from '../../data/booking';
+import { bookingDate, bookingDates, bookingSlots, bookingTime, bookingTimeZone } from '../../data/booking';
 import { allowAttempt, readForm, UUID_V4 } from '../../server/contact-request';
 import { bookedSlots, reserveCall } from '../../server/contact-store';
+import { sendContactNotification } from '../../server/contact-notification';
 
 export const prerender = false;
 
@@ -45,6 +46,24 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   try {
     if (!await reserveCall(id, slot, name, email))
       return reply({ message: 'That time was just booked. Choose another time.' }, 409);
+    const date = new Intl.DateTimeFormat('en-IN', {
+      dateStyle: 'full', timeZone: bookingTimeZone,
+    }).format(start);
+    const time = bookingTime(slot);
+    await sendContactNotification({
+      key: 'booking/' + id,
+      subject: `Veyraform booking · ${date}, ${time} IST`,
+      replyTo: email,
+      text: [
+        'A discovery call has been booked.',
+        '',
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `When: ${date} at ${time} IST`,
+        '',
+        'Reply to arrange the meeting link with the visitor.',
+      ].join('\n'),
+    });
     return reply({ slot }, 201);
   } catch {
     return unavailable();

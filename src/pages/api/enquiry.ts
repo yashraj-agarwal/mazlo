@@ -1,8 +1,9 @@
 import type { APIRoute } from 'astro';
-import { validateEnquiry } from '../../data/enquiry';
+import { budgetOptions, contactMethods, serviceOptions, validateEnquiry } from '../../data/enquiry';
 import { plans } from '../../data/preview-content';
 import { allowAttempt, readForm, UUID_V4 } from '../../server/contact-request';
 import { saveEnquiry } from '../../server/contact-store';
+import { sendContactNotification } from '../../server/contact-notification';
 
 export const prerender = false;
 
@@ -67,10 +68,26 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const token =
     process.env.ENQUIRY_WEBHOOK_TOKEN ||
     (import.meta.env.DEV ? import.meta.env.ENQUIRY_WEBHOOK_TOKEN : '');
-  const success = () => reply(
-    { status: 'sent', message: 'Your enquiry has been submitted. Thanks for telling us about your project.' },
-    200,
-  );
+  const success = async () => {
+    await sendContactNotification({
+      key: 'enquiry/' + id,
+      subject: 'New Veyraform project enquiry',
+      replyTo: fields.email,
+      text: [
+        `Name: ${fields.name}`,
+        `Business email: ${fields.email}`,
+        fields.company && `Company: ${fields.company}`,
+        `Service: ${serviceOptions.find(({ value }) => value === fields.service)?.label ?? fields.service}`,
+        fields.budget && `Budget: ${budgetOptions.find(({ value }) => value === fields.budget)?.label ?? fields.budget}`,
+        `Preferred contact: ${contactMethods.find(({ value }) => value === fields.method)?.label ?? fields.method}`,
+        fields.phone && `Phone: ${fields.phone}`,
+      ].filter(Boolean).join('\n') + '\n\n' + fields.message,
+    });
+    return reply(
+      { status: 'sent', message: 'Your enquiry has been submitted. Thanks for telling us about your project.' },
+      200,
+    );
+  };
 
   try {
     if (!endpoint) {
