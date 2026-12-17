@@ -1,6 +1,6 @@
 import type { ProductDefinition } from '../../packages/shared/types.js';
 export const definition: ProductDefinition = {
-  id: 'projects', name: 'Veyraform Projects', tagline: 'Good work, clearly organised.', icon: 'Layers',
+  id: 'projects', name: 'Mazlo Projects', tagline: 'Good work, clearly organised.', icon: 'Layers',
   description: 'A delivery workspace connecting projects, tasks, time and client progress.',
   highlights: ['Project delivery & task boards', 'Billable time and budgets', 'Isolated client portal'],
   resources: [

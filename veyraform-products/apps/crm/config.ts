@@ -1,7 +1,7 @@
 import type { ProductDefinition } from '../../packages/shared/types.js';
 
 export const definition: ProductDefinition = {
-  id: 'crm', name: 'Veyraform CRM', tagline: 'Every relationship. A clear next step.',
+  id: 'crm', name: 'Mazlo CRM', tagline: 'Every relationship. A clear next step.',
   description: 'A focused sales workspace for relationships, opportunities and follow-through.', icon: 'Users',
   highlights: ['Configurable sales pipeline', 'Connected customer records', 'Calculated quotations'],
   resources: [

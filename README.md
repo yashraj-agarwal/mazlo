@@ -1,4 +1,4 @@
-# Veyraform
+# Mazlo
 
 Astro website for an independent design and software studio. The home page, design catalogue and enquiry form use the silver, charcoal and red design. The work pages distinguish client projects, prototypes and studio concepts.
 
@@ -22,4 +22,4 @@ The receiver gets JSON containing the enquiry fields, an ID and the receipt time
 
 ## Assets
 
-Portfolio captures use responsive WebP images. The catalogue uses the nine design references supplied for this project. The desktop glass intro adapts Zanwei Guo’s MIT-licensed [Glass Icon Reveal](https://github.com/zanwei/glass-icon-reveal). The licence is included beside the source. Use `/?intro=replay` on the local dev server to review the animation again.
+Portfolio captures use responsive WebP images. The catalogue uses the nine design references supplied for this project. The desktop glass intro adapts Zanwei Guo’s MIT-licensed [Glass Icon Reveal](https://github.com/zanwei/glass-icon-reveal). The licence is included beside the source. The glass intro plays when a new tab session starts on the homepage.

@@ -3,7 +3,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import { brand } from '../data/brand';
 const privacyEmail = import.meta.env.PUBLIC_PRIVACY_EMAIL?.trim() || brand.email;
 ---
-<SiteLayout title="Privacy Policy" description="How Veyraform handles project enquiries and how to contact us about your information.">
+<SiteLayout title="Privacy Policy" description="How Mazlo handles project enquiries and how to contact us about your information.">
   <main id="main" class="section-wrap editorial-page">
     <h1>Privacy policy</h1>
     <p class="policy-date">Updated 12 December 2026</p>
@@ -17,6 +17,6 @@ const privacyEmail = import.meta.env.PUBLIC_PRIVACY_EMAIL?.trim() || brand.email
     <h2>Browser storage and external links</h2>
     <p>We use temporary browser storage to remember whether the opening animation has played in your tab. If you follow a link to a client site, a booking service or WhatsApp, that service handles your information under its own privacy notice.</p>
     <h2>Privacy enquiries</h2>
-    <p>To ask about your information or request a correction or deletion, {!privacyEmail.endsWith('.example') ? <a href={'mailto:' + privacyEmail}>email {privacyEmail}</a> : <a href="/contact/">contact Veyraform</a>}.</p>
+    <p>To ask about your information or request a correction or deletion, {!privacyEmail.endsWith('.example') ? <a href={'mailto:' + privacyEmail}>email {privacyEmail}</a> : <a href="/contact/">contact Mazlo</a>}.</p>
   </main>
 </SiteLayout>

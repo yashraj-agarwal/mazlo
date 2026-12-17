@@ -47,7 +47,7 @@ export function makePdf(title: string, def: ResourceDefinition, row: EntityRecor
   return new Promise((resolve,reject)=>{
     const doc=new PDFDocument({margin:48,size:'A4'}), chunks: Buffer[]=[];
     doc.on('data',chunk=>chunks.push(chunk)); doc.on('end',()=>resolve(Buffer.concat(chunks))); doc.on('error',reject);
-    doc.fontSize(10).fillColor('#3158d5').text('VEYRAFORM'); doc.moveDown();
+    doc.fontSize(10).fillColor('#3158d5').text('MAZLO'); doc.moveDown();
     doc.fontSize(22).fillColor('#111827').text(title); doc.moveDown();
     doc.fontSize(9).fillColor('#6b7280').text(`Record ${row.id} | version ${row.version}`); doc.moveDown(2);
     for(const field of def.fields) {

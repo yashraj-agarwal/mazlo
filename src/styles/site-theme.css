@@ -36,8 +36,7 @@
 
 :root[data-theme="dark"] .navigation,
 :root[data-theme="dark"] .mobile-menu { background: #242126eb; border-color: #514750; }
-:root[data-theme="dark"] .preview-wordmark img { content: url('/brand/veyraform-dark.svg'); }
-:root[data-theme="dark"] .intro-symbol { content: url('/brand/veyraform-symbol-dark.svg'); }
+:root[data-theme="dark"] .preview-name { filter: invert(1); }
 :root[data-theme="dark"] .mobile-menu a { border-bottom-color: var(--night-border); }
 :root[data-theme="dark"] :is(.theme-toggle, .menu-toggle) { background: var(--night-panel); border: 1px solid #63565e; box-shadow: inset 0 1px #fff2; }
 :root[data-theme="dark"] .navigation .nav-cta { background: linear-gradient(150deg, #b82a20, #921f19); }
@@ -53,9 +52,7 @@
   box-shadow: -18px 0 70px #a126293d, inset 10px 0 30px #ff897a2e;
 }
 :root[data-theme="dark"] .hero-surface::after { background: radial-gradient(ellipse at 32% 46%,#201d2455,transparent 68%); }
-:root[data-theme="dark"] .hero .scroll-cue { background: var(--night-bg); color: var(--muted); }
-:root[data-theme="dark"] .scroll-cue::before { box-shadow: 10px 10px 0 10px var(--night-bg); }
-:root[data-theme="dark"] .scroll-cue::after { box-shadow: -10px 10px 0 10px var(--night-bg); }
+:root[data-theme="dark"] .hero .scroll-cue { color: var(--muted); }
 
 :root[data-theme="dark"] :is(.raised, .why-point, .featured-card, .story-next-card, .info-card, .contact-form-panel) {
   background: var(--night-panel);

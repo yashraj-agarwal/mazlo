@@ -65,14 +65,15 @@
   z-index: 22;
   right: max(16px, env(safe-area-inset-right));
   bottom: max(16px, env(safe-area-inset-bottom));
-  width: 44px;
-  height: 44px;
+  min-height: 44px;
+  padding-inline: 14px;
   border: 1px solid #ffffff80;
-  border-radius: 50%;
+  border-radius: 999px;
   background: #26262b;
   color: #fff;
   box-shadow: 0 6px 18px #19191d3f;
-  font-size: 23px;
+  font-size: .875rem;
+  font-weight: 650;
   place-items: center;
   transition: background .2s, transform .2s;
 }
@@ -85,7 +86,7 @@
 .pricing-card.featured { border-top: 3px solid #d84632; }
 .awaiting-reveal:not(:focus-within) { filter: none; }
 .reveal { transition: opacity .32s ease, transform .38s cubic-bezier(.2,.65,.3,1); }
-.awaiting-reveal:not(:focus-within) { transform: translateY(12px); }
+.awaiting-reveal:not(:focus-within) { opacity: 1; transform: translateY(12px); }
 @media (max-width: 850px) {
   :root { scroll-padding-top: 110px; }
   .navigation, .mobile-menu { backdrop-filter: none; background: #f8f8f8f7; }

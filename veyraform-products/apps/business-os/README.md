@@ -1,4 +1,4 @@
-# Veyraform Business OS
+# Mazlo Business OS
 
 Inventory, purchasing, sales, invoice balances and operating expenses for a small business. This product is a management operations system, not statutory accounting software.
 

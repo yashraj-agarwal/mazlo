@@ -1,4 +1,4 @@
-# Veyraform CRM
+# Mazlo CRM
 
 A tenant-isolated sales application built on the shared React, Express, Passport and PostgreSQL foundation. The custom workspace presents an editable pipeline, follow-up agenda, qualified-lead conversion and stored-data performance reporting.
 

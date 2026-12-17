@@ -1,5 +1,4 @@
 ---
-import Icon from './Icon.astro';
 import { budgetOptions, contactMethods, serviceOptions } from '../data/enquiry';
 ---
 <form class="enquiry-form contact-fields" method="post" action="/api/enquiry/" data-enquiry>
@@ -58,12 +57,13 @@ import { budgetOptions, contactMethods, serviceOptions } from '../data/enquiry';
     <div hidden><label for="website">Leave this blank</label><input id="website" name="website" autocomplete="off" tabindex="-1" /></div>
   </div>
   <p class="form-privacy">We’ll use this information to respond to your enquiry. <a href="/privacy/">Privacy policy</a></p>
-  <button class="button button-primary" type="submit"><span data-submit-label>Send enquiry</span><Icon name="diagonal" size={16} /></button>
+  <button class="button button-primary" type="submit"><span data-submit-label>Send enquiry</span></button>
   <p class="form-status" role="status" tabindex="-1" data-form-status></p>
 </form>
 <script>
   import { enquiryEmailKey } from '../data/enquiry';
   import { plans } from '../data/preview-content';
+  import { products } from '../data/products';
 
   const form = document.querySelector<HTMLFormElement>('[data-enquiry]');
   const email = form?.querySelector<HTMLInputElement>('#email');
@@ -88,8 +88,11 @@ import { budgetOptions, contactMethods, serviceOptions } from '../data/enquiry';
   if (form && status && submit && label && method && phone && phoneField && service) {
     let previousAttempt: { body: string; id: string } | undefined;
     const params = new URLSearchParams(location.search);
+    const product = products.find(({ id }) => id === params.get('product'));
+    const message = form.querySelector<HTMLTextAreaElement>('#message');
+    if (product && message && !message.value) message.value = `I’d like to request a demo of ${product.name}.`;
     const packageChoice = plans.find((plan) => plan.id === params.get('package'));
-    const requested = packageChoice?.service ?? params.get('service');
+    const requested = packageChoice?.service ?? product?.service ?? params.get('service');
     if (requested && [...service.options].some((option) => option.value === requested)) service.value = requested;
     const packageInput = form.querySelector<HTMLInputElement>('input[name="package"]');
     const packageSummary = form.querySelector<HTMLElement>('[data-package-summary]');

@@ -10,7 +10,7 @@ export const seed: Record<string, Record<string, any>[]> = {
     { _id: 'c3000000-0000-4000-8000-000000000013', conversationId: 'c3000000-0000-4000-8000-000000000002', phone: '+919800002002', direction: 'inbound', text: 'The invite link worked, thank you.', status: 'received', createdAt: new Date(Date.now() - 3 * 3_600_000).toISOString(), providerId: 'demo-in-002' },
   ],
   templates: [
-    { _id: 'c3000000-0000-4000-8000-000000000021', name: 'Welcome', templateName: 'welcome_message', language: 'en', body: 'Welcome to Veyraform. How can we help?', active: 'true' },
+    { _id: 'c3000000-0000-4000-8000-000000000021', name: 'Welcome', templateName: 'welcome_message', language: 'en', body: 'Welcome to Mazlo. How can we help?', active: 'true' },
     { _id: 'c3000000-0000-4000-8000-000000000022', name: 'Appointment reminder', templateName: 'appointment_reminder', language: 'en', body: 'Reminder: your appointment is scheduled for {{1}}.', active: 'true' },
   ],
   'keyword-rules': [

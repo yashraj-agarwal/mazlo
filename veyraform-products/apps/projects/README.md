@@ -1,4 +1,4 @@
-# Veyraform Projects
+# Mazlo Projects
 
 Projects provides delivery planning, a persisted task board, milestones, time capture, lightweight project billing and a client progress portal. Its records are stored in the shared tenant-scoped records table and pass resource schema/hooks for API edits and imports.
 

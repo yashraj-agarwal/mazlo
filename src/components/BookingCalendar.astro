@@ -1,5 +1,4 @@
 ---
-import Icon from './Icon.astro';
 import { bookingDuration } from '../data/booking';
 const externalBooking = import.meta.env.PUBLIC_BOOKING_URL?.trim();
 ---
@@ -14,9 +13,9 @@ const externalBooking = import.meta.env.PUBLIC_BOOKING_URL?.trim();
       <legend class="booking-step">Choose a date</legend>
       <div class="booking-calendar">
         <div class="booking-month-header">
-          <button type="button" class="booking-nav" aria-label="Previous month" data-previous>‹</button>
+          <button type="button" class="booking-nav" aria-label="Previous month" data-previous>Previous</button>
           <p aria-live="polite" data-month></p>
-          <button type="button" class="booking-nav" aria-label="Next month" data-next>›</button>
+          <button type="button" class="booking-nav" aria-label="Next month" data-next>Next</button>
         </div>
         <div class="booking-grid" aria-hidden="true">
           {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day) => <span>{day}</span>)}
@@ -40,14 +39,14 @@ const externalBooking = import.meta.env.PUBLIC_BOOKING_URL?.trim();
         <div hidden><label for="booking-website">Leave this blank</label><input id="booking-website" name="website" autocomplete="off" tabindex="-1" /></div>
         <p class="form-privacy field-wide">We’ll use your email to arrange the call. <a href="/privacy/">Privacy policy</a></p>
         <div class="field-wide">
-          <button class="button button-primary" type="submit"><span data-booking-submit>Reserve call</span><Icon name="diagonal" size={16} /></button>
+          <button class="button button-primary" type="submit"><span data-booking-submit>Reserve call</span></button>
         </div>
       </div>
     </fieldset>
     <p class="form-status" role="status" tabindex="-1" data-booking-status></p>
   </form>
   <noscript><p class="booking-note">Enable JavaScript to see available times, or <a href="#enquiry">send a project enquiry</a>.</p></noscript>
-  {externalBooking && <a class="booking-fallback" href={externalBooking}>Open external scheduler ↗</a>}
+  {externalBooking && <a class="booking-fallback" href={externalBooking}>Open external scheduler</a>}
 </section>
 <script>
   import { bookingDates, bookingTime, bookingTimeZone } from '../data/booking';

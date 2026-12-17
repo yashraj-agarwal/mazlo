@@ -46,9 +46,6 @@
 .pill:hover > span, .text-link:hover > span { transform: translate(2px, -2px); }
 .section-heading h2 > span { color: #555a62; }
 .proof-card .text-link { align-self: start; margin-top: 22px; }
-.scroll-cue { background: #efefef; }
-.scroll-cue::before { box-shadow: 10px 10px 0 10px #efefef; }
-.scroll-cue::after { box-shadow: -10px 10px 0 10px #efefef; }
 .works {
   max-width: 1440px;
   margin-inline: auto;

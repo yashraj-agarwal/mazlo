@@ -1,7 +1,7 @@
 import type { ProductDefinition } from '../../packages/shared/types.js';
 
 export const definition: ProductDefinition = {
-  id: 'connect', name: 'Veyraform Connect', tagline: 'Every conversation, owned and answered.',
+  id: 'connect', name: 'Mazlo Connect', tagline: 'Every conversation, owned and answered.',
   description: 'A shared WhatsApp inbox with durable conversation history, clear ownership and practical follow-through.', icon: 'MessageCircle',
   highlights: ['Shared conversation inbox', 'Message status tracking', 'Templates and keyword rules'],
   resources: [

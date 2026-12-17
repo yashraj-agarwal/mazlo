@@ -1,8 +1,7 @@
 ---
-import Icon from './Icon.astro';
-interface Props { href: string; variant?: 'primary' | 'secondary' | 'text'; icon?: string }
-const { href, variant = 'primary', icon = 'diagonal' } = Astro.props;
+interface Props { href: string; variant?: 'primary' | 'secondary' | 'text' }
+const { href, variant = 'primary' } = Astro.props;
 ---
 <a href={href} class:list={[variant === 'text' ? 'text-link' : ['pill', variant === 'secondary' ? 'light' : 'dark']]}>
-  <slot /><Icon name={icon} size={16} />
+  <slot />
 </a>

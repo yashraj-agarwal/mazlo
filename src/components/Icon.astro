@@ -2,9 +2,6 @@
 interface Props { name: string; size?: number; class?: string; draw?: boolean }
 const { name, size = 20, class: className, draw = false } = Astro.props;
 const paths: Record<string, string> = {
-  arrow: '<path d="M5 12h14m-7-7 7 7-7 7"/>',
-  diagonal: '<path d="M7 17 17 7M7 7h10v10"/>',
-  down: '<path d="m6 9 6 6 6-6"/>',
   menu: '<path d="M4 8h16M4 16h16"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/>',

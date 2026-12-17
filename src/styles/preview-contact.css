@@ -26,7 +26,7 @@
 .contact-brief { margin-top: 24px; padding-top: 20px; border-top: 1px solid #ffffff3b; }
 .contact-brief h2 { font-size: 19px; }
 .contact-brief ul { margin-top: 12px; display: grid; gap: 9px; color: #e4dfe0; }
-.contact-brief li::before { content: '↗'; color: var(--accent-bright); margin-right: 9px; }
+.contact-brief ul { list-style: disc; padding-inline-start: 1.1em; }
 .contact-intro .text-link { margin: 18px 12px 0 0; }
 .contact-form-panel { min-width: 0; padding: clamp(21px, 3.4vw, 45px); background: #fafaf9; border: 1px solid #d8d7db; box-shadow: var(--shadow-surface); }
 .contact-fields h2, .booking-heading h2 { font-size: clamp(26px, 3vw, 39px); font-weight: 620; letter-spacing: -.035em; line-height: 1.08; }
@@ -85,12 +85,12 @@
 .booking-panel fieldset { min-width: 0; margin: 18px 0 0; padding: 0; border: 0; }
 .booking-step { padding: 0; font-size: 14px; font-weight: 720; margin-bottom: 8px; }
 .booking-calendar { background: #fff; border: 1px solid #d8d7db; border-radius: 15px; padding: 8px; }
-.booking-month-header { display: grid; grid-template-columns: 40px 1fr 40px; align-items: center; gap: 4px; text-align: center; font-weight: 720; }
+.booking-month-header { display: grid; grid-template-columns: minmax(62px, auto) 1fr minmax(62px, auto); align-items: center; gap: 4px; text-align: center; font-weight: 720; }
 .booking-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; text-align: center; }
 .booking-grid span { align-self: center; font-size: 12px; color: #53555e; }
 .booking-grid[aria-hidden] { min-height: 28px; }
 .booking-grid button, .booking-nav { min-height: 40px; border: 0; border-radius: 9px; color: var(--ink); cursor: pointer; font: inherit; font-weight: 670; }
-.booking-nav { background: #eeefef; font-size: 24px; line-height: 1; }
+.booking-nav { background: #eeefef; padding-inline: 6px; font-size: .8125rem; line-height: 1; }
 .booking-grid button { width: 100%; background: #f5f4f3; font-size: 14px; }
 .booking-grid button:disabled, .booking-nav:disabled { background: transparent; color: #757781; cursor: default; }
 .booking-grid button:not(:disabled):hover, .booking-nav:not(:disabled):hover { background: #f5e8e5; color: #762c24; }

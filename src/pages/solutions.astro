@@ -21,7 +21,7 @@ import { solutions } from '../data/solutions';
       {solutions.map((solution) => <article class="solution-row">
         <div class="solution-heading"><span class="icon-tile"><Icon name={solution.icon} size={21} /></span><h3>{solution.title}</h3></div>
         <div><h4>Where work gets stuck</h4><p>{solution.challenge}</p></div>
-        <div><h4>What we could build</h4><p>{solution.build}</p><div class="solution-links">{solution.services.map(([label, slug]) => <a href={'/services/' + slug + '/'}>{label}<Icon name="diagonal" size={12} /></a>)}</div></div>
+        <div><h4>What we could build</h4><p>{solution.build}</p><div class="solution-links">{solution.services.map(([label, slug]) => <a href={'/services/' + slug + '/'}>{label}</a>)}</div></div>
       </article>)}
     </div>
   </section>

@@ -1,6 +1,6 @@
-# Veyraform Connect
+# Mazlo Connect
 
-Veyraform Connect is a tenant-scoped shared inbox for WhatsApp conversations. It keeps conversations and messages as Veyraform records, with assignments, labels, private notes, keyword routing, template cataloguing, and provider delivery states.
+Mazlo Connect is a tenant-scoped shared inbox for WhatsApp conversations. It keeps conversations and messages as Mazlo records, with assignments, labels, private notes, keyword routing, template cataloguing, and provider delivery states.
 
 ## Local setup
 

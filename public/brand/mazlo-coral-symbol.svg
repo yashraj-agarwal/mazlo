@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 527 339">
+  <defs>
+    <linearGradient id="coral" x1="10%" y1="3%" x2="96%" y2="98%">
+      <stop stop-color="#f34a03"/>
+      <stop offset=".52" stop-color="#e12a08"/>
+      <stop offset="1" stop-color="#bd0c3a"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#coral)" d="M228 0H310V108L418 0H527V97L421 210H527V339H410V253L311 339H203V241L103 339H0V231Z"/>
+</svg>

@@ -1,4 +1,4 @@
-# Veyraform products
+# Mazlo products
 
 Five applications share a React interface, an Express API, Passport sessions, and PostgreSQL storage. Each runs as its own service using `APP_PRODUCT`.
 

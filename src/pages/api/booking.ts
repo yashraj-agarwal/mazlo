@@ -52,7 +52,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     const time = bookingTime(slot);
     await sendContactNotification({
       key: 'booking/' + id,
-      subject: `Veyraform booking · ${date}, ${time} IST`,
+      subject: `Mazlo booking · ${date}, ${time} IST`,
       replyTo: email,
       text: [
         'A discovery call has been booked.',

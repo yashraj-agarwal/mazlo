@@ -1,6 +1,6 @@
 # Rental OS
 
-Rental OS manages individually tracked equipment and vehicles, customer reservations, service downtime, rental contracts, receipts, and return inspections. It runs as the `rental-os` product module in the Veyraform workspace.
+Rental OS manages individually tracked equipment and vehicles, customer reservations, service downtime, rental contracts, receipts, and return inspections. It runs as the `rental-os` product module in the Mazlo workspace.
 
 ## Local setup
 

@@ -71,7 +71,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const success = async () => {
     await sendContactNotification({
       key: 'enquiry/' + id,
-      subject: 'New Veyraform project enquiry',
+      subject: 'New Mazlo project enquiry',
       replyTo: fields.email,
       text: [
         `Name: ${fields.name}`,

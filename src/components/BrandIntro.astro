@@ -1,10 +1,11 @@
 ---
 import '../styles/brand-intro.css';
+import { brand } from '../data/brand';
 ---
-<div class="brand-intro" data-brand-intro hidden aria-hidden="true">
+<div class="brand-intro" data-brand-intro aria-hidden="true">
   <div class="intro-stage">
     <div class="intro-lens"></div>
-    <img class="intro-symbol" src="/brand/veyraform-symbol.svg" alt="" width="64" height="56" />
+    <img class="intro-symbol" src={brand.symbolAccent} alt="" width="527" height="339" fetchpriority="high" />
   </div>
 </div>
 <script>

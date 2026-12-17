@@ -16,7 +16,7 @@ const client = kind === 'web'
     <>
       <ClientMockup project={client} priority={detail} />
       <a class="service-capture-link" href={'/work/' + client.slug + '/'}>
-        {client.title}<Icon name="diagonal" size={15} />
+        {client.title}
       </a>
     </>
   ) : kind === 'workflow' ? (

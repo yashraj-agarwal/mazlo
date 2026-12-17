@@ -67,7 +67,7 @@ const contactHref = '/contact/?service=' + (service.contactService ?? service.sl
       {service.integrations.length > 0 && (
         <div class="integration-list"><h3>Common integrations</h3><div class="tags">{service.integrations.map((item) => <span>{item}</span>)}</div></div>
       )}
-      {relevant && <Button href={'/work/' + relevant.slug + '/'} variant="text" icon="arrow">See the {relevant.title} concept</Button>}
+      {relevant && <Button href={'/work/' + relevant.slug + '/'} variant="text">See the {relevant.title} concept</Button>}
     </div>
   </section>
   <section class="section container editorial-grid">

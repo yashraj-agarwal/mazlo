@@ -1,19 +1,16 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import WorldwideWork from '../components/WorldwideWork.astro';
-import FeaturedWork from '../components/FeaturedWork.astro';
+import ProductCards from '../components/ProductCards.astro';
 import StudioPromises from '../components/StudioPromises.astro';
 import TechnologyStack from '../components/TechnologyStack.astro';
 import ServiceGrid from '../components/ServiceGrid.astro';
-import { faqs, plans, reviews } from '../data/preview-content';
-const additionalReviews = reviews.filter(review => !review.location || reviews.find(item => item.location === review.location) !== review);
+import { faqs, plans } from '../data/preview-content';
 const bookingUrl = '/contact/#book-a-call';
 const callLabel = 'Book a discovery call';
-const featuredProjectSlugs = ['tourplanner', 'universal-systems', 'luxore'] as const;
 const steps = [
-  { title: 'Discover & Scope', text: 'Agree on the user journey, deliverables and estimate.', icon: '◎' },
-  { title: 'Design & Build', text: 'Review the prototype and test the build against the agreed scope.', icon: '✳' },
-  { title: 'Launch & Handover', text: 'Launch the product and walk through the files and accounts your team will manage.', icon: '↗' },
+  { title: 'Discover & Scope', text: 'Agree on the user journey, deliverables and estimate.' },
+  { title: 'Design & Build', text: 'Review the prototype and test the build against the agreed scope.' },
+  { title: 'Launch & Handover', text: 'Launch the product and walk through the files and accounts your team will manage.' },
 ];
 ---
 <SiteLayout home title="Custom Web Design & Software Development" description="Custom websites, software and automation for teams in India and worldwide.">
@@ -21,46 +18,31 @@ const steps = [
       <section class="hero" id="home">
         <div class="hero-backdrop" aria-hidden="true"><div class="hero-surface"></div></div>
         <div class="hero-content">
-          <span class="eyebrow hero-badge"><span aria-hidden="true">✦</span> Independent design &amp; software studio</span>
+          <span class="eyebrow hero-badge">Independent design &amp; software studio</span>
           <h1>Websites & software<br /><span class="hero-second">built around you.</span></h1>
           <p>We design and build custom websites, portals and automations around how your customers buy and how your team works.</p>
-          <div class="button-row"><a class="pill accent" href={bookingUrl}>{callLabel} <span aria-hidden="true">↗</span></a><a class="pill light" href="#works">See our work</a></div>
+          <div class="button-row"><a class="pill accent" href={bookingUrl}>{callLabel}</a><a class="pill light" href="#products">Explore our products</a></div>
         </div>
-        <a class="scroll-cue" href="#about">Scroll for more <span aria-hidden="true">↓</span></a>
-      </section>
-
-      <section class="about section-wrap" id="about">
-        <div class="section-heading reveal"><h2>Start with how<br /><span>your business works.</span></h2></div>
-        <WorldwideWork projectCount={featuredProjectSlugs.length} />
+        <a class="scroll-cue" href="#services">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 400 56" preserveAspectRatio="none">
+            <path d="M0 56C20 56 26 43 36 28C46 13 56 0 80 0H320C344 0 354 13 364 28C374 43 380 56 400 56Z" />
+          </svg>
+          Explore services
+        </a>
       </section>
 
       <section class="services section-wrap" id="services">
-        <div class="section-heading reveal"><h2>Services</h2><div class="section-heading-action"><a class="text-link" href="/services/">Explore all services ↗</a></div></div>
+        <div class="section-heading reveal"><h2>Services</h2><div class="section-heading-action"><a class="text-link" href="/services/">Explore all services</a></div></div>
         <ServiceGrid />
       </section>
 
-      <FeaturedWork callLabel={callLabel} featuredProjectSlugs={featuredProjectSlugs} />
-
-      {additionalReviews.length > 0 && (
-        <section class="section-wrap reviews">
-          <div class="section-heading reveal"><h2>What clients say.</h2></div>
-          <div class="review-grid">
-            {additionalReviews.map(review => (
-              <figure class="raised review reveal">
-                <blockquote>{review.quote}</blockquote>
-                <figcaption><strong>{review.name}</strong><br />{review.attribution}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
-      )}
+      <ProductCards />
 
       <section class="process section-wrap" id="process">
         <div class="process-top"><div class="section-heading reveal"><h2>How we work.</h2></div></div>
         <ol class="process-grid reveal">
           {steps.map(step => (
             <li class="raised process-card">
-              <span class="process-icon" aria-hidden="true">{step.icon}</span>
               <h3>{step.title}</h3><p>{step.text}</p>
             </li>
           ))}
@@ -91,8 +73,8 @@ const steps = [
                   <span class="one-time">per project</span>
                 </> : <strong>Custom</strong>}
               </div>
-              <a class:list={['pill',plan.featured ? 'dark' : 'light']} href={`/contact/?service=${plan.service}&package=${plan.id}`} aria-label={`${plan.action} for ${plan.title}`}>{plan.action} <span aria-hidden="true">↗</span></a>
-              <ul>{plan.items.map(item => <li><span aria-hidden="true">✓</span>{item}</li>)}</ul>
+              <a class:list={['pill',plan.featured ? 'dark' : 'light']} href={`/contact/?service=${plan.service}&package=${plan.id}`} aria-label={`${plan.action} for ${plan.title}`}>{plan.action}</a>
+              <ul>{plan.items.map(item => <li>{item}</li>)}</ul>
               {plan.note && <small>{plan.note}</small>}
             </article>
           ))}
@@ -102,7 +84,7 @@ const steps = [
 
       <section class="faq section-wrap"><div class="section-heading reveal"><h2>Frequently asked questions</h2></div><div class="faq-list reveal">{faqs.map(([q,a]) => <details name="faq"><summary>{q}<span class="expand" aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></section>
 
-      <section class="contact section-wrap" id="contact"><div class="contact-surface reveal"><h2>Tell us what you<br /><span>need to build.</span></h2><p>Free 20-minute discovery call.</p><a class="pill light" href={bookingUrl}>{callLabel} <span aria-hidden="true">↗</span></a></div></section>
+      <section class="contact section-wrap" id="contact"><div class="contact-surface reveal"><h2>Tell us what you<br /><span>need to build.</span></h2><p>Free 20-minute discovery call.</p><a class="pill light" href={bookingUrl}>{callLabel}</a></div></section>
     </main>
 </SiteLayout>
 
@@ -143,27 +125,47 @@ const steps = [
   .hero-content > p { max-width: 58ch; margin: 0 auto clamp(18px, 3vh, 28px); text-wrap: balance; }
   .hero .button-row { flex-wrap: wrap; gap: 10px; }
   .hero h1, .hero-content > p, .hero .button-row { animation: none; }
-  .scroll-cue { color: #30343a; }
+  .scroll-cue {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    width: min(390px, calc(100% - 48px));
+    height: 56px;
+    transform: translateX(-50%);
+    color: #30343a;
+    font-size: 16px;
+  }
+  .scroll-cue svg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    fill: var(--night-bg, #efefef);
+    pointer-events: none;
+  }
   .pricing-controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px 20px; margin-bottom: clamp(24px, 4vw, 42px); }
   .pricing-controls .currency-control { margin: 0; }
   .pricing-controls > span { color: var(--muted); font-weight: 650; }
   .process-card { min-height: clamp(180px, 18vw, 250px); }
   .process-card > p { margin-bottom: 0; }
+  .pricing-card ul { padding-inline-start: 1.1em; list-style: disc; }
+  .pricing-card li { display: list-item; }
   .hero-badge {
     margin-bottom: clamp(14px, 2.5vh, 26px);
     color: var(--red);
   }
 
-  .hero-badge > span {
-    font-size: 1.2em;
-    line-height: 1;
-  }
-
   @media (max-width: 600px) {
-    .hero { --hero-gutter: 10px; --hero-min-height: 590px; padding-block: 99px 76px; }
+    .hero { --hero-gutter: 10px; --hero-min-height: 470px; padding-block: 105px 75px; }
     .hero-backdrop { border-radius: 28px; clip-path: inset(0 round 28px); }
+    .hero-backdrop .hero-surface { position: absolute; inset: 0; height: auto; }
     .hero-content { padding-inline: 14px; }
     .hero h1 { font-size: clamp(30px, 9vw, 52px); }
+    .scroll-cue { width: min(295px, calc(100% - 42px)); height: 50px; font-size: 14px; }
     .hero-content > p { max-width: 35ch; }
     .hero-badge { padding-inline: 10px; }
   }

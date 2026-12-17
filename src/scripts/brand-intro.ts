@@ -1,61 +1,49 @@
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const page = document.documentElement;
+const pending = 'data-intro-pending';
 const intro = document.querySelector<HTMLElement>('[data-brand-intro]');
 const header = document.querySelector<HTMLElement>('.navigation');
-const target = header?.querySelector<HTMLImageElement>('.preview-wordmark img');
+const target = header?.querySelector<HTMLImageElement>('.preview-mark');
 
-async function startIntro(root: HTMLElement, nav: HTMLElement, wordmark: HTMLImageElement) {
-  const sessionKey = 'veyraform-brand-intro-v1';
-  const replay = import.meta.env.DEV && new URLSearchParams(location.search).get('intro') === 'replay';
-  if (motion.matches || document.hidden || window.scrollY > 24 || (location.hash && location.hash !== '#home')) return;
-  try {
-    if (!replay && sessionStorage.getItem(sessionKey)) return;
-    sessionStorage.setItem(sessionKey, '1');
-  } catch {
-    // Keep the intro usable when storage is unavailable.
-  }
-
+async function startIntro(root: HTMLElement, nav: HTMLElement, mark: HTMLImageElement) {
   const symbol = root.querySelector<HTMLImageElement>('.intro-symbol')!;
   const lens = root.querySelector<HTMLElement>('.intro-lens')!;
+  const duration = 1800;
   const abort = new AbortController();
   const { signal } = abort;
   const cleanUp = () => {
     abort.abort();
-    root.hidden = true;
     root.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
-    nav.classList.remove('intro-docking');
+    page.removeAttribute(pending);
   };
-  const timer = window.setTimeout(cleanUp, 800);
+  const timer = window.setTimeout(cleanUp, duration + 1000);
   window.addEventListener('pagehide', cleanUp, { once: true, signal });
   window.addEventListener('resize', cleanUp, { once: true, signal });
-  window.addEventListener('pointerdown', cleanUp, { once: true, signal, capture: true });
-  window.addEventListener('scroll', cleanUp, { once: true, signal, passive: true });
-  window.addEventListener('keydown', cleanUp, { once: true, signal, capture: true });
   motion.addEventListener('change', cleanUp, { once: true, signal });
 
   const animate = (element: Element, frames: Keyframe[], duration: number, easing = 'ease-out') =>
     element.animate(frames, { duration, easing, fill: 'both' });
 
   try {
-    await Promise.all([symbol.decode(), wordmark.decode()]);
-    if (signal.aborted || document.hidden || !nav.getBoundingClientRect().width) return;
-    root.hidden = false;
-    nav.classList.add('intro-docking');
+    await Promise.all([symbol.decode(), mark.decode()]);
+    if (signal.aborted || !page.hasAttribute(pending) || !nav.getBoundingClientRect().width) return;
     const from = symbol.getBoundingClientRect();
-    const to = wordmark.getBoundingClientRect();
-    // The standalone symbol is the first 64 units of the 287-unit wordmark.
-    const scale = (to.width * 64 / 287) / from.width;
-    const moveX = to.left + from.width * scale / 2 - (from.left + from.width / 2);
+    const to = mark.getBoundingClientRect();
+    const scale = to.width / from.width;
+    const moveX = to.left + to.width / 2 - (from.left + from.width / 2);
     const moveY = to.top + to.height / 2 - (from.top + from.height / 2);
     animate(lens, [
       { opacity: 0, transform: 'scale(.75)' },
-      { opacity: .85, transform: 'scale(1)', offset: .35 },
+      { opacity: .85, transform: 'scale(1)', offset: .28 },
+      { opacity: .85, transform: 'scale(1)', offset: .7 },
       { opacity: 0, transform: 'scale(1.08)' },
-    ], 330);
+    ], 1390, 'linear');
     const flight = animate(symbol, [
       { opacity: 0, transform: 'translate(0, 0) scale(.9)' },
-      { opacity: 1, transform: 'translate(0, 0) scale(1)', offset: .24, easing: 'cubic-bezier(.65,.05,.2,1)' },
+      { opacity: 1, transform: 'translate(0, 0) scale(1)', offset: .23 },
+      { opacity: 1, transform: 'translate(0, 0) scale(1)', offset: .64, easing: 'cubic-bezier(.65,.05,.2,1)' },
       { opacity: 1, transform: `translate(${moveX}px, ${moveY}px) scale(${scale})` },
-    ], 600, 'linear');
+    ], duration, 'linear');
     await flight.finished;
   } catch {
     // A missing asset or interrupted animation leaves the header available.
@@ -65,4 +53,7 @@ async function startIntro(root: HTMLElement, nav: HTMLElement, wordmark: HTMLIma
   }
 }
 
-if (intro && header && target) void startIntro(intro, header, target);
+if (page.hasAttribute(pending)) {
+  if (intro && header && target && !motion.matches) void startIntro(intro, header, target);
+  else page.removeAttribute(pending);
+}

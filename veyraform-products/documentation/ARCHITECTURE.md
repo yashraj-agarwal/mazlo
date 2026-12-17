@@ -1,4 +1,4 @@
-# Veyraform architecture
+# Mazlo architecture
 
 The product repository lives beside the Astro site. Product routes and runtime dependencies are confined to the product monorepo. A selected product mounts its own navigation, workflows, and dashboard on the shared shell. Products share code, and can run with separate PostgreSQL databases, object stores, hostnames and secrets.
 

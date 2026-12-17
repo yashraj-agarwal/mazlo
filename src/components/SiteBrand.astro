@@ -1,15 +1,16 @@
 ---
+import { brand } from '../data/brand';
 interface Props { href: string }
 const { href } = Astro.props;
 ---
-<a class="wordmark preview-wordmark" href={href} aria-label="Veyraform home">
-  <img src="/brand/veyraform.svg" alt="" width="287" height="56" />
+<a class="wordmark preview-wordmark" href={href} aria-label={`${brand.name} home`}>
+  <img class="preview-mark" src={brand.symbolAccent} alt="" width="527" height="339" />
+  <img class="preview-name" src={brand.wordmark} alt="" width="559" height="84" />
 </a>
 
 <style>
-  .preview-wordmark img {
-    display: block;
-    width: clamp(126px, 12vw, 156px);
-    height: auto;
-  }
+  .preview-wordmark { flex-shrink: 0; gap: 7px; }
+  .preview-wordmark img { display: block; height: auto; }
+  .preview-mark { width: clamp(27px, 3.4vw, 36px); }
+  .preview-name { width: clamp(71px, 8.9vw, 94px); }
 </style>

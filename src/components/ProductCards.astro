@@ -1,0 +1,68 @@
+---
+import { clientProjects } from '../data/client-projects';
+
+const deliveredProjects = clientProjects.map(({ slug, title, summary, url }) => ({
+  title,
+  summary,
+  url,
+  image: `/work-captures/${slug}-desktop-small.webp`,
+}));
+
+const erpProjects = [
+  {
+    title: 'Restaurant ERP',
+    summary: 'An operations portal for restaurant sales, floor activity and GST reporting.',
+    url: 'https://restaurant-erp-seven.vercel.app/',
+    image: '/product-previews/restaurant-erp.jpg',
+  },
+  {
+    title: 'Salon ERP',
+    summary: 'A salon management workspace with a dedicated owner portal.',
+    url: 'https://salon-erp-5ump.vercel.app/',
+    image: '/product-previews/salon-erp.jpg',
+  },
+];
+
+const cards = [...deliveredProjects.slice(0, 2), ...erpProjects, ...deliveredProjects.slice(2)];
+---
+<section class="products section-wrap" id="products" aria-labelledby="products-title">
+  <h2 id="products-title">Our products</h2>
+  <ul class="products-grid">
+    {cards.map(({ title, summary, url, image }) => (
+      <li class="product-card raised">
+        <img src={image} alt="" loading="lazy" decoding="async" />
+        <div class="product-card-copy">
+          <h3>{title}</h3>
+          <p>{summary}</p>
+          <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Visit website for ${title}`}>Visit website</a>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .products { padding-block: clamp(30px, 5vw, 70px); }
+  .products h2 {
+    margin-bottom: 22px; font-size: clamp(35px, 5vw, 64px);
+    line-height: 1; letter-spacing: -.05em; font-weight: 610;
+  }
+  .products-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .product-card {
+    display: flex; flex-direction: column; min-width: 0;
+    padding: 9px; border-radius: 22px; border: 1px solid var(--night-border, #dddadd); background: #f6f5f6;
+  }
+  .product-card img {
+    width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center top;
+    border-radius: 13px; border: 1px solid #d9d8dc; background: #f3f3f5;
+  }
+  .product-card-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 7px; padding: 13px 10px 9px; }
+  .product-card h3 { font-size: clamp(20px, 2.1vw, 26px); font-weight: 670; letter-spacing: -.035em; line-height: 1.1; }
+  .product-card p { color: var(--muted); font-size: .95rem; line-height: 1.42; }
+  .product-card a { color: var(--red); font-size: .9rem; font-weight: 680; margin-top: auto; padding-top: 5px; }
+  .product-card a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .product-card a:focus-visible { outline-offset: 2px; }
+  @media (max-width: 1080px) { .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 800px) { .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 500px) { .products-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+</style>

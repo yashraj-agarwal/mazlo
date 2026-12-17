@@ -1,12 +1,15 @@
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-intro-pending] body > :not(.brand-intro) { visibility: hidden; }
+  :root[data-intro-pending] .brand-intro { display: grid; }
+}
 .brand-intro {
   position: fixed;
   inset: 0;
   z-index: 100;
-  display: grid;
+  display: none;
   place-items: center;
-  pointer-events: none;
+  background: var(--night-bg, #efefef);
 }
-.brand-intro[hidden] { display: none; }
 .intro-stage {
   position: relative;
   display: grid;
@@ -14,7 +17,7 @@
   width: min(70vw, 300px);
   aspect-ratio: 1;
 }
-.intro-symbol { position: relative; display: block; width: 58%; height: auto; }
+.intro-symbol { position: relative; display: block; width: 58%; height: auto; opacity: 0; }
 .intro-lens {
   position: absolute;
   inset: 14%;
@@ -24,9 +27,4 @@
     radial-gradient(ellipse at 90% 8%, #ffffff 4%, #ffd8cd8c 28%, transparent 52%),
     linear-gradient(145deg, #ffffffb8, #ffffff22 62%, #f2ab994d);
   box-shadow: inset 1px 2px 3px #fff, inset -1px -2px 6px #6b435034, 0 14px 38px #39212419;
-}
-.navigation.intro-docking .preview-wordmark img { clip-path: inset(0 0 0 22.3%); }
-@media (prefers-reduced-motion: reduce) {
-  .brand-intro { display: none; }
-  .navigation.intro-docking .preview-wordmark img { clip-path: none; }
 }

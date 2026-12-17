@@ -1,51 +1,48 @@
 ---
-import Icon from './Icon.astro';
 import { brand } from '../data/brand';
 
 const socials = brand.socials.filter(({ url }) => url);
-const links = socials.length ? socials.map(({ label, url }) => ({ label, url, icon: 'diagonal' })) : [
-  { label: 'Start a project', url: '/contact/', icon: 'diagonal' },
-  { label: 'Services', url: '/services/', icon: 'grid' },
-  { label: 'Selected work', url: '/work/', icon: 'layers' },
-  { label: 'Designs', url: '/designs/', icon: 'browser' },
+const links = socials.length ? socials : [
+  { label: 'Start a project', url: '/contact/' },
+  { label: 'Services', url: '/services/' },
+  { label: 'Our products', url: '/#products' },
+  { label: 'Designs', url: '/designs/' },
 ];
 ---
 <footer class="ref-footer">
   <div class="footer-watermark" aria-hidden="true">{brand.name}</div>
   <div class="footer-connect">
-    <a class="footer-emblem" href="/" aria-label="Veyraform home">
-      <img src="/brand/veyraform-symbol.svg" width="44" height="44" alt="" />
+    <a class="footer-emblem" href="/" aria-label="Mazlo home">
+      <img src={brand.symbolOnDark} width="44" height="28" alt="" />
     </a>
     <h2>Get connected<br />with {brand.name}</h2>
     {!brand.email.endsWith('.example') && <a class="footer-email" href={'mailto:' + brand.email}>{brand.email}</a>}
     <div class="footer-cards">
-      {links.map(({ label, url, icon }) => (
-        <a href={url}><span>{label}</span><span class="footer-icon"><Icon name={icon} size={17} /></span></a>
+      {links.map(({ label, url }) => (
+        <a href={url}>{label}</a>
       ))}
     </div>
   </div>
   <div class="footer-baseline">
     <nav aria-label="Footer navigation">
-      <a href="/about/">About</a><a href="/services/">Services</a><a href="/work/">Work</a><a href="/contact/">Contact</a>
+      <a href="/about/">About</a><a href="/services/">Services</a><a href="/#products">Products</a><a href="/work/">Work</a><a href="/contact/">Contact</a>
       <a href="/solutions/">Solutions</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
     </nav>
     <p>© {new Date().getUTCFullYear()} {brand.name}. All rights reserved.</p>
-    <a class="footer-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    <a class="footer-top" href="#top">Back to top</a>
   </div>
 </footer>
 <style>
   .ref-footer { position:relative; isolation:isolate; overflow:hidden; background:#edeced; padding-inline:clamp(18px,4vw,64px); }
   .footer-watermark { position:absolute; z-index:-1; inset:clamp(28px,4vw,60px) 0 auto; text-align:center; font-size:clamp(66px,20vw,350px); font-weight:750; line-height:1; letter-spacing:-.07em; color:transparent; background:linear-gradient(#19191d20,#19191d00 94%); background-clip:text; pointer-events:none; user-select:none; }
   .footer-connect { padding-block:clamp(64px,8vw,123px) clamp(58px,8.5vw,130px); text-align:center; }
-  .footer-emblem,.footer-icon { display:grid; place-items:center; background:linear-gradient(145deg,#434346,#222224 59%); color:white; box-shadow:inset 0 -3px #0c0c0e,inset 0 1px #ffffff38,0 3px 4px #0003; }
+  .footer-emblem { display:grid; place-items:center; background:linear-gradient(145deg,#434346,#222224 59%); color:white; box-shadow:inset 0 -3px #0c0c0e,inset 0 1px #ffffff38,0 3px 4px #0003; }
   .footer-emblem { width:clamp(65px,7vw,88px); aspect-ratio:1; margin:0 auto 25px; border-radius:20px; }
-  .footer-emblem img { filter:brightness(0) invert(1); }
   .footer-connect h2 { font-size:clamp(23px,2.5vw,31px); line-height:1.22; letter-spacing:-.03em; font-weight:650; margin:0; }
   .footer-email { display:inline-block; margin-top:10px; text-decoration:underline; text-underline-offset:3px; }
   .footer-cards { display:flex; justify-content:center; flex-wrap:wrap; gap:clamp(10px,1.6vw,24px); margin-top:clamp(28px,4vw,54px); }
   .footer-cards > a { display:flex; justify-content:space-between; align-items:center; gap:clamp(10px,1.8vw,26px); min-height:60px; padding:10px clamp(14px,2.4vw,35px); border-radius:clamp(14px,2vw,25px); background:#f5f4f5; font-weight:700; box-shadow:inset 0 3px #ffffffce,inset 0 -6px #e6e5e6,0 4px 4px #0002,0 10px 18px #17151a12; }
   .footer-cards > a:hover { color:var(--red); }
-  .footer-icon { flex:0 0 33px; aspect-ratio:1; border-radius:50%; }
   .footer-baseline { position:relative; border-top:1px solid #d4d1d5; width:min(100%,1320px); margin:auto; display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:18px; align-items:center; padding-block:clamp(20px,3vw,39px); font-size:.875rem; }
   .footer-baseline nav { display:flex; align-items:center; flex-wrap:wrap; gap:7px 15px; }
   .footer-baseline nav a { text-decoration:underline; text-underline-offset:3px; }
@@ -58,7 +55,6 @@ const links = socials.length ? socials.map(({ label, url }) => ({ label, url, ic
     .footer-watermark { font-size:22vw; }
     .footer-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
     .footer-cards > a { gap:8px; padding-inline:12px; text-align:left; }
-    .footer-icon { flex-basis:28px; }
     .footer-top { white-space:nowrap; }
   }
 </style>

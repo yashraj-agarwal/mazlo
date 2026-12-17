@@ -12,7 +12,7 @@ try {
   const email='admin@veyraform.demo';
   const results=await db.query<UserSession>(
     'SELECT u.id,m.tenant_id AS "tenantId",u.email,u.name,m.role FROM users u JOIN memberships m ON m.user_id=u.id JOIN organizations o ON o.id=m.tenant_id WHERE u.email=$1 AND o.demo=true',[email]);
-  const user=results.rows[0] || await createOwner(db,{email,password,name:'Anaya Rao',organization:'Veyraform Demo',demo:true});
+  const user=results.rows[0] || await createOwner(db,{email,password,name:'Anaya Rao',organization:'Mazlo Demo',demo:true});
   for (const module of modules) {
     try { await seedModule(db,user,module); }
     catch (error) { throw new Error(`Cannot seed ${module.definition.name}.`,{cause:error}); }

@@ -49,7 +49,7 @@ const sample = globeSampleReviews.assam;
           <div><dt>Industry</dt><dd class="story-tags"><span>{project.industry}</span></dd></div>
           {concept && <div><dt>Suggested technology</dt><dd class="story-tags">{concept.stack.map(item => <span>{item}</span>)}</dd></div>}
         </dl>
-        {client && <a class="text-link" href={client.url} target="_blank" rel="noopener noreferrer">Visit live site <span aria-hidden="true">↗</span></a>}
+        {client && <a class="text-link" href={client.url} target="_blank" rel="noopener noreferrer">Visit live site</a>}
       </section>
 
       {client && (
@@ -100,7 +100,7 @@ const sample = globeSampleReviews.assam;
           <article class="story-next-card reveal">
             <a class:list={['story-next-visual', { 'story-demo': !('url' in next) }]} href={`/work/${next.slug}/`} aria-label={`View project: ${next.title}`}>
               {'url' in next ? <ClientMockup project={next} sizes="(max-width: 850px) 95vw, 1248px" /> : <DemoPanel kind={next.demo} />}
-              <span class="story-next-link">View project ↗</span>
+              <span class="story-next-link">View project</span>
             </a>
             <div class="story-next-caption">
               <h3><a href={`/work/${next.slug}/`}>{next.title}</a></h3>
