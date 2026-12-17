@@ -1,3 +1,5 @@
+import identity from '../data/site-identity.json';
+
 type Notification = {
   key: string;
   subject: string;
@@ -8,14 +10,13 @@ type Notification = {
 export async function sendContactNotification({ key, subject, replyTo, text }: Notification) {
   const apiKey = (process.env.RESEND_API_KEY || import.meta.env.RESEND_API_KEY)?.trim();
   const from = (process.env.NOTIFICATION_FROM_EMAIL || import.meta.env.NOTIFICATION_FROM_EMAIL)?.trim();
-  const to = (process.env.NOTIFICATION_TO_EMAIL || import.meta.env.NOTIFICATION_TO_EMAIL)?.trim();
   if (!apiKey && !from) return;
-  if (!apiKey || !from || !to) {
+  if (!apiKey || !from) {
     console.error('Contact email notifications are missing configuration.');
     return;
   }
 
-  const body = JSON.stringify({ from, to: [to], subject, reply_to: replyTo, text });
+  const body = JSON.stringify({ from, to: [identity.email], subject, reply_to: replyTo, text });
   let lastFailure: number | string = 'network error or timeout';
   for (let attempt = 0; attempt < 2; attempt++) {
     if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, 1000));

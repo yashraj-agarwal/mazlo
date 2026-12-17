@@ -16,7 +16,7 @@ const links = socials.length ? socials : [
       <img src={brand.symbolOnDark} width="44" height="28" alt="" />
     </a>
     <h2>Get connected<br />with {brand.name}</h2>
-    {!brand.email.endsWith('.example') && <a class="footer-email" href={'mailto:' + brand.email}>{brand.email}</a>}
+    <a class="footer-email" href={'mailto:' + brand.email}>{brand.email}</a>
     <div class="footer-cards">
       {links.map(({ label, url }) => (
         <a href={url}>{label}</a>

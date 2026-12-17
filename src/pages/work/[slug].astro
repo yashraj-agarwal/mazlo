@@ -21,7 +21,7 @@ const collection = client ? clientProjects : conceptProjects;
 const next = collection[(collection.findIndex((item) => item.slug === project.slug) + 1) % collection.length];
 const sample = globeSampleReviews.assam;
 ---
-<SiteLayout title={client ? project.title : project.title + ' Concept'} description={project.summary}>
+<SiteLayout title={client ? project.title : project.title + ' Concept'} description={project.summary} breadcrumb={{ name: 'Work', path: '/work/', current: project.title }}>
   <main id="main" class="interior-page project-story">
     <section class="project-hero">
       <div class="container">

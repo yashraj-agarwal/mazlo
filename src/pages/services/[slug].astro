@@ -16,7 +16,7 @@ const { service } = Astro.props;
 const relevant = service.demo && conceptProjects.find((project) => project.demo === service.demo);
 const contactHref = '/contact/?service=' + (service.contactService ?? service.slug);
 ---
-<SiteLayout title={service.title} description={service.summary}>
+<SiteLayout title={service.title} description={service.summary} breadcrumb={{ name: 'Services', path: '/services/' }}>
   <main id="main" class="interior-page">
   <section class="page-intro detail-hero">
     <div class="container">

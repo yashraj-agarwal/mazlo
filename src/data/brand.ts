@@ -1,3 +1,5 @@
+import identity from './site-identity.json';
+
 export const brand = {
   name: 'Mazlo',
   logo: '/brand/mazlo-thin-icon.png',
@@ -7,9 +9,9 @@ export const brand = {
   tagline: 'Software for the way you work.',
   description:
     'An independent software engineering studio building websites, business systems and automation for growing teams.',
-  domain: import.meta.env.SITE,
+  domain: identity.url,
   socialCard: '/social-card.jpg',
-  email: import.meta.env.PUBLIC_CONTACT_EMAIL?.trim() || 'hello@mazlo.example',
+  email: identity.email,
   phone: import.meta.env.PUBLIC_CONTACT_PHONE?.trim() || '',
   socials: [
     { label: 'LinkedIn', url: '' },

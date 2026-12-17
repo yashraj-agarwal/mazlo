@@ -1,29 +1,70 @@
 ---
 import { brand } from '../data/brand';
-interface Props { title: string; description: string; noindex?: boolean; home?: boolean }
-const { title, description, noindex, home } = Astro.props;
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  home?: boolean;
+  breadcrumb?: { name: string; path: string; current?: string };
+}
+const { title, description, noindex, home, breadcrumb } = Astro.props;
 const pageTitle = `${title} · ${brand.name}`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const image = new URL(brand.socialCard, Astro.site);
+const site = new URL('/', brand.domain);
+const canonical = new URL(Astro.url.pathname, site);
+const image = new URL(brand.socialCard, site);
+const imageAlt = 'Mazlo — websites and software built around you';
+const blocked = noindex || import.meta.env.VERCEL_ENV === 'preview';
 const organization = {
-  '@context': 'https://schema.org', '@type': 'Organization', name: brand.name,
-  url: Astro.site?.href, logo: new URL(brand.logo, Astro.site).href, description: brand.description,
-  ...(!brand.email.endsWith('.example') && { email: brand.email }),
+  '@type': 'Organization',
+  '@id': new URL('#organization', site).href,
+  name: brand.name,
+  url: site.href,
+  logo: new URL(brand.logo, site).href,
+  description: brand.description,
+  email: brand.email,
 };
+const structuredData = home ? {
+  '@context': 'https://schema.org',
+  '@graph': [
+    organization,
+    {
+      '@type': 'WebSite',
+      '@id': new URL('#website', site).href,
+      name: brand.name,
+      url: site.href,
+      inLanguage: 'en-IN',
+      publisher: { '@id': organization['@id'] },
+    },
+  ],
+} : breadcrumb ? {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: breadcrumb.name, item: new URL(breadcrumb.path, site).href },
+    { '@type': 'ListItem', position: 2, name: breadcrumb.current ?? title, item: canonical.href },
+  ],
+} : undefined;
 ---
 <title>{pageTitle}</title>
 <meta name="description" content={description} />
-{(noindex || import.meta.env.VERCEL_ENV === 'preview') && <meta name="robots" content="noindex" />}
+{blocked && <meta name="robots" content="noindex" />}
 <link rel="canonical" href={canonical} />
+<link rel="sitemap" href={new URL('/sitemap-index.xml', site)} />
 <link rel="icon" href={brand.logo} type="image/png" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={brand.name} />
+<meta property="og:locale" content="en_IN" />
 <meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={image} />
-<meta property="og:image:alt" content="Mazlo — websites and software built around you" />
+<meta property="og:image:alt" content={imageAlt} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-{home && <script type="application/ld+json" set:html={JSON.stringify(organization).replace(/</g, '\\u003c')} />}
+<meta name="twitter:title" content={pageTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={imageAlt} />
+{!blocked && structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />}
