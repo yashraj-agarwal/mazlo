@@ -32,7 +32,10 @@ export async function sendContactNotification({ key, subject, replyTo, text }: N
         signal: AbortSignal.timeout(1800),
       });
       await response.body?.cancel();
-      if (response.ok) return;
+      if (response.ok) {
+        console.info('Contact notification accepted by Resend.', key);
+        return;
+      }
       lastFailure = response.status;
       if (response.status < 500 && ![409, 429].includes(response.status)) break;
     } catch {
