@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Fuelbox by Mazlo · Software for meal-prep and tiffin businesses</title>
+  <meta name="description" content="Fuelbox runs your meal-prep or tiffin business: customers skip meals in one tap, orders lock at your cutoff, you see live cooking counts by plan, and your driver gets one shared delivery list." />
+  <meta name="theme-color" content="#ffffff" />
+  <meta property="og:title" content="Fuelbox by Mazlo" />
+  <meta property="og:description" content="Stop counting lunches on WhatsApp. Skips, cutoffs, cooking counts, deliveries and renewals in one app for your kitchen." />
+  <meta property="og:image" content="/assets/reel-poster.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff; --ink: #1d1d1f; --sub: #6b6b70; --line: #ececea; --chip: #f2f2f0;
+      --acc: #d24b2c; --acc-ink: #b23a1e; --acc-soft: #fbe6e0; --ok: #2f7a4f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { font-family: Outfit, system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    img, video { display: block; max-width: 100%; }
+    .wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    @media (min-width: 768px) { .wrap { padding: 0 40px; } }
+
+    /* buttons */
+    .btn { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px; border-radius: 999px; font-weight: 600; font-size: 16px; transition: transform .2s cubic-bezier(.16,1,.3,1), background .2s; white-space: nowrap; }
+    .btn:active { transform: scale(.98); }
+    .btn-acc { background: var(--acc); color: #fff; }
+    .btn-acc:hover { background: var(--acc-ink); }
+    .btn-ghost { color: var(--ink); background: var(--chip); }
+    .btn-ghost:hover { background: #e9e9e6; }
+    .btn svg { width: 20px; height: 20px; flex: none; }
+
+    /* nav */
+    .nav { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.86); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+    .nav.scrolled { border-bottom-color: var(--line); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 38px; height: auto; }
+    .brand b { font-size: 21px; font-weight: 700; letter-spacing: -.02em; }
+    .brand small { font-size: 13px; color: var(--sub); font-weight: 500; margin-left: 2px; }
+    .nav-links { display: none; gap: 30px; font-size: 15px; color: var(--sub); font-weight: 500; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav .btn { height: 42px; padding: 0 16px; font-size: 15px; }
+    @media (min-width: 900px) { .nav-links { display: flex; } }
+
+    /* hero */
+    .hero { padding: 40px 0 72px; }
+    .hero .wrap { display: grid; gap: 48px; align-items: center; }
+    @media (min-width: 960px) { .hero { padding: 72px 0 104px; } .hero .wrap { grid-template-columns: 1.1fr .9fr; } }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--acc-ink); background: var(--acc-soft); padding: 6px 12px; border-radius: 999px; }
+    .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--acc); animation: pulse 2.2s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: .35; } }
+    h1 { margin-top: 20px; font-size: clamp(40px, 6.4vw, 72px); line-height: 1.02; letter-spacing: -.035em; font-weight: 700; }
+    h1 em { font-style: normal; color: var(--acc); }
+    .lede { margin-top: 20px; font-size: 19px; color: var(--sub); max-width: 33ch; }
+    @media (min-width: 768px) { .lede { font-size: 21px; } }
+    .cta-row { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { margin-top: 22px; font-size: 14px; color: var(--sub); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+    .hero-note span { display: inline-flex; align-items: center; gap: 6px; }
+    .hero-note svg { width: 16px; height: 16px; color: var(--ok); }
+
+    /* phones */
+    .phones { position: relative; height: 480px; }
+    main { overflow-x: clip; }
+    @media (min-width: 960px) { .phones { height: 640px; } }
+    .phone { position: absolute; width: 258px; aspect-ratio: 390 / 844; border-radius: 44px; background: #fff; border: 9px solid #1d1d1f; box-shadow: 0 40px 80px -30px rgba(29,29,31,.35); overflow: hidden; }
+    /* status bar: the island and clock sit in their own strip, the app starts below it */
+    .phone::before { content: ""; position: absolute; z-index: 2; top: 1.9%; left: 34%; width: 32%; height: 3.6%; border-radius: 999px; background: #1d1d1f; }
+    .phone::after { content: "8:42"; position: absolute; z-index: 2; top: 2.3%; left: 11%; font-size: clamp(10px, 4.6cqw, 14px); font-weight: 600; line-height: 1; color: #1d1d1f; }
+    .phone { container-type: inline-size; }
+    .phone video, .phone img { position: absolute; left: 0; top: 7%; width: 100%; height: 93%; object-fit: cover; object-position: top; }
+    .phones .phone { width: 196px; border-width: 7px; border-radius: 36px; }
+    .phones .p1 { left: 50%; margin-left: -176px; top: 0; transform: rotate(-3deg); }
+    .phones .p2 { left: 50%; margin-left: -16px; top: 56px; transform: rotate(4deg); }
+    @media (min-width: 600px) { .phones { height: 560px; } .phones .phone { width: 258px; border-width: 9px; border-radius: 44px; } .phones .p1 { margin-left: -220px; } .phones .p2 { margin-left: -30px; top: 70px; } }
+    @media (min-width: 960px) { .phones .phone { width: 290px; } .phones .p1 { margin-left: -250px; } .phones .p2 { margin-left: -20px; top: 90px; } }
+    .float-tag { position: absolute; z-index: 3; background: #fff; border-radius: 16px; padding: 10px 14px; box-shadow: 0 18px 40px -16px rgba(29,29,31,.3); font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; animation: float 5s ease-in-out infinite; }
+    .float-tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+    .float-tag.t1 { left: 0; bottom: 24px; }
+    .float-tag.t2 { right: 0; top: -14px; animation-delay: -2.5s; }
+    @media (min-width: 600px) { .float-tag.t1 { left: 4%; bottom: 60px; } .float-tag.t2 { right: 2%; top: 24px; } }
+    @media (max-width: 400px) { .brand small { display: none; } }
+    .float-tag.t2 i { background: var(--acc); }
+    @keyframes float { 50% { transform: translateY(-8px); } }
+
+    /* section basics */
+    section { scroll-margin-top: 80px; }
+    .sec { padding: 88px 0; }
+    .sec-head { max-width: 640px; }
+    .kicker { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--acc); }
+    h2 { margin-top: 12px; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.06; letter-spacing: -.03em; font-weight: 700; }
+    .sec-head p { margin-top: 16px; font-size: 18px; color: var(--sub); }
+
+    /* problem */
+    .problem { background: #f7f6f3; }
+    .problem .wrap { display: grid; gap: 48px; }
+    @media (min-width: 960px) { .problem .wrap { grid-template-columns: 1fr 1fr; align-items: center; } }
+    .chat { display: flex; flex-direction: column; gap: 10px; max-width: 440px; }
+    .msg { align-self: flex-start; background: #fff; border-radius: 6px 18px 18px 18px; padding: 10px 14px 18px; font-size: 17px; position: relative; box-shadow: 0 1px 1px rgba(11,20,26,.08); min-width: 170px; }
+    .msg b { display: block; font-size: 13px; font-weight: 600; color: var(--acc-ink); }
+    .msg time { position: absolute; right: 12px; bottom: 4px; font-size: 11px; color: #8a8a8f; }
+    .msg:nth-child(2) b { color: #1565c0; } .msg:nth-child(3) b { color: #00695c; } .msg:nth-child(4) b { color: #6a1b9a; } .msg:nth-child(5) b { color: #ad1457; }
+    .msg:nth-child(even) { margin-left: 28px; }
+    .pain { margin-top: 28px; display: grid; gap: 0; border-top: 1px solid #e4e3de; }
+    .pain div { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid #e4e3de; font-size: 17px; }
+    .pain svg { width: 22px; height: 22px; flex: none; color: var(--acc); margin-top: 2px; }
+
+    /* five features list */
+    .five { margin-top: 48px; border-top: 1px solid var(--line); }
+    .five li { list-style: none; display: grid; grid-template-columns: 56px 1fr; gap: 6px 20px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+    @media (min-width: 768px) { .five li { grid-template-columns: 88px 1fr 1.1fr; align-items: baseline; padding: 30px 0; } }
+    .five .n { font-size: 15px; font-weight: 700; color: #fff; background: var(--acc); width: 40px; height: 40px; border-radius: 11px; display: flex; align-items: center; justify-content: center; grid-row: span 2; }
+    @media (min-width: 768px) { .five .n { grid-row: auto; } }
+    .five h3 { font-size: 24px; font-weight: 600; letter-spacing: -.02em; }
+    .five p { color: var(--sub); font-size: 17px; }
+
+    /* apps zig-zag */
+    .app-row { display: grid; gap: 40px; align-items: center; padding: 56px 0; }
+    .app-row + .app-row { border-top: 1px solid var(--line); }
+    @media (min-width: 960px) { .app-row { grid-template-columns: 1fr 1fr; gap: 80px; padding: 80px 0; } .app-row.flip .app-copy { order: 2; } }
+    .app-stage { display: flex; justify-content: center; position: relative; }
+    .app-stage .phone { position: relative; width: 270px; }
+    @media (min-width: 960px) { .app-stage .phone { width: 300px; } }
+    .app-stage::before { content: ""; position: absolute; inset: 8% 6%; border-radius: 40px; background: #f7f6f3; z-index: -1; }
+    .app-copy .who { font-size: 14px; font-weight: 600; color: var(--acc); text-transform: uppercase; letter-spacing: .1em; }
+    .app-copy h3 { margin-top: 10px; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.08; letter-spacing: -.03em; font-weight: 700; }
+    .app-copy > p { margin-top: 14px; font-size: 18px; color: var(--sub); max-width: 46ch; }
+    .ticks { margin-top: 26px; display: grid; gap: 14px; }
+    .ticks li { list-style: none; display: flex; gap: 12px; font-size: 17px; }
+    .ticks svg { width: 22px; height: 22px; flex: none; color: var(--ok); margin-top: 2px; }
+
+    /* benefits */
+    .benefits { background: var(--ink); color: #fff; }
+    .benefits .kicker { color: #ff8a6b; }
+    .benefits .sec-head p { color: #b9b9be; }
+    .ben-grid { margin-top: 56px; display: grid; gap: 0; }
+    @media (min-width: 768px) { .ben-grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+    .ben { padding: 28px 0; border-top: 1px solid #38383c; }
+    @media (min-width: 768px) { .ben { padding: 32px 32px 8px 0; } .ben + .ben { padding-left: 32px; border-left: 1px solid #38383c; } }
+    .ben strong { display: block; font-size: 56px; line-height: 1; font-weight: 700; letter-spacing: -.04em; color: #ff8a6b; }
+    .ben h3 { margin-top: 14px; font-size: 21px; font-weight: 600; }
+    .ben p { margin-top: 6px; color: #b9b9be; font-size: 16px; }
+    .ben-foot { margin-top: 28px; font-size: 13px; color: #8a8a8f; }
+
+    /* demo */
+    .demo .wrap { display: grid; gap: 48px; align-items: center; }
+    @media (min-width: 960px) { .demo .wrap { grid-template-columns: 1fr 1fr; } }
+    .reel { width: 300px; margin: 0 auto; border-radius: 28px; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(29,29,31,.35); background: #f7f6f3; }
+    .reel video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
+
+    /* steps */
+    .steps { margin-top: 48px; display: grid; gap: 0; counter-reset: s; }
+    @media (min-width: 900px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+    .step { padding: 28px 0; border-top: 2px solid var(--ink); }
+    @media (min-width: 900px) { .step { padding: 28px 28px 0 0; } }
+    .step::before { counter-increment: s; content: "0" counter(s); font-size: 15px; font-weight: 700; color: var(--acc); }
+    .step h3 { margin-top: 10px; font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+    .step p { margin-top: 8px; color: var(--sub); font-size: 17px; }
+
+    /* faq */
+    .faq .wrap { display: grid; gap: 40px; }
+    @media (min-width: 960px) { .faq .wrap { grid-template-columns: .8fr 1.2fr; gap: 80px; } }
+    details { border-bottom: 1px solid var(--line); }
+    details:first-child { border-top: 1px solid var(--line); }
+    summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 16px; padding: 22px 0; font-size: 19px; font-weight: 600; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 26px; line-height: 1; color: var(--acc); font-weight: 400; transition: transform .25s; }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { padding: 0 0 22px; color: var(--sub); font-size: 17px; max-width: 60ch; }
+
+    /* final cta */
+    .final { padding: 24px 0 88px; }
+    .final-box { background: var(--acc); color: #fff; border-radius: 36px; padding: 56px 28px; display: grid; gap: 28px; align-items: center; }
+    @media (min-width: 900px) { .final-box { grid-template-columns: 1.3fr auto; padding: 72px 64px; } }
+    .final-box h2 { margin: 0; }
+    .final-box p { margin-top: 12px; font-size: 18px; color: #ffe1d8; }
+    .final-box .btn { background: #fff; color: var(--acc-ink); height: 58px; font-size: 17px; }
+    .final-box .btn:hover { background: #fff3ef; }
+    .final-box small { display: block; margin-top: 12px; font-size: 14px; color: #ffe1d8; text-align: center; }
+
+    /* footer */
+    footer { border-top: 1px solid var(--line); padding: 36px 0 110px; }
+    @media (min-width: 768px) { footer { padding-bottom: 40px; } }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 20px 40px; justify-content: space-between; align-items: center; font-size: 15px; color: var(--sub); }
+    footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
+    footer a:hover { color: var(--ink); }
+
+    /* floating whatsapp (phones) */
+    .wa-float { position: fixed; z-index: 30; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); justify-content: center; height: 56px; box-shadow: 0 16px 36px -12px rgba(210,75,44,.55); transform: translateY(120px); transition: transform .35s cubic-bezier(.16,1,.3,1); }
+    .wa-float.show { transform: translateY(0); }
+    @media (min-width: 768px) { .wa-float { left: auto; right: 28px; bottom: 28px; width: auto; } }
+
+    /* reveal */
+    .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+    .rv.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } .float-tag, .eyebrow i { animation: none; } html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.2 4.2L19 7"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M7 7l10 10M17 7L7 17"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5Z"/></symbol>
+  </svg>
+
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Fuelbox by Mazlo, home">
+        <img src="/assets/mazlo-mark.png" alt="" width="38" height="25" />
+        <b>Fuelbox</b><small>by Mazlo</small>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#features">Features</a>
+        <a href="#apps">The apps</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-acc wa-link" href="#" data-msg="Hi! I'd like to know more about Fuelbox for my kitchen."><svg><use href="#wa"/></svg>Chat with us</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- hero -->
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow rv"><i></i>For meal-prep and tiffin businesses</span>
+          <h1 class="rv">Stop counting lunches on <em>WhatsApp.</em></h1>
+          <p class="lede rv">Fuelbox gives your kitchen its own app. Customers skip meals themselves, orders lock at your cutoff, and you wake up to the exact number to cook.</p>
+          <div class="cta-row rv">
+            <a class="btn btn-acc wa-link" href="#" data-msg="Hi! I'd like a demo of Fuelbox for my kitchen."><svg><use href="#wa"/></svg>Get a demo on WhatsApp</a>
+            <a class="btn btn-ghost" href="#demo"><svg><use href="#play"/></svg>Watch 40 sec demo</a>
+          </div>
+          <div class="hero-note rv">
+            <span><svg><use href="#tick"/></svg>No app store download</span>
+            <span><svg><use href="#tick"/></svg>Your plans, your menu</span>
+            <span><svg><use href="#tick"/></svg>Set up for you</span>
+          </div>
+        </div>
+        <div class="phones rv" aria-label="Fuelbox customer and owner app screens">
+          <div class="phone p1"><video src="/assets/customer.mp4" poster="/assets/customer.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Customer skipping a meal in the Fuelbox app"></video></div>
+          <div class="phone p2"><video src="/assets/owner.mp4" poster="/assets/owner.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Owner seeing today's cooking count by plan"></video></div>
+          <div class="float-tag t1"><i></i>Lunch skipped · no message</div>
+          <div class="float-tag t2"><i></i>Orders locked at 10:00 AM</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- problem -->
+    <section class="sec problem">
+      <div class="wrap">
+        <div class="rv">
+          <p class="kicker">Sound familiar?</p>
+          <h2>Every morning starts in a group chat.</h2>
+          <div class="pain">
+            <div><svg><use href="#cross"/></svg>Scrolling 40 chats to work out how many lunches to cook</div>
+            <div><svg><use href="#cross"/></svg>A skip sent at 11:50 after the food is already made</div>
+            <div><svg><use href="#cross"/></svg>Packs running out with nobody reminded to renew</div>
+            <div><svg><use href="#cross"/></svg>Drivers calling to ask who has already been delivered</div>
+          </div>
+        </div>
+        <div class="chat rv" aria-label="Example customer messages">
+          <div class="msg"><b>Karthik S</b>No lunch today pls<time>7:48</time></div>
+          <div class="msg"><b>Meera Nair</b>Skip Fri and Sat<time>7:49</time></div>
+          <div class="msg"><b>Arjun Reddy</b>Add dinner from tomorrow?<time>7:51</time></div>
+          <div class="msg"><b>Divya K</b>Sorry, 2 lunches not 1<time>7:52</time></div>
+          <div class="msg"><b>Rohan M</b>Cancel tomorrow, travelling<time>11:50</time></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- five features -->
+    <section class="sec" id="features">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <p class="kicker">Features</p>
+          <h2>Five things that run themselves.</h2>
+          <p>Meals are on by default. Customers only tell you when they don't want one, and Fuelbox does the counting.</p>
+        </div>
+        <ol class="five">
+          <li class="rv"><span class="n">01</span><h3>One-tap skip</h3><p>Customers turn off a meal from their phone. No message to read, no note to make.</p></li>
+          <li class="rv"><span class="n">02</span><h3>Cutoff lock</h3><p>Pick your cutoff time. After it, the day is locked, so last-minute changes can't upset the count.</p></li>
+          <li class="rv"><span class="n">03</span><h3>Live cooking count</h3><p>See exactly how many lunches and dinners to make today, split by plan: keto, high protein, regular veg.</p></li>
+          <li class="rv"><span class="n">04</span><h3>Driver's shared list</h3><p>One list with addresses, map and call buttons. The driver taps Delivered and you see it immediately.</p></li>
+          <li class="rv"><span class="n">05</span><h3>Pack countdown</h3><p>Every customer sees meals left in their pack, and you see who is running low before they run out.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- apps -->
+    <section class="sec" id="apps" style="padding-top:24px">
+      <div class="wrap">
+        <div class="app-row">
+          <div class="app-copy rv">
+            <p class="who">For your customers</p>
+            <h3>Their plan, in their pocket.</h3>
+            <p>Each customer opens your kitchen's link and sees today's meal, the week's menu and their plan.</p>
+            <ul class="ticks">
+              <li><svg><use href="#tick"/></svg>Skip a day, a range of days, lunch or dinner</li>
+              <li><svg><use href="#tick"/></svg>Meals left in the pack, always visible</li>
+              <li><svg><use href="#tick"/></svg>Pay by UPI QR and upload the screenshot; you approve it</li>
+              <li><svg><use href="#tick"/></svg>Add to home screen like an app, no download</li>
+            </ul>
+          </div>
+          <div class="app-stage rv"><div class="phone"><img src="/assets/customer.jpg" alt="Customer home screen showing today's lunch, dinner, tomorrow's menu and meals left" loading="lazy" /></div></div>
+        </div>
+
+        <div class="app-row flip">
+          <div class="app-copy rv">
+            <p class="who">For you, the owner</p>
+            <h3>Know the number before you light the stove.</h3>
+            <p>Your home screen answers the morning question: how many meals, of which plan, for whom.</p>
+            <ul class="ticks">
+              <li><svg><use href="#tick"/></svg>Cooking count by plan for lunch and dinner</li>
+              <li><svg><use href="#tick"/></svg>A short "needs you" list: running low, skipped, no slot picked</li>
+              <li><svg><use href="#tick"/></svg>Customers, packs and payment approvals in one place</li>
+              <li><svg><use href="#tick"/></svg>Tomorrow's numbers ready tonight</li>
+            </ul>
+          </div>
+          <div class="app-stage rv"><div class="phone"><video src="/assets/owner.mp4" poster="/assets/owner.jpg" autoplay muted loop playsinline preload="none" aria-label="Owner home screen with cooking counts"></video></div></div>
+        </div>
+
+        <div class="app-row">
+          <div class="app-copy rv">
+            <p class="who">For your driver</p>
+            <h3>One list. One button.</h3>
+            <p>Every driver shares the same live list for the run, with only the customers who are getting food today.</p>
+            <ul class="ticks">
+              <li><svg><use href="#tick"/></svg>Addresses with delivery notes and time slots</li>
+              <li><svg><use href="#tick"/></svg>Map and call in one tap</li>
+              <li><svg><use href="#tick"/></svg>Delivered and undo, so mistakes are easy to fix</li>
+              <li><svg><use href="#tick"/></svg>Progress you can follow from the kitchen</li>
+            </ul>
+          </div>
+          <div class="app-stage rv"><div class="phone"><video src="/assets/driver.mp4" poster="/assets/driver.jpg" autoplay muted loop playsinline preload="none" aria-label="Driver marking deliveries as delivered"></video></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- benefits -->
+    <section class="sec benefits">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <p class="kicker">What changes</p>
+          <h2>Less counting. Less waste. More cooking.</h2>
+          <p>Fuelbox takes the admin out of a subscription kitchen, so your mornings go into food, not messages.</p>
+        </div>
+        <div class="ben-grid">
+          <div class="ben rv"><strong>~1 hr</strong><h3>back every morning</h3><p>No more reading chats and tallying by hand before you start cooking.</p></div>
+          <div class="ben rv"><strong>0</strong><h3>surprise skips</h3><p>Changes stop at your cutoff, so the count you cook from is final.</p></div>
+          <div class="ben rv"><strong>1</strong><h3>list for every driver</h3><p>Everyone sees the same run and who has been delivered.</p></div>
+        </div>
+        <p class="ben-foot">The time saved is our estimate for a kitchen with about 40 customers. Your number depends on your kitchen.</p>
+      </div>
+    </section>
+
+    <!-- demo -->
+    <section class="sec demo" id="demo">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <p class="kicker">See it in 40 seconds</p>
+          <h2>The whole morning, without the chat.</h2>
+          <p>A quick walk through all five features in the real app. Turn the sound on for the voiceover (in Hinglish).</p>
+          <div class="cta-row"><a class="btn btn-acc wa-link" href="#" data-msg="Hi! I saw the Fuelbox demo and want to try it for my kitchen."><svg><use href="#wa"/></svg>I want this for my kitchen</a></div>
+        </div>
+        <div class="reel rv"><video src="/assets/reel.mp4" poster="/assets/reel-poster.jpg" controls playsinline preload="none" aria-label="Fuelbox demo video"></video></div>
+      </div>
+    </section>
+
+    <!-- how it works -->
+    <section class="sec" id="how" style="padding-top:24px">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <p class="kicker">How it works</p>
+          <h2>Live in a day. We do the setup.</h2>
+        </div>
+        <div class="steps">
+          <div class="step rv"><h3>Tell us about your kitchen</h3><p>Your plans, prices, weekly menu, cutoff time and delivery slots, over WhatsApp.</p></div>
+          <div class="step rv"><h3>Share your link</h3><p>We set up your kitchen's own link. Send it to your customers and they're in with their phone number.</p></div>
+          <div class="step rv"><h3>Cook from the count</h3><p>Every morning, open Fuelbox and cook exactly what was ordered. Your driver takes it from there.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- faq -->
+    <section class="sec faq" id="faq" style="padding-top:24px">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <p class="kicker">FAQ</p>
+          <h2>Questions owners ask.</h2>
+          <p>Anything else? Message us on WhatsApp and you'll talk to a person.</p>
+        </div>
+        <div class="rv">
+          <details><summary>Do my customers need to download an app?</summary><p>No. They open your kitchen's link and sign in with their phone number. They can add it to their home screen so it opens like an app.</p></details>
+          <details><summary>How do customers pay?</summary><p>They pay to your UPI QR and upload the payment screenshot. You approve it, and their pack is topped up. The money goes straight to you.</p></details>
+          <details><summary>Can I set my own plans and menu?</summary><p>Yes. Your plan types, pack sizes, prices, weekly menu rotation and cutoff time are all yours to choose.</p></details>
+          <details><summary>Does it handle both lunch and dinner?</summary><p>Yes. Customers can skip lunch, dinner or both, and your counts and delivery lists are split by meal.</p></details>
+          <details><summary>What if a customer messages me after the cutoff?</summary><p>The day is locked in the app, so the count you cooked from stays correct. You can still make an exception yourself from the owner app.</p></details>
+          <details><summary>How much does it cost?</summary><p>It depends on the size of your kitchen. Message us on WhatsApp with how many customers you serve and we'll share pricing and set up a demo.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- final cta -->
+    <section class="final">
+      <div class="wrap">
+        <div class="final-box rv">
+          <div>
+            <h2>Get your mornings back.</h2>
+            <p>See Fuelbox running on your own menu and plans. It takes 15 minutes on a call.</p>
+          </div>
+          <div>
+            <a class="btn wa-link" href="#" data-msg="Hi! I'd like to book a Fuelbox demo."><svg><use href="#wa"/></svg>Book a demo on WhatsApp</a>
+            <small>+91 86881 19206</small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="/assets/mazlo-mark.png" alt="" width="30" height="20" /><b style="font-size:18px">Fuelbox</b><small>by Mazlo</small></a>
+      <nav aria-label="Footer">
+        <a href="#features">Features</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://www.instagram.com/mazlo.co.in/" target="_blank" rel="noopener">Instagram</a>
+        <a class="wa-link" href="#" data-msg="Hi! I have a question about Fuelbox.">WhatsApp</a>
+      </nav>
+      <span>&copy; 2026 Mazlo</span>
+    </div>
+  </footer>
+
+  <a class="btn btn-acc wa-link wa-float" id="waFloat" href="#" data-msg="Hi! I'd like to know more about Fuelbox for my kitchen." aria-label="Chat with Fuelbox on WhatsApp"><svg><use href="#wa"/></svg>Chat on WhatsApp</a>
+
+  <script>
+    // WhatsApp links: one number, a prefilled message per button
+    document.querySelectorAll('.wa-link').forEach(a => {
+      a.href = 'https://wa.me/918688119206?text=' + encodeURIComponent(a.dataset.msg || 'Hi!');
+      a.target = '_blank'; a.rel = 'noopener';
+    });
+    // reveal on scroll
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.rv').forEach(el => io.observe(el));
+    // nav border and floating button after the hero
+    const nav = document.getElementById('nav'), fl = document.getElementById('waFloat');
+    const onScroll = () => { const y = window.scrollY; nav.classList.toggle('scrolled', y > 8); fl.classList.toggle('show', y > 520); };
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    // only play looping clips while they are on screen
+    const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: 0.2 });
+    document.querySelectorAll('video[loop]').forEach(v => vio.observe(v));
+  </script>
+</body>
+</html>
