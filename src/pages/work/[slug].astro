@@ -6,7 +6,7 @@ import ClientMockup from '../../components/ClientMockup.astro';
 import PortfolioArtwork from '../../components/PortfolioArtwork.astro';
 import { projectArtwork } from '../../data/portfolio-artwork';
 import { clientProjects, conceptProjects, projects } from '../../data/projects';
-import { caseStories, globeSampleReviews } from '../../data/preview-content';
+import { caseStories } from '../../data/preview-content';
 
 export function getStaticPaths() {
   return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
@@ -19,7 +19,6 @@ const story = caseStories[project.slug as keyof typeof caseStories];
 const artwork = projectArtwork[project.slug] ?? [];
 const collection = client ? clientProjects : conceptProjects;
 const next = collection[(collection.findIndex((item) => item.slug === project.slug) + 1) % collection.length];
-const sample = globeSampleReviews.assam;
 ---
 <SiteLayout title={client ? project.title : project.title + ' Concept'} description={project.summary} breadcrumb={{ name: 'Work', path: '/work/', current: project.title }}>
   <main id="main" class="interior-page project-story">
@@ -77,21 +76,6 @@ const sample = globeSampleReviews.assam;
         </div>
       )}
     </div>
-
-    <section class="story-testimonials" aria-labelledby="project-testimonial-title">
-      <div class="container">
-        <span class="eyebrow">Testimonials</span>
-        <h2 id="project-testimonial-title">What clients say</h2>
-        <div class="story-quote">
-          <img src={sample.image} width="76" height="76" alt="" loading="lazy" decoding="async" />
-          <div>
-            <small>Sample testimonial · For illustration</small>
-            <blockquote>“{sample.quote}”</blockquote>
-            <p><strong>{sample.name}</strong> · {sample.attribution}, {sample.company}</p>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section class="container story-next" aria-labelledby="next-project-title">
       {next && next.slug !== project.slug && (
@@ -153,12 +137,6 @@ const sample = globeSampleReviews.assam;
   .story-gallery .story-image { display:grid; place-items:center; max-width:100%; }
   .story-mobile { padding:clamp(12px,3vw,30px); width:min(100%,380px); }
   .story-mobile img { width:min(100%,260px); height:auto; border-radius:14px; }
-  .story-testimonials { margin:0 16px; padding:clamp(35px,6vw,76px) 0; color:white; text-align:center; border-radius:32px; background:radial-gradient(ellipse at 85% 0%,#713b32,#211f23 62%); }
-  .story-testimonials .eyebrow { color:#ffd6ce; background:#ffffff13; box-shadow:none; }
-  .story-quote { display:flex; align-items:center; gap:clamp(12px,3vw,30px); max-width:770px; padding:clamp(17px,3vw,32px); margin:25px auto 0; border:1px solid #ffffff30; border-radius:24px; text-align:left; background:#ffffff0e; }
-  .story-quote img { width:clamp(45px,7vw,76px); height:auto; border-radius:16px; }
-  .story-quote :is(small,p) { color:#e9d9d7; }
-  .story-testimonials blockquote { margin:8px 0 12px; font-size:clamp(17px,2.6vw,25px); line-height:1.37; }
   .story-next { padding-block:clamp(52px,8vw,100px); }
   .story-next h2 { text-align:center; }
   .story-next-card { padding:12px; border-radius:clamp(21px,3vw,40px); background:#f2f2f3; box-shadow:inset 0 -7px #e6e5e7,inset 0 3px #fffa,0 6px 9px #0002; }
@@ -178,6 +156,5 @@ const sample = globeSampleReviews.assam;
   @media (max-width:490px) {
     .story-next-caption dl { grid-template-columns:1fr 1fr; }
     .story-next-caption dl > div:first-child { grid-column:1/-1; }
-    .story-quote { align-items:flex-start; }
   }
 </style>

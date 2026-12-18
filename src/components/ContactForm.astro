@@ -1,0 +1,55 @@
+---
+import { callWindows } from '../data/booking';
+import { brand } from '../data/brand';
+import { serviceOptions } from '../data/enquiry';
+
+interface Props { kind: 'enquiry' | 'booking' }
+const { kind } = Astro.props;
+const booking = kind === 'booking';
+const label = booking ? 'Request a call' : 'Send enquiry';
+---
+<section id={booking ? 'book-a-call' : 'enquiry'} class:list={['contact-form-panel', { 'booking-panel': booking }]}>
+  <form class="contact-fields" method="post" action={`/api/${kind}/`} data-contact-form={kind}>
+    <h2>{booking ? 'Request a discovery call' : 'Project enquiry'}</h2>
+    {booking && <p class="contact-hint">Free, 20 minutes. We’ll confirm the time by email.</p>}
+    <div class="form-grid">
+      <label class="field">Name
+        <input name="name" autocomplete="name" required minlength="2" maxlength="100" />
+      </label>
+      <label class="field">Email
+        <input name="email" type="email" autocomplete="email" required maxlength="254" />
+      </label>
+      {booking ? <>
+        <label class="field">Preferred date
+          <input name="date" type="date" required />
+        </label>
+        <label class="field">Preferred time (IST)
+          <select name="time">
+            <option value="">Any time, 11 AM–5 PM</option>
+            {callWindows.map((period) => <option>{period}</option>)}
+          </select>
+        </label>
+      </> : <>
+        <input type="hidden" name="package" />
+        <label class="field field-wide">Service
+          <select name="service">
+            <option value="">I’m still exploring</option>
+            {serviceOptions.map(({ value, label }) => <option value={value}>{label}</option>)}
+          </select>
+        </label>
+        <p class="contact-hint field-wide" data-package-summary hidden></p>
+        <label class="field field-wide">Project details
+          <textarea name="message" required minlength="20" maxlength="3000" rows="5" placeholder="What are you building or trying to improve?"></textarea>
+        </label>
+      </>}
+      <div hidden><label>Leave this blank<input name="website" autocomplete="off" tabindex="-1" /></label></div>
+    </div>
+    <p class="form-privacy">We’ll reply by email. <a href="/privacy/">Privacy policy</a></p>
+    <button class="button button-primary" type="submit">{label}</button>
+    <p class="form-status" role="status" tabindex="-1" data-contact-status></p>
+    <p class="contact-hint">You can also <a href={'mailto:' + brand.email}>email us directly</a>.</p>
+  </form>
+</section>
+<script>
+  import '../scripts/contact-form';
+</script>

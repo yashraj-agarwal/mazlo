@@ -1,40 +1,44 @@
 ---
 import { clientProjects } from '../data/client-projects';
 
-const deliveredProjects = clientProjects.map(({ slug, title, summary, url }) => ({
-  title,
+const deliveredProjects = clientProjects.map(({ slug, solutionTitle, summary, url }) => ({
+  title: solutionTitle,
   summary,
-  url,
-  image: `/work-captures/${slug}-desktop-small.webp`,
+  images: [`/work-captures/${slug}-desktop-small.webp`],
+  links: [{ label: 'Visit website', accessibleLabel: `Visit website for ${solutionTitle}`, url }],
 }));
 
-const erpProjects = [
-  {
-    title: 'Restaurant ERP',
-    summary: 'An operations portal for restaurant sales, floor activity and GST reporting.',
-    url: 'https://restaurant-erp-seven.vercel.app/',
-    image: '/product-previews/restaurant-erp.jpg',
-  },
-  {
-    title: 'Salon ERP',
-    summary: 'A salon management workspace with a dedicated owner portal.',
-    url: 'https://salon-erp-5ump.vercel.app/',
-    image: '/product-previews/salon-erp.jpg',
-  },
-];
+const customErp = {
+  title: 'Custom ERP',
+  summary: 'Manage sales, bookings and daily operations in a workspace tailored to your business.',
+  images: [
+    '/product-previews/restaurant-erp-dashboard.webp',
+    '/product-previews/salon-erp-dashboard.webp',
+  ],
+  links: [
+    { label: 'Restaurant demo', accessibleLabel: 'Restaurant ERP demo', url: 'https://restaurant-erp-seven.vercel.app/' },
+    { label: 'Salon demo', accessibleLabel: 'Salon ERP demo', url: 'https://salon-erp-5ump.vercel.app/' },
+  ],
+};
 
-const cards = [...deliveredProjects.slice(0, 2), ...erpProjects, ...deliveredProjects.slice(2)];
+const cards = [...deliveredProjects.slice(0, 2), customErp, ...deliveredProjects.slice(2)];
 ---
 <section class="products section-wrap" id="products" aria-labelledby="products-title">
   <h2 id="products-title">Our products</h2>
   <ul class="products-grid">
-    {cards.map(({ title, summary, url, image }) => (
+    {cards.map(({ title, summary, links, images }) => (
       <li class="product-card raised">
-        <img src={image} alt="" loading="lazy" decoding="async" />
+        <div class:list={['product-card-media', { 'product-card-media--pair': images.length > 1 }]}>
+          {images.map((image) => <img src={image} alt="" loading="lazy" decoding="async" />)}
+        </div>
         <div class="product-card-copy">
           <h3>{title}</h3>
           <p>{summary}</p>
-          <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Visit website for ${title}`}>Visit website</a>
+          <div class="product-card-links">
+            {links.map(({ label, accessibleLabel, url }) => (
+              <a href={url} target="_blank" rel="noopener noreferrer" aria-label={accessibleLabel}>{label}</a>
+            ))}
+          </div>
         </div>
       </li>
     ))}
@@ -52,14 +56,25 @@ const cards = [...deliveredProjects.slice(0, 2), ...erpProjects, ...deliveredPro
     display: flex; flex-direction: column; min-width: 0;
     padding: 9px; border-radius: 22px; border: 1px solid var(--night-border, #dddadd); background: #f6f5f6;
   }
-  .product-card img {
-    width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center top;
+  .product-card-media {
+    position: relative; overflow: hidden; aspect-ratio: 16 / 9;
     border-radius: 13px; border: 1px solid #d9d8dc; background: #f3f3f5;
   }
+  .product-card-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .product-card-media--pair {
+    background: linear-gradient(135deg, #f9f9fb, #dddde4);
+  }
+  .product-card-media--pair img {
+    position: absolute; width: 64%; height: 63%;
+    border: 1px solid #d9d8dc; border-radius: 7px; box-shadow: 0 4px 12px #19172026;
+  }
+  .product-card-media--pair img:first-child { top: 8%; left: 4%; }
+  .product-card-media--pair img:last-child { right: 4%; bottom: 8%; }
   .product-card-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 7px; padding: 13px 10px 9px; }
   .product-card h3 { font-size: clamp(20px, 2.1vw, 26px); font-weight: 670; letter-spacing: -.035em; line-height: 1.1; }
   .product-card p { color: var(--muted); font-size: .95rem; line-height: 1.42; }
-  .product-card a { color: var(--red); font-size: .9rem; font-weight: 680; margin-top: auto; padding-top: 5px; }
+  .product-card-links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: auto; padding-top: 5px; }
+  .product-card a { color: var(--red); font-size: .9rem; font-weight: 680; }
   .product-card a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .product-card a:focus-visible { outline-offset: 2px; }
   @media (max-width: 1080px) { .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

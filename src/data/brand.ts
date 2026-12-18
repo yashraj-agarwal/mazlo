@@ -6,7 +6,6 @@ export const brand = {
   wordmark: '/brand/mazlo-wordmark.svg',
   symbolAccent: '/brand/mazlo-coral-symbol.svg',
   symbolOnDark: '/brand/mazlo-thin-symbol-white.svg',
-  tagline: 'Software for the way you work.',
   description:
     'An independent software engineering studio building websites, business systems and automation for growing teams.',
   domain: identity.url,
@@ -17,13 +16,4 @@ export const brand = {
     { label: 'LinkedIn', url: '' },
     { label: 'GitHub', url: '' },
   ],
-  cta: { label: 'Start a project', url: '/contact/' },
 };
-
-export const navigation = [
-  { label: 'Services', url: '/services/' },
-  { label: 'Products', url: '/#products' },
-  { label: 'Designs', url: '/designs/' },
-  { label: 'Pricing', url: '/#pricing' },
-  { label: 'About', url: '/about/' },
-];

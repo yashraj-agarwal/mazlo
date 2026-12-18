@@ -1,25 +1,21 @@
+import { createHash } from 'node:crypto';
 import identity from '../data/site-identity.json';
 
-type Notification = {
-  key: string;
-  subject: string;
-  replyTo: string;
-  text: string;
-};
+type Notification = { subject: string; replyTo: string; text: string };
 
-export async function sendContactNotification({ key, subject, replyTo, text }: Notification) {
+export async function sendContactNotification({ subject, replyTo, text }: Notification) {
   const apiKey = (process.env.RESEND_API_KEY || import.meta.env.RESEND_API_KEY)?.trim();
   const from = (process.env.NOTIFICATION_FROM_EMAIL || import.meta.env.NOTIFICATION_FROM_EMAIL)?.trim();
-  if (!apiKey && !from) return;
   if (!apiKey || !from) {
-    console.error('Contact email notifications are missing configuration.');
-    return;
+    console.error('Contact email delivery is missing its Resend key or verified sender.');
+    return false;
   }
 
   const body = JSON.stringify({ from, to: [identity.email], subject, reply_to: replyTo, text });
-  let lastFailure: number | string = 'network error or timeout';
+  const key = 'contact/' + createHash('sha256').update(body).digest('hex');
+  let failure: number | string = 'network error or timeout';
   for (let attempt = 0; attempt < 2; attempt++) {
-    if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, 1000));
+    if (attempt) await new Promise((resolve) => setTimeout(resolve, 500));
     try {
       const response = await fetch('https://api.resend.com/emails', {
         method: 'POST',
@@ -30,18 +26,16 @@ export async function sendContactNotification({ key, subject, replyTo, text }: N
         },
         body,
         redirect: 'error',
-        signal: AbortSignal.timeout(1800),
+        signal: AbortSignal.timeout(4000),
       });
-      await response.body?.cancel();
-      if (response.ok) {
-        console.info('Contact notification accepted by Resend.', key);
-        return;
-      }
-      lastFailure = response.status;
+      await response.body?.cancel().catch(() => {});
+      if (response.ok) return true;
+      failure = response.status;
       if (response.status < 500 && ![409, 429].includes(response.status)) break;
     } catch {
-      lastFailure = 'network error or timeout';
+      failure = 'network error or timeout';
     }
   }
-  console.error('Contact notification could not be sent.', key, lastFailure);
+  console.error('Contact email delivery could not be confirmed.', failure);
+  return false;
 }

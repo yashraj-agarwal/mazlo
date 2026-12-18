@@ -10,15 +10,11 @@ Use Node.js 24 and run `npm ci`, `npm run dev` and `npm run check`. Run `npm run
 
 Use the Astro preset and Node.js 24.x on Vercel. The build selects the Vercel adapter when running there. The canonical site is `https://www.mazlo.co.in`, with `mazlo.co.in` redirecting to it. Canonical URLs, social metadata and the sitemap use the domain in `src/data/site-identity.json`. Submit `https://www.mazlo.co.in/sitemap-index.xml` in Search Console after deploying to the domain.
 
-Public enquiries, privacy requests and studio alerts use `everything@mazlo.co.in` from `src/data/site-identity.json`. Set `PUBLIC_CONTACT_PHONE` to publish a phone number or `PUBLIC_BOOKING_URL` to offer an external scheduler alongside the booking calendar.
+## Contact forms
 
-Set the server-only `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` on Vercel to enable bookings and database-backed enquiries. The first request creates `call_bookings` and `enquiries`. Local Node runs use `.data/contact.db` when those variables are unset. For a self-hosted Node deployment, mount a persistent writable directory and set `CONTACT_DATA_DIR` to its path, or use the remote database.
+Project enquiries and discovery-call requests go directly to `everything@mazlo.co.in`, as set in `src/data/site-identity.json`. Set the server environment variables `RESEND_API_KEY` and `NOTIFICATION_FROM_EMAIL` using a sender from a verified Resend domain. Set `PUBLIC_CONTACT_PHONE` if you also want to publish a phone number.
 
-View upcoming reservations in `call_bookings`, which stores start times in UTC. The calendar offers 20-minute calls every day from 11:00 AM to 5:00 PM India time for the next 60 days, including today. The studio uses the saved email address to arrange how to join the call. Enquiries are saved to `enquiries` unless you configure an HTTPS receiver via `ENQUIRY_WEBHOOK_URL` and optionally `ENQUIRY_WEBHOOK_TOKEN`.
-
-To email the studio after successful bookings and enquiries, set `RESEND_API_KEY` as a sensitive server variable and `NOTIFICATION_FROM_EMAIL` to a sender on a verified Resend domain. Alerts go to the inbox in `src/data/site-identity.json`. Replying to an alert addresses the visitor. If delivery still fails after retry, the submission stays accepted and the failure is recorded in the function logs. The studio sends its own meeting links.
-
-The receiver gets JSON containing the enquiry fields, an ID and the receipt time. It should return 2xx after accepting the enquiry and deduplicate retries using the Idempotency-Key header. Both submission endpoints use per-process rate limiting. After configuring production, test a booking and an enquiry and verify that they reach the database or receiver.
+The forms confirm submission after Resend accepts the email. Replies go to the visitor's email address. Call requests include a preferred date and time in India time. Confirm the actual time and send the meeting link by replying. The website forms require no database, booking calendar or enquiry webhook. Existing submissions in the previous contact database are unaffected.
 
 ## Assets
 

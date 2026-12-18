@@ -29,12 +29,11 @@
 .contact-brief ul { list-style: disc; padding-inline-start: 1.1em; }
 .contact-intro .text-link { margin: 18px 12px 0 0; }
 .contact-form-panel { min-width: 0; padding: clamp(21px, 3.4vw, 45px); background: #fafaf9; border: 1px solid #d8d7db; box-shadow: var(--shadow-surface); }
-.contact-fields h2, .booking-heading h2 { font-size: clamp(26px, 3vw, 39px); font-weight: 620; letter-spacing: -.035em; line-height: 1.08; }
-.contact-fields .form-grid:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
-.contact-fields .field:not([hidden]) { display: grid; align-content: start; gap: 6px; }
+.contact-fields h2 { font-size: clamp(26px, 3vw, 39px); font-weight: 620; letter-spacing: -.035em; line-height: 1.08; }
+.contact-fields .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+.contact-fields .field { display: grid; align-content: start; gap: 6px; }
 .contact-fields .field-wide { grid-column: 1 / -1; }
 .contact-fields label { font-size: 14px; font-weight: 720; }
-.contact-fields label span { font-size: 12px; font-weight: 500; color: #63646d; }
 .contact-fields :is(input, select, textarea) {
   width: 100%;
   min-height: 45px;
@@ -47,9 +46,7 @@
 }
 .contact-fields textarea { resize: vertical; }
 .contact-fields :is(input, select, textarea):focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
-.contact-fields [aria-invalid='true'] { border-color: #a62418; }
-.field-error { color: #a62418; }
-.field-error:empty, .form-status:empty { display: none; }
+.form-status:empty { display: none; }
 .contact-fields .form-privacy { font-size: 13px; color: #53555e; margin: 20px 0 15px; }
 .form-privacy a { text-decoration: underline; text-underline-offset: 2px; }
 .contact-fields .button {
@@ -70,38 +67,8 @@
 .contact-fields .form-status { padding: 12px; margin-top: 12px; border-radius: 9px; background: #eeefef; }
 .contact-fields .form-status[data-state='error'] { background: #fbe8e4; color: #9b2119; }
 .contact-fields .form-status[data-state='success'] { background: #f5e8e5; color: #762c24; }
-.booking-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-.booking-duration {
-  flex: none;
-  padding: 5px 10px;
-  border: 1px solid #e7cbc6;
-  border-radius: 100px;
-  background: #f5e8e5;
-  color: #762c24;
-  font-size: 13px;
-  font-weight: 720;
-}
-.booking-hours { margin-top: 8px; font-size: 14px; color: #53555e; }
-.booking-panel fieldset { min-width: 0; margin: 18px 0 0; padding: 0; border: 0; }
-.booking-step { padding: 0; font-size: 14px; font-weight: 720; margin-bottom: 8px; }
-.booking-calendar { background: #fff; border: 1px solid #d8d7db; border-radius: 15px; padding: 8px; }
-.booking-month-header { display: grid; grid-template-columns: minmax(62px, auto) 1fr minmax(62px, auto); align-items: center; gap: 4px; text-align: center; font-weight: 720; }
-.booking-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; text-align: center; }
-.booking-grid span { align-self: center; font-size: 12px; color: #53555e; }
-.booking-grid[aria-hidden] { min-height: 28px; }
-.booking-grid button, .booking-nav { min-height: 40px; border: 0; border-radius: 9px; color: var(--ink); cursor: pointer; font: inherit; font-weight: 670; }
-.booking-nav { background: #eeefef; padding-inline: 6px; font-size: .8125rem; line-height: 1; }
-.booking-grid button { width: 100%; background: #f5f4f3; font-size: 14px; }
-.booking-grid button:disabled, .booking-nav:disabled { background: transparent; color: #757781; cursor: default; }
-.booking-grid button:not(:disabled):hover, .booking-nav:not(:disabled):hover { background: #f5e8e5; color: #762c24; }
-.booking-grid button[aria-pressed='true']:not(:disabled) { background: #ab2c21; color: #fff; }
-.booking-panel button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
-.booking-time { margin-top: 16px; }
-.booking-note, .booking-fallback { font-size: 13px; color: #53555e; }
-.booking-note:empty { display: none; }
-.booking-fallback { display: inline-block; margin-top: 12px; }
-.booking-note a, .booking-fallback { text-decoration: underline; text-underline-offset: 2px; }
-.booking-panel .form-privacy { margin: 0; }
+.contact-hint { margin-top: 10px; color: var(--muted); font-size: 14px; }
+.contact-hint a { text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 850px) {
   .preview-contact { padding-top: 112px; }
   .contact-stage {
@@ -113,6 +80,6 @@
   }
 }
 @media (max-width: 510px) {
-  .contact-fields .form-grid:not([hidden]) { grid-template-columns: 1fr; }
+  .contact-fields .form-grid { grid-template-columns: 1fr; }
   .contact-fields .button { width: 100%; }
 }

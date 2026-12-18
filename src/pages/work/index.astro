@@ -5,14 +5,14 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import Closing from '../../components/Closing.astro';
 import DesignWork from '../../components/DesignWork.astro';
 import { clientProjects } from '../../data/projects';
-const categories = ['All client projects', ...new Set(clientProjects.map(project => project.category))];
+const categories = ['All projects', ...new Set(clientProjects.map(project => project.category))];
 ---
-<SiteLayout title="Our Work" description="Explore Mazlo’s client websites, digital catalogues, web applications and interface designs.">
+<SiteLayout title="Our Work" description="Explore Mazlo’s products, client websites, digital catalogues, web applications and interface designs.">
   <main id="main" class="interior-page overview-page">
-    <PageIntro title="Our work." description="Explore client websites, digital catalogues and apps, along with selected interface designs." />
+    <PageIntro title="Our work." description="Explore products we’ve built, client websites and selected interface designs." />
     <div class="container overview-content">
       <section class="overview-section" aria-labelledby="client-projects">
-        <h2 id="client-projects">Client projects</h2>
+        <h2 id="client-projects">Selected projects</h2>
         <div class="page-filters" data-filter-controls hidden role="group" aria-label="Filter projects">
           {categories.map((category, index) => <button type="button" data-category={index === 0 ? '' : category} aria-pressed={index === 0 ? 'true' : 'false'}>{category}</button>)}
         </div>

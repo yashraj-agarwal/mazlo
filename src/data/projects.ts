@@ -18,6 +18,7 @@ interface ConceptProject extends ProjectBase {
 }
 
 export interface ClientProject extends ProjectBase {
+  solutionTitle: string;
   url: string;
   overview: string;
   accent: string;

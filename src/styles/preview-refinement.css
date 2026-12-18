@@ -45,7 +45,6 @@
 .pill > span, .text-link > span { transition: transform .25s; }
 .pill:hover > span, .text-link:hover > span { transform: translate(2px, -2px); }
 .section-heading h2 > span { color: #555a62; }
-.proof-card .text-link { align-self: start; margin-top: 22px; }
 .works {
   max-width: 1440px;
   margin-inline: auto;
@@ -94,7 +93,6 @@
 .works .work-title h3 { font-size: 22px; }
 .work-call { margin-top: 36px; text-align: center; }
 .reviews { padding-block: 85px 45px; }
-.review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .review { margin: 0; padding: 26px; }
 .review blockquote { margin: 0 0 20px; font-size: 21px; line-height: 1.4; }
 .review figcaption { color: var(--muted); }

@@ -54,23 +54,21 @@
 :root[data-theme="dark"] .hero-surface::after { background: radial-gradient(ellipse at 32% 46%,#201d2455,transparent 68%); }
 :root[data-theme="dark"] .hero .scroll-cue { color: var(--muted); }
 
-:root[data-theme="dark"] :is(.raised, .why-point, .featured-card, .story-next-card, .info-card, .contact-form-panel) {
+:root[data-theme="dark"] :is(.raised, .why-point, .story-next-card, .info-card, .contact-form-panel) {
   background: var(--night-panel);
   border-color: var(--night-border);
   box-shadow: var(--shadow);
 }
-:root[data-theme="dark"] :is(.pill.light, .world-controls button, .reference-viewer button) {
+:root[data-theme="dark"] :is(.pill.light, .reference-viewer button) {
   background: var(--night-raised);
   border-color: var(--night-border);
   color: var(--ink);
   box-shadow: var(--shadow-surface);
 }
-:root[data-theme="dark"] :is(.world-controls button, .reference-viewer button)[aria-pressed="true"] { border-color: var(--red); color: var(--red); }
-:root[data-theme="dark"] :is(.world-stat-bottom strong, .featured-details dt, .one-time, .pricing-note, .pricing-card > small) { color: var(--muted); }
-:root[data-theme="dark"] .world-stat-bottom strong { color: #615861; }
-:root[data-theme="dark"] .sample-rating-label > span { color: #66d799; }
-:root[data-theme="dark"] :is(.world-company, .editorial-page a:not(.pill), .industry-cta:hover) { color: var(--red); }
-:root[data-theme="dark"] :is(.world-project, .featured-dots, .faq-list details, .pricing-card > small) { border-color: var(--night-border); }
+:root[data-theme="dark"] .reference-viewer button[aria-pressed="true"] { border-color: var(--red); color: var(--red); }
+:root[data-theme="dark"] :is(.one-time, .pricing-note, .pricing-card > small) { color: var(--muted); }
+:root[data-theme="dark"] :is(.editorial-page a:not(.pill), .industry-cta:hover) { color: var(--red); }
+:root[data-theme="dark"] :is(.faq-list details, .pricing-card > small) { border-color: var(--night-border); }
 :root[data-theme="dark"] .technology { background: radial-gradient(ellipse at center,#352b3570,transparent 72%); }
 :root[data-theme="dark"] .technology-tile { background: linear-gradient(145deg,#38323a,#28242b); border-color: #5b4f5b; box-shadow: var(--shadow); }
 :root[data-theme="dark"] .pricing-card.featured { background: linear-gradient(145deg,#372529,#251d23); border-color: #925247; box-shadow: var(--shadow); }
@@ -100,16 +98,9 @@
 :root[data-theme="dark"] .preview-contact { background: radial-gradient(ellipse at 100% 0%,#42232a,transparent 50%),var(--night-bg); }
 :root[data-theme="dark"] .contact-fields :is(input, select, textarea) { background: #17161a; color: var(--ink); border-color: #6e626b; }
 :root[data-theme="dark"] .contact-fields :is(input, textarea)::placeholder { color: #b5aab3; }
-:root[data-theme="dark"] .contact-fields :is(label span, .form-privacy) { color: var(--muted); }
+:root[data-theme="dark"] .contact-fields .form-privacy { color: var(--muted); }
 :root[data-theme="dark"] .contact-fields .form-status { background: var(--night-raised); }
 :root[data-theme="dark"] .contact-fields .form-status:is([data-state="error"], [data-state="success"]) { background: #48252a; color: #ffc0b4; }
-:root[data-theme="dark"] .contact-fields :is([aria-invalid="true"], .field-error) { border-color: var(--red); color: var(--red); }
-:root[data-theme="dark"] .booking-calendar { background: #17161a; border-color: var(--night-border); }
-:root[data-theme="dark"] :is(.booking-nav, .booking-grid button):not(:disabled) { background: var(--night-raised); }
-:root[data-theme="dark"] :is(.booking-nav, .booking-grid button):not(:disabled):hover { background: #48252a; color: #ffc0b4; }
-:root[data-theme="dark"] .booking-grid button[aria-pressed="true"]:not(:disabled) { background: #ab2c21; color: #fff; }
-:root[data-theme="dark"] :is(.booking-grid span, .booking-hours, .booking-note, .booking-fallback) { color: var(--muted); }
-:root[data-theme="dark"] .booking-duration { background: #48252a; color: #ffc0b4; border-color: #925247; }
 :root[data-theme="dark"] .ref-footer { background: #19171b; }
 :root[data-theme="dark"] .footer-watermark { background-image: linear-gradient(#fff1,transparent 94%); }
 :root[data-theme="dark"] .ref-footer .footer-cards > a { background: var(--night-raised); box-shadow: var(--shadow); }

@@ -1,11 +1,10 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import EnquiryForm from '../components/EnquiryForm.astro';
-import BookingCalendar from '../components/BookingCalendar.astro';
+import ContactForm from '../components/ContactForm.astro';
 import { brand } from '../data/brand';
 import '../styles/preview-contact.css';
 ---
-<SiteLayout title="Contact Our Design & Software Studio" description="Email Mazlo, send a project enquiry or book a free discovery call about a website, business software or workflow automation." contactPage>
+<SiteLayout title="Contact Our Design & Software Studio" description="Email Mazlo, send a project enquiry or request a free discovery call about a website, business software or workflow automation." contactPage>
   <main id="main" class="preview-contact">
     <div class="contact-stage section-wrap">
       <section class="contact-intro">
@@ -15,12 +14,12 @@ import '../styles/preview-contact.css';
           <h2>What to include</h2>
           <ul><li>The problem you want to solve</li><li>Who will use it</li><li>Any deadlines or tools we should know about</li></ul>
         </div>
-        <a class="text-link" href="#book-a-call">Book a call</a>
+        <a class="text-link" href="#book-a-call">Request a call</a>
         <a class="text-link" href={'mailto:' + brand.email}>{brand.email}</a>
         {brand.phone && <a class="text-link" href={'tel:' + brand.phone}>{brand.phone}</a>}
       </section>
-      <div id="enquiry" class="contact-form-panel"><EnquiryForm /></div>
-      <BookingCalendar />
+      <ContactForm kind="enquiry" />
+      <ContactForm kind="booking" />
     </div>
   </main>
 </SiteLayout>

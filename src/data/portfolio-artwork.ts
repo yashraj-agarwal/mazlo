@@ -14,7 +14,7 @@ export const projectArtwork: Partial<Record<string, Artwork[]>> = {
     { file: 'luxore-campaign', alt: 'LUXORÉ apparel campaign with yellow sportswear and the headline Dress Without Limits', width: 2556, height: 1377, smallWidth: 960 },
   ],
   'yashraj-design': [
-    { file: 'portfolio-laptop', alt: 'Yash Raj Agarwal’s black and green portfolio on a MacBook set against ribbed concrete', width: 2560, height: 1920, smallWidth: 960 },
+    { file: 'portfolio-laptop', alt: 'A black and green design portfolio on a MacBook set against ribbed concrete', width: 2560, height: 1920, smallWidth: 960 },
     { file: 'portfolio-colour', alt: 'An earlier portfolio homepage with a red, gold and cobalt gradient', width: 2554, height: 1311, smallWidth: 960 },
   ],
 };
