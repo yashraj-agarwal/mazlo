@@ -2,7 +2,6 @@ import identity from '../data/site-identity.json';
 import { bookingDate, callWindows } from '../data/booking';
 import { serviceOptions } from '../data/enquiry';
 import { plans } from '../data/preview-content';
-import { sendContactNotification } from './contact-notification';
 import { saveLead } from './lead-store';
 
 const MAX_BYTES = 40 * 1024;
@@ -114,14 +113,7 @@ export async function handleContact(request: Request, clientAddress: string, kin
     detail = [service && `Service: ${service.label}`, plan && `Package: ${plan.title}`, message].filter(Boolean).join('\n\n');
   }
 
-  // Best effort: keep a copy in the leads database; never block the visitor on it.
-  const saved = saveLead({ name, email, business: title, trade: leadService, message: detail });
-  const sent = await sendContactNotification({
-    subject: `Mazlo · ${title}`,
-    replyTo: email,
-    text: `Name: ${name}\nEmail: ${email}\n\n${detail}`,
-  });
-  await saved;
+  const sent = await saveLead({ name, email, business: title, trade: leadService, message: detail });
   if (!sent) return reply(`We couldn’t confirm delivery. Try again or email ${identity.email} directly.`, 503);
   return reply(booking ? 'Request sent. We’ll email you to confirm a time.' : 'Enquiry sent. We’ll reply by email.', 200);
 }

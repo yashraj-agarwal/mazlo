@@ -1,20 +1,29 @@
+import identity from '../data/site-identity.json';
+
 type Lead = { name: string; email: string; business: string; trade: string; message: string };
 
-/** Saves a lead to the Mazlo leads API (shown on /admin.html). Optional: does nothing unless LEADS_ENDPOINT is set. */
+/** Saves a lead to the Mazlo leads API (AWS Lambda + DynamoDB, shown on /admin.html). Returns true once it is stored. */
 export async function saveLead(lead: Lead) {
-  const endpoint = (process.env.LEADS_ENDPOINT || import.meta.env.LEADS_ENDPOINT)?.trim();
-  if (!endpoint) return;
-  try {
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(lead),
-      redirect: 'error',
-      signal: AbortSignal.timeout(3000),
-    });
-    await response.body?.cancel().catch(() => {});
-    if (!response.ok) console.error('Lead could not be saved.', response.status);
-  } catch {
-    console.error('Lead could not be saved: network error or timeout.');
+  const body = JSON.stringify(lead);
+  let failure: number | string = 'network error or timeout';
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (attempt) await new Promise((resolve) => setTimeout(resolve, 500));
+    try {
+      const response = await fetch(identity.leadsEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body,
+        redirect: 'error',
+        signal: AbortSignal.timeout(4000),
+      });
+      await response.body?.cancel().catch(() => {});
+      if (response.ok) return true;
+      failure = response.status;
+      if (response.status < 500) break;
+    } catch {
+      failure = 'network error or timeout';
+    }
   }
+  console.error('Lead could not be saved.', failure);
+  return false;
 }

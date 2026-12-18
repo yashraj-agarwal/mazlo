@@ -1,4 +1,5 @@
 {
   "url": "https://www.mazlo.co.in",
-  "email": "everything@mazlo.co.in"
+  "email": "everything@mazlo.co.in",
+  "leadsEndpoint": "https://ojmlhzqfqkbqotes6zlfbbm2su0oynrl.lambda-url.ap-south-1.on.aws/"
 }

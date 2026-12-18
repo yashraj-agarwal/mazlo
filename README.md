@@ -8,13 +8,13 @@ Use Node.js 26 and run `npm ci`, `npm run dev` and `npm run check`. Run `npm run
 
 ## Deployment
 
-Use the Astro preset on Vercel. The `engines.node` setting in `package.json` selects Node.js 26.x, and the build selects the Vercel adapter when running there. The canonical site is `https://www.mazlo.co.in`, with `mazlo.co.in` redirecting to it. Canonical URLs, social metadata and the sitemap use the domain in `src/data/site-identity.json`. Submit `https://www.mazlo.co.in/sitemap-index.xml` in Search Console after deploying to the domain.
+The site runs on Vercel. Every push to `main` runs the type check and tests in GitHub Actions (`.github/workflows/deploy.yml`) and then deploys to production. Pull requests run the checks only. The workflow needs three GitHub repository secrets: `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`. The `engines.node` setting selects Node.js 26.x. The canonical site is `https://www.mazlo.co.in`, with `mazlo.co.in` redirecting to it. Canonical URLs, social metadata and the sitemap use the domain in `src/data/site-identity.json`.
 
-## Contact forms
+## Contact forms and leads
 
-Project enquiries and discovery-call requests go directly to `everything@mazlo.co.in`, as set in `src/data/site-identity.json`. Set the server environment variables `RESEND_API_KEY` and `NOTIFICATION_FROM_EMAIL` using a sender from a verified Resend domain. Set `PUBLIC_CONTACT_PHONE` if you also want to publish a phone number.
+Project enquiries and discovery-call requests are posted by the server to an AWS Lambda function (`backend/handler.py`, Function URL set as `leadsEndpoint` in `src/data/site-identity.json`). It validates them and stores them in the DynamoDB table `mazlo-contact` in `ap-south-1`. If saving fails, the visitor is told to email `everything@mazlo.co.in`. No environment variables are needed.
 
-The forms confirm submission after Resend accepts the email. Replies go to the visitor's email address. Call requests include a preferred date and time in India time. Confirm the actual time and send the meeting link by replying. The website forms require no database, booking calendar or enquiry webhook. Existing submissions in the previous contact database are unaffected.
+`/admin.html` is the private leads dashboard (search, stats, CSV export). The Lambda checks the password against a salted PBKDF2 hash (`ADMIN_PASS_HASH` env var on the function) and issues a 12-hour signed token (`TOKEN_SECRET`). Credentials are never stored in this repo.
 
 ## Assets
 
