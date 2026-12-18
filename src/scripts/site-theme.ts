@@ -24,7 +24,7 @@ function updateTheme() {
 
 if (button) {
   updateTheme();
-  button.hidden = false;
+  button.disabled = false;
   button.addEventListener('click', () => {
     preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem(key, preference); } catch {}

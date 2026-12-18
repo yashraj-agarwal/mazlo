@@ -12,9 +12,11 @@
 
   .navigation { view-transition-name: site-navigation; }
   ::view-transition-group(*) { animation-duration: 210ms; animation-timing-function: ease-out; }
+  ::view-transition-group(site-navigation) { animation: none; }
   ::view-transition-old(site-navigation) { animation: none; opacity: 0; }
   ::view-transition-new(site-navigation) { animation: none; }
 }
+.navigation .nav-cta:is(:hover, :active) { transform: none; }
 .pill.accent {
   color: #fff;
   background: linear-gradient(150deg, #cb2c1d, #a21e16 76%);
