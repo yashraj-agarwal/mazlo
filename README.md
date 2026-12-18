@@ -4,11 +4,11 @@ Astro website for an independent design and software studio. The home page, desi
 
 ## Local development
 
-Use Node.js 24 and run `npm ci`, `npm run dev` and `npm run check`. Run `npm run build` and `npm start` to check the production Node build locally. The original preview paths redirect to the corresponding public pages.
+Use Node.js 26 and run `npm ci`, `npm run dev` and `npm run check`. Run `npm run build` and `npm start` to check the production Node build locally. The original preview paths redirect to the corresponding public pages.
 
 ## Deployment
 
-Use the Astro preset and Node.js 24.x on Vercel. The build selects the Vercel adapter when running there. The canonical site is `https://www.mazlo.co.in`, with `mazlo.co.in` redirecting to it. Canonical URLs, social metadata and the sitemap use the domain in `src/data/site-identity.json`. Submit `https://www.mazlo.co.in/sitemap-index.xml` in Search Console after deploying to the domain.
+Use the Astro preset on Vercel. The `engines.node` setting in `package.json` selects Node.js 26.x, and the build selects the Vercel adapter when running there. The canonical site is `https://www.mazlo.co.in`, with `mazlo.co.in` redirecting to it. Canonical URLs, social metadata and the sitemap use the domain in `src/data/site-identity.json`. Submit `https://www.mazlo.co.in/sitemap-index.xml` in Search Console after deploying to the domain.
 
 ## Contact forms
 
