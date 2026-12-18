@@ -1,12 +1,14 @@
 ---
 import { clientProjects } from '../data/client-projects';
 
-const deliveredProjects = clientProjects.map(({ slug, solutionTitle, summary, url }) => ({
-  title: solutionTitle,
-  summary,
-  images: [`/work-captures/${slug}-desktop-small.webp`],
-  links: [{ label: 'Visit website', accessibleLabel: `Visit website for ${solutionTitle}`, url }],
-}));
+const deliveredProjects = clientProjects
+  .filter(({ slug }) => slug !== 'yashraj-design')
+  .map(({ slug, solutionTitle, summary, url }) => ({
+    title: solutionTitle,
+    summary,
+    images: [`/work-captures/${slug}-desktop-small.webp`],
+    links: [{ label: 'Visit website', accessibleLabel: `Visit website for ${solutionTitle}`, url }],
+  }));
 
 const customErp = {
   title: 'Custom ERP',

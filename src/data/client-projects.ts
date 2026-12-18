@@ -36,6 +36,23 @@ export const clientProjects: ClientProject[] = [
     ],
   },
   {
+    slug: 'repline',
+    title: 'Repline',
+    solutionTitle: 'Gym Management Software',
+    category: 'Web applications',
+    industry: 'Gyms and personal training',
+    url: 'https://repline.mazlo.co.in/',
+    accent: '#ce462a',
+    capture: 'The Repline homepage showing a member QR check-in and the gym owner’s payments dashboard',
+    summary: 'Manage gym memberships, QR check-ins, trainer bookings and payments from one workspace.',
+    overview: 'Repline gives gyms and personal trainers connected tools for membership and booking administration. Members can check in and book classes, owners can track renewals and payments, and clients can book personal training sessions with their coach.',
+    features: [
+      { title: 'Member check-ins', detail: 'Members scan a QR code at the gym and can view their plan, recent visits and upcoming classes.' },
+      { title: 'Renewals and payments', detail: 'Owners track upcoming renewals, send reminders and see paid and pending UPI payments.' },
+      { title: 'Personal training bookings', detail: 'Clients book available trainer slots and track remaining sessions in their packs.' },
+    ],
+  },
+  {
     slug: 'yashraj-design',
     title: 'Portfolio',
     solutionTitle: 'Design Portfolio',
